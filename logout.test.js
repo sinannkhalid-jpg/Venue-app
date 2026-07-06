@@ -64,7 +64,7 @@ function runTests() {
 
     runDoLogout(mockEnv);
 
-    assert.deepStrictEqual(removedItems, ['vb_user', 'vb_bookings', 'vb_saved'], "localStorage keys not removed correctly");
+    assert.deepStrictEqual(removedItems, ['vb_user', 'vb_bookings', 'vb_saved', 'vb_service_requests', 'vb_selected_services'], "localStorage keys not removed correctly");
     assert.strictEqual(mockEnv.currentUser, null, "currentUser not reset to null");
     assert.deepStrictEqual(mockEnv.savedIds, [], "savedIds not reset to empty array");
     assert.deepStrictEqual(mockEnv.myBookings, [], "myBookings not reset to empty array");

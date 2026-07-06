@@ -3,7 +3,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Discover, compare, and book verified wedding halls, auditoriums, convention centres, and event venues online.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="VenueBook - Book Event Venues Online">
+<meta property="og:description" content="Find wedding halls, auditoriums, convention centres, and party venues by city, capacity, facilities, price, and rating.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://venue-app-bice.vercel.app/">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
@@ -14,7 +21,7 @@
   /* Force white safe area on iOS immediately before fonts load */
   :root { background: #fff; }
 </style>
-<title>VenueBook v8</title>
+<title>VenueBook - Book Wedding Halls, Auditoriums & Event Venues Online</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -39,21 +46,21 @@
   --shadow-lg: 0 8px 44px rgba(0,0,0,0.13);
 
 /* Radius — restored to proper rounded values */
-–r-sm: 10px;
-–r: 14px;
-–r-lg: 22px;
-–r-xl: 28px;
-–r-f: 999px;
+--r-sm: 10px;
+--r: 14px;
+--r-lg: 22px;
+--r-xl: 28px;
+--r-f: 999px;
 
 /* Nav height tuned for iPhone 12 home indicator */
-–nav-h: 60px;
+--nav-h: 60px;
 
 /* Full safe area support for iPhone 12 notch + home bar */
-–safe-t: env(safe-area-inset-top, 47px);
-–safe-b: env(safe-area-inset-bottom, 34px);
+--safe-t: env(safe-area-inset-top, 47px);
+--safe-b: env(safe-area-inset-bottom, 34px);
 
-–font-d: ‘Fraunces’, Georgia, serif;
-–font-b: ‘Figtree’, -apple-system, sans-serif;
+--font-d: 'Fraunces', Georgia, serif;
+--font-b: 'Figtree', -apple-system, sans-serif;
 }
 
 *,*::before,*::after {
@@ -69,7 +76,7 @@ background: #ffffff;
 body {
 height: 100%;
 background: #ffffff;
-font-family: var(–font-b);
+font-family: var(--font-b);
 overflow: hidden;
 margin: 0; padding: 0;
 -webkit-text-size-adjust: 100%;
@@ -129,7 +136,7 @@ z-index: 1000;
 
 /* White block below nav for home indicator */
 #bottom-nav::after {
-content: ‘’;
+content: "";
 position: absolute;
 top: 100%; left: 0; right: 0;
 height: 50px;
@@ -145,16 +152,16 @@ cursor:pointer;padding:2px 0;transition:all .2s;position:relative;
 .nav-tab.active svg{color:#FF385C;}
 .nav-tab.active .nl{color:#FF385C;font-weight:700;}
 .nav-tab.active::before{
-content:’’;position:absolute;top:-10px;
+content:"";position:absolute;top:-10px;
 width:28px;height:3px;background:#FF385C;border-radius:0 0 3px 3px;
 }
 
 /* ── TYPOGRAPHY ── */
-.t-display{font-family:var(–font-d);font-weight:500;letter-spacing:-.5px;}
-.t-wordmark{font-family:var(–font-b);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#717171;}
+.t-display{font-family:var(--font-d);font-weight:500;letter-spacing:-.5px;}
+.t-wordmark{font-family:var(--font-b);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#717171;}
 
 /* ── BUTTONS ── */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:999px;font-family:var(–font-b);font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all .18s;width:100%;letter-spacing:-.1px;-webkit-appearance:none;}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 24px;border-radius:999px;font-family:var(--font-b);font-size:15px;font-weight:700;border:none;cursor:pointer;transition:all .18s;width:100%;letter-spacing:-.1px;-webkit-appearance:none;}
 .btn-primary{background:#FF385C;color:#fff;}
 .btn-primary:active{opacity:.88;transform:scale(.98);}
 .btn-dark{background:#111111 !important;color:#ffffff !important;}
@@ -163,11 +170,18 @@ width:28px;height:3px;background:#FF385C;border-radius:0 0 3px 3px;
 .btn-outline:active{background:#F7F7F7;}
 .btn-ghost{background:#F7F7F7;color:#111111;}
 .btn-sm{padding:11px 20px;font-size:13px;}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+[role="button"],button,.btn,.nav-tab,.pill,.filter-btn,.icon-btn{touch-action:manipulation;}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[role="button"]:focus-visible{outline:3px solid rgba(255,56,92,.45);outline-offset:3px;}
+.global-back{position:relative;top:auto;left:auto;width:42px;height:42px;margin:16px 0 0 20px;border-radius:50%;border:1px solid #E0E0E0;background:#FFFFFF;box-shadow:0 2px 12px rgba(0,0,0,.08);display:none;align-items:center;justify-content:center;color:#111;z-index:10;}
+.global-back.visible{display:flex;}
+.global-back svg{width:20px;height:20px;}
+.screen.has-global-back{padding-top:0;}
 .btn-xs{padding:8px 16px;font-size:12px;width:auto;}
 
 /* ── INPUTS ── */
 .lbl{display:block;font-size:12px;font-weight:700;color:#717171;text-transform:uppercase;letter-spacing:.6px;margin-bottom:7px;}
-.inp{width:100%;background:#fff;border:1.5px solid #E0E0E0;border-radius:16px;padding:14px 16px;font-family:var(–font-b);font-size:15px;color:#111111;outline:none;-webkit-appearance:none;box-sizing:border-box;}
+.inp{width:100%;background:#fff;border:1.5px solid #E0E0E0;border-radius:16px;padding:14px 16px;font-family:var(--font-b);font-size:15px;color:#111111;outline:none;-webkit-appearance:none;box-sizing:border-box;}
 .inp:focus{border-color:#111111;}
 .inp::placeholder{color:#B0B0B0;}
 select.inp{cursor:pointer;}
@@ -198,7 +212,7 @@ textarea.inp{resize:none;min-height:90px;line-height:1.5;}
 .search-bar{flex:1;display:flex;align-items:center;gap:10px;background:#ffffff;border:1.5px solid #E0E0E0;border-radius:999px;padding:13px 18px;box-shadow:0 1px 6px rgba(0,0,0,0.07);transition:all .2s;cursor:pointer;}
 .search-bar:focus-within{border-color:#111111;box-shadow:0 2px 12px rgba(0,0,0,0.1);}
 .search-bar svg{width:17px;height:17px;color:#B0B0B0;flex-shrink:0;}
-.search-bar input{flex:1;border:none;outline:none;font-family:var(–font-b);font-size:14px;color:#111111;background:transparent;}
+.search-bar input{flex:1;border:none;outline:none;font-family:var(--font-b);font-size:14px;color:#111111;background:transparent;}
 .search-bar input::placeholder{color:#B0B0B0;}
 .filter-btn{width:50px;height:50px;background:#ffffff;border:1.5px solid #E0E0E0;border-radius:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,0.07);flex-shrink:0;transition:all .15s;}
 .filter-btn:active{background:#F7F7F7;transform:scale(.95);}
@@ -234,7 +248,7 @@ letter-spacing:.1px;
 .fc-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#EBEBEB;}
 .fc-grad{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.0) 30%,rgba(0,0,0,.68) 100%);}
 .fc-body{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;}
-.fc-name{font-family:var(–font-d);font-size:18px;font-weight:500;color:#fff;line-height:1.2;}
+.fc-name{font-family:var(--font-d);font-size:18px;font-weight:500;color:#fff;line-height:1.2;}
 .fc-sub{font-size:11px;color:rgba(255,255,255,.72);margin-top:2px;}
 .fc-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:9px;}
 .fc-rating{display:flex;align-items:center;gap:4px;font-size:12px;color:rgba(255,255,255,.9);font-weight:500;}
@@ -273,10 +287,10 @@ letter-spacing:.1px;
 .modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:3000;display:none;align-items:flex-end;}
 .modal-overlay.open{display:flex;animation:fadeIn .2s ease;}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal-sheet{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + var(–safe-b));max-height:92dvh;overflow-y:auto;animation:sheetUp .3s cubic-bezier(.34,1.56,.64,1);}
+.modal-sheet{width:100%;background:#fff;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + var(--safe-b));max-height:92dvh;overflow-y:auto;animation:sheetUp .3s cubic-bezier(.34,1.56,.64,1);}
 @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .modal-handle{width:40px;height:4px;background:#E0E0E0;border-radius:2px;margin:0 auto 20px;}
-.modal-title{font-family:var(–font-d);font-size:22px;font-weight:500;margin-bottom:20px;letter-spacing:-.3px;}
+.modal-title{font-family:var(--font-d);font-size:22px;font-weight:500;margin-bottom:20px;letter-spacing:-.3px;}
 
 /* ── DETAIL PAGE ── */
 /* ── DETAIL PHOTO GALLERY ── */
@@ -286,7 +300,13 @@ width: 100%;
 height: 300px;
 overflow: hidden;
 background: #111;
+touch-action: pan-y;
+overscroll-behavior: contain;
+cursor: grab;
+user-select: none;
+-webkit-user-select: none;
 }
+.detail-gallery.dragging{cursor:grabbing;}
 .gallery-track {
 display: flex;
 height: 100%;
@@ -303,6 +323,7 @@ background-color: #111;
 background-size: cover;
 background-position: center;
 background-repeat: no-repeat;
+-webkit-user-drag: none;
 }
 .gallery-slide .slide-overlay {
 position: absolute; inset: 0;
@@ -399,6 +420,7 @@ overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 .info-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;}
 .info-chip{display:flex;align-items:center;gap:6px;background:#F7F7F7;border-radius:999px;padding:7px 13px;font-size:13px;color:#484848;font-weight:500;}
 .fac-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.fac-dot{width:6px;height:6px;border-radius:50%;background:#00A699;display:inline-block;margin-right:8px;flex-shrink:0;}
 .fac-item{display:flex;align-items:center;gap:8px;background:#F7F7F7;border-radius:10px;padding:11px 13px;font-size:13px;color:#484848;font-weight:500;}
 .sticky-bar{position:sticky;bottom:0;background:#fff;border-top:1px solid #EBEBEB;padding:14px 20px;display:flex;gap:12px;align-items:center;}
 .sticky-price{font-size:18px;font-weight:700;color:#111111;}
@@ -433,145 +455,112 @@ overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 .bk-total{font-size:16px;font-weight:700;color:#FF385C;}
 
 /* ── CONFIRM SCREEN ── */
-.confirm-screen-wrap { background: #fff; min-height: 100%; }
-
-/* Top status banner */
-.confirm-banner {
-background: linear-gradient(150deg, #0A0A0A 0%, #1C1C1C 100%);
-padding: 48px 24px 36px;
-text-align: center;
-position: relative;
-overflow: hidden;
+.confirm-screen-wrap{
+min-height:100%;
+background:#FFFFFF;
+padding-bottom:24px;
 }
-.confirm-banner::before {
-content: ‘’;
-position: absolute;
-top: -60px; left: 50%; transform: translateX(-50%);
-width: 280px; height: 280px;
-background: radial-gradient(circle, rgba(0,166,153,0.18) 0%, transparent 70%);
-border-radius: 50%;
+.confirm-banner{
+background:linear-gradient(145deg,#101010 0%,#1D1D1D 100%);
+padding:64px 24px 34px;
+text-align:center;
+position:relative;
+overflow:hidden;
 }
-.confirm-icon-ring {
-width: 76px; height: 76px;
-border-radius: 50%;
-border: 2px solid rgba(0,166,153,0.4);
-display: flex; align-items: center; justify-content: center;
-margin: 0 auto 20px;
-background: rgba(0,166,153,0.08);
-animation: ringIn .6s cubic-bezier(.34,1.56,.64,1);
-position: relative;
+.confirm-banner::before{
+content:"";
+position:absolute;
+inset:auto -70px -130px auto;
+width:260px;height:260px;border-radius:50%;
+background:radial-gradient(circle,rgba(0,166,153,.18),transparent 68%);
+pointer-events:none;
 }
-@keyframes ringIn {
-from { transform: scale(0.4); opacity: 0; }
-to   { transform: scale(1);   opacity: 1; }
+.confirm-banner::after{
+content:"";
+position:absolute;
+inset:-120px auto auto -95px;
+width:230px;height:230px;border-radius:50%;
+background:radial-gradient(circle,rgba(255,255,255,.06),transparent 70%);
+pointer-events:none;
 }
-.confirm-icon-ring svg {
-width: 36px; height: 36px;
-color: #00A699;
-animation: checkDraw .5s ease .3s both;
+.confirm-icon-ring{
+width:62px;height:62px;border-radius:50%;
+display:flex;align-items:center;justify-content:center;
+background:rgba(0,166,153,.11);
+border:1.5px solid rgba(0,166,153,.35);
+color:#50D9CF;
+margin:0 auto 18px;
+position:relative;z-index:1;
 }
-@keyframes checkDraw {
-from { opacity: 0; transform: scale(0.5); }
-to   { opacity: 1; transform: scale(1); }
+.confirm-icon-ring svg{width:28px;height:28px;}
+.confirm-title{
+font-family:var(--font-d);
+font-size:26px;font-weight:500;
+color:#fff;letter-spacing:-.4px;
+line-height:1.15;margin-bottom:8px;
+position:relative;z-index:1;
 }
-.confirm-title {
-font-family: var(–font-d);
-font-size: 26px; font-weight: 500;
-color: #fff; letter-spacing: -.4px;
-margin-bottom: 6px;
+.confirm-subtitle{
+font-size:13px;color:rgba(255,255,255,.68);
+line-height:1.55;max-width:320px;margin:0 auto;
+position:relative;z-index:1;
 }
-.confirm-subtitle {
-font-size: 13px; color: rgba(255,255,255,.5);
-font-weight: 400; letter-spacing: .2px;
+.booking-ref-new{
+position:relative;z-index:1;
+display:inline-flex;align-items:center;gap:10px;
+margin-top:20px;
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.16);
+border-radius:999px;
+padding:9px 16px;
 }
-
-/* Booking ID pill */
-.booking-ref-new {
-display: inline-flex; align-items: center; gap: 8px;
-background: rgba(255,255,255,.07);
-border: 1px solid rgba(255,255,255,.14);
-border-radius: 999px;
-padding: 8px 20px;
-margin-top: 18px;
-font-family: ‘Courier New’, monospace;
-font-size: 15px; font-weight: 700;
-color: rgba(255,255,255,.9);
-letter-spacing: 2.5px;
+.booking-ref-new span:first-child{font-size:10px;font-weight:700;color:rgba(255,255,255,.46);letter-spacing:1px;text-transform:uppercase;font-family:var(--font-b);}
+.booking-ref-new #conf-ref{color:#fff!important;font-family:'Courier New',monospace!important;font-size:14px!important;font-weight:700!important;letter-spacing:1.8px!important;}
+.confirm-steps-section{
+padding:22px 24px 20px;
+background:#fff;
+border-bottom:1px solid #F0F0F0;
 }
-.booking-ref-new span {
-font-size: 10px; font-weight: 600;
-color: rgba(255,255,255,.4);
-text-transform: uppercase; letter-spacing: 1px;
-font-family: var(–font-b);
+.confirm-section-title{font-size:12px;font-weight:800;color:#111;text-transform:uppercase;letter-spacing:.65px;margin-bottom:16px;}
+.confirm-steps{display:flex;align-items:flex-start;gap:0;padding:0;}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px;flex:1;position:relative;}
+.step:not(:last-child)::after{content:"";position:absolute;top:14px;left:calc(50% + 14px);right:calc(-50% + 14px);height:1.5px;background:#E8E8E8;border-radius:2px;}
+.step.done:not(:last-child)::after{background:#00A699;}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;z-index:1;}
+.step.done .step-dot{background:#00A699;color:#fff;}
+.step.active .step-dot{background:#111;color:#fff;}
+.step.idle .step-dot{background:#fff;border:1.5px solid #E0E0E0;color:#B0B0B0;}
+.step-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.35px;color:#717171;text-align:center;line-height:1.25;}
+.step.done .step-lbl{color:#00A699;}.step.active .step-lbl{color:#111;}
+.confirm-detail-card{
+margin:20px 20px 0;
+background:#fff;
+border-radius:20px;
+border:1px solid #EBEBEB;
+overflow:hidden;
 }
-
-/* Status steps */
-.confirm-steps {
-display: flex; align-items: center;
-padding: 20px 24px;
-gap: 0;
+.confirm-card-header{background:#fff;padding:15px 18px;border-bottom:1px solid #EBEBEB;display:flex;align-items:center;gap:10px;}
+.confirm-card-header svg{width:16px;height:16px;color:#111;}
+.confirm-card-header span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.65px;color:#111;}
+.cdr{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:13px 18px;border-bottom:1px solid #F1F1F1;}
+.cdr:last-child{border-bottom:none;}
+.cdr-lbl{font-size:12px;color:#717171;font-weight:600;}
+.cdr-val{font-size:13px;font-weight:700;color:#111;text-align:right;line-height:1.35;}
+.cdr-total{font-size:17px;font-weight:800;color:#111;}
+.confirm-next-section{
+margin:22px 20px 0;
+padding:0;
 }
-.step {
-display: flex; flex-direction: column; align-items: center;
-gap: 6px; flex: 1; position: relative;
-}
-.step:not(:last-child)::after {
-content: ‘’;
-position: absolute;
-top: 14px; left: calc(50% + 14px);
-right: calc(-50% + 14px);
-height: 1.5px;
-background: #E0E0E0;
-}
-.step.done:not(:last-child)::after { background: #00A699; }
-.step-dot {
-width: 28px; height: 28px;
-border-radius: 50%;
-display: flex; align-items: center; justify-content: center;
-font-size: 11px; font-weight: 700;
-flex-shrink: 0; z-index: 1;
-}
-.step.done .step-dot { background: #00A699; color: #ffffff; }
-.step.active .step-dot { background: #111111; color: #ffffff; }
-.step.idle .step-dot { background: #F7F7F7; border: 1.5px solid #E0E0E0; color: #B0B0B0; }
-.step-lbl { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; color: #717171; text-align: center; }
-.step.done .step-lbl { color: #00A699; }
-.step.active .step-lbl { color: #111111; font-weight: 700; }
-
-/* Detail card */
-.confirm-detail-card {
-margin: 0 20px;
-background: #F7F7F7;
-border-radius: 20px;
-border: 1px solid #EBEBEB;
-overflow: hidden;
-}
-.confirm-card-header {
-background: #fff;
-padding: 14px 18px;
-border-bottom: 1px solid #EBEBEB;
-display: flex; align-items: center; gap: 10px;
-}
-.confirm-card-header svg { width: 16px; height: 16px; color: #717171; }
-.confirm-card-header span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: #717171; }
-.cdr { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; border-bottom: 1px solid #EBEBEB; }
-.cdr:last-child { border-bottom: none; }
-.cdr-lbl { font-size: 13px; color: #717171; }
-.cdr-val { font-size: 13px; font-weight: 600; color: #111111; }
-.cdr-total { font-size: 17px; font-weight: 700; color: #FF385C; }
-
-/* Notice box */
-.confirm-notice {
-margin: 14px 20px 0;
-background: rgba(0,166,153,.06);
-border: 1px solid rgba(0,166,153,.2);
-border-radius: 22px;
-padding: 14px 16px;
-display: flex; gap: 10px; align-items: flex-start;
-}
-.confirm-notice svg { width: 16px; height: 16px; color: #00A699; flex-shrink: 0; margin-top: 1px; }
-.confirm-notice p { font-size: 12px; color: #484848; line-height: 1.55; }
-
+.next-step-list{display:flex;flex-direction:column;gap:12px;}
+.next-step-item{display:flex;gap:12px;align-items:flex-start;background:#FAFAFA;border:1px solid #EFEFEF;border-radius:16px;padding:13px 14px;}
+.next-step-marker{width:24px;height:24px;border-radius:50%;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.next-step-copy{flex:1;}
+.next-step-copy strong{display:block;font-size:13px;color:#111;margin-bottom:2px;}
+.next-step-copy span{display:block;font-size:12px;color:#717171;line-height:1.45;}
+.confirm-notice{margin:18px 20px 0;background:#F7F7F7;border:1px solid #EBEBEB;border-radius:18px;padding:13px 15px;display:flex;gap:10px;align-items:flex-start;}
+.confirm-notice svg{width:16px;height:16px;color:#717171;flex-shrink:0;margin-top:1px;}
+.confirm-notice p{font-size:12px;color:#484848;line-height:1.55;}
+.confirm-actions{display:grid;grid-template-columns:1fr;gap:10px;padding:18px 20px 28px;}
 @keyframes popIn{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 
 /* ── PROFILE HERO ── */
@@ -590,11 +579,11 @@ width:62px;height:62px;
 border-radius:50%;
 background:linear-gradient(135deg,#FF385C,#FF8C42);
 display:flex;align-items:center;justify-content:center;
-font-family:var(–font-d);font-size:26px;font-weight:500;
+font-family:var(--font-d);font-size:26px;font-weight:500;
 color:#fff;flex-shrink:0;
 font-style:italic;
 }
-.ph-name{font-family:var(–font-d);font-size:22px;font-weight:500;color:#ffffff;letter-spacing:-.3px;}
+.ph-name{font-family:var(--font-d);font-size:22px;font-weight:500;color:#ffffff;letter-spacing:-.3px;}
 .ph-status{
 display:inline-flex;align-items:center;gap:5px;
 margin-top:5px;
@@ -620,7 +609,7 @@ margin-left:auto;flex-shrink:0;
 .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px;}
 .feat-card{background:#F7F7F7;border-radius:22px;padding:20px;cursor:pointer;transition:all .2s;border:1px solid #EBEBEB;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;position:relative;}
 .feat-card:active{transform:scale(.97);}
-.feat-icon{font-size:28px;margin-bottom:4px;}
+.feat-icon{margin-bottom:10px;}
 .feat-title{font-size:15px;font-weight:700;color:#111111;letter-spacing:-.2px;}
 .feat-sub{font-size:11px;color:#717171;margin-top:2px;}
 .feat-arrow{position:absolute;top:16px;right:16px;width:28px;height:28px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,0.07);}
@@ -629,7 +618,7 @@ margin-left:auto;flex-shrink:0;
 /* Host Card */
 .host-card{margin:14px 20px 0;background:linear-gradient(135deg,#FFF1F3,#FFF8F0);border:1.5px solid rgba(255,56,92,.14);border-radius:28px;padding:20px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
 .host-card:active{transform:scale(.98);}
-.host-icon{width:52px;height:52px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,0.07);}
+.host-icon{flex-shrink:0;}
 .host-text{flex:1;}
 .host-title{font-size:15px;font-weight:700;color:#111111;letter-spacing:-.2px;}
 .host-sub{font-size:12px;color:#717171;margin-top:3px;line-height:1.4;}
@@ -641,7 +630,7 @@ margin-left:auto;flex-shrink:0;
 .settings-lbl{font-size:11px;font-weight:700;color:#717171;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px;padding-left:2px;}
 .settings-list{background:#fff;border-radius:22px;border:1px solid #EBEBEB;overflow:hidden;}
 .sitem{display:flex;align-items:center;gap:14px;padding:14px 16px;cursor:pointer;transition:background .15s;position:relative;}
-.sitem:not(:last-child)::after{content:’’;position:absolute;bottom:0;left:54px;right:0;height:1px;background:#EBEBEB;}
+.sitem:not(:last-child)::after{content:"";position:absolute;bottom:0;left:54px;right:0;height:1px;background:#EBEBEB;}
 .sitem:active{background:#F7F7F7;}
 .sicon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .sicon svg{width:17px;height:17px;}
@@ -657,12 +646,72 @@ margin-left:auto;flex-shrink:0;
 .bh-foot{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid #EBEBEB;}
 .bh-ref{font-size:12px;color:#B0B0B0;}
 .bh-price{font-size:16px;font-weight:700;color:#111111;}
+.booking-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px;padding:10px;background:#F7F7F7;border-radius:14px;border:1px solid #EBEBEB;}
+.booking-step{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;}
+.booking-step-dot{width:18px;height:18px;border-radius:50%;background:#E0E0E0;color:#717171;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;}
+.booking-step.done .booking-step-dot{background:#00A699;color:#fff;}
+.booking-step.active .booking-step-dot{background:#111;color:#fff;}
+.booking-step.rejected .booking-step-dot{background:#FF385C;color:#fff;}
+.booking-step-label{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.25px;color:#717171;text-align:center;line-height:1.2;}
+.booking-step.done .booking-step-label{color:#00A699;}
+.booking-step.active .booking-step-label{color:#111;}
+.booking-step.rejected .booking-step-label{color:#FF385C;}
+.search-tools{padding:0 20px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.search-tools .inp{padding:11px 12px;border-radius:14px;font-size:13px;font-weight:600;background:#F7F7F7;}
+.req-note{margin-top:10px;background:#FFF7F0;border:1px solid #FFE0C2;border-radius:14px;padding:10px 12px;font-size:12px;color:#7A4A18;line-height:1.45;}
+.admin-queue{padding:0 20px;margin-top:18px;}
+.admin-card{background:#fff;border:1px solid #EBEBEB;border-radius:22px;padding:16px;box-shadow:0 1px 8px rgba(0,0,0,.06);margin-bottom:12px;}
+.admin-card-title{font-size:15px;font-weight:800;color:#111;margin-bottom:4px;}
+.admin-card-meta{font-size:12px;color:#717171;line-height:1.5;}
+.admin-actions{display:flex;gap:8px;margin-top:12px;}
+.services-hero{padding:24px 20px 0;}
+.services-headline{font-family:var(--font-d);font-size:30px;font-weight:500;color:#111;line-height:1.14;letter-spacing:-.5px;margin-top:8px;}
+.services-sub{font-size:14px;color:#717171;line-height:1.55;margin-top:8px;max-width:330px;}
+.services-pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:18px 20px 10px;}
+.services-pills::-webkit-scrollbar{display:none;}
+.service-home-list{padding:0 20px;display:flex;flex-direction:column;gap:14px;}
+.service-home-card{height:168px;border-radius:26px;overflow:hidden;position:relative;background-size:cover;background-position:center;cursor:pointer;box-shadow:0 2px 18px rgba(0,0,0,.08);}
+.service-home-card::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.18));}
+.service-home-card-body{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;}
+.service-home-title{font-family:var(--font-d);font-size:24px;font-weight:500;line-height:1.1;margin-bottom:5px;}
+.service-home-sub{font-size:12px;color:rgba(255,255,255,.76);line-height:1.4;max-width:230px;}
+.service-home-meta{display:inline-flex;width:max-content;margin-top:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;color:#fff;}
+.services-plan-card{margin:18px 20px 0;background:#F7F7F7;border:1px solid #EBEBEB;border-radius:22px;padding:16px;}
+.services-bottom-cta{padding:18px 20px 28px;}
+.service-category-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.service-card{background:#fff;border:1.5px solid #EBEBEB;border-radius:20px;padding:14px;cursor:pointer;transition:all .18s;min-height:118px;display:flex;flex-direction:column;justify-content:space-between;}
+.service-card:active{transform:scale(.98);background:#F7F7F7;}
+.service-card-title{font-size:14px;font-weight:800;color:#111;margin-bottom:4px;}
+.service-card-sub{font-size:12px;color:#717171;line-height:1.4;}
+.service-card-meta{font-size:11px;color:#FF385C;font-weight:800;margin-top:10px;}
+.selected-service-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+.selected-service-item{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:#F7F7F7;border:1px solid #EBEBEB;border-radius:16px;padding:12px 14px;}
+.selected-service-name{font-size:13px;font-weight:800;color:#111;line-height:1.25;}
+.selected-service-meta{font-size:11px;color:#717171;margin-top:3px;line-height:1.35;}
+.selected-service-remove{font-size:12px;font-weight:800;color:#FF385C;cursor:pointer;white-space:nowrap;}
+.provider-card{background:#fff;border:1px solid #EBEBEB;border-radius:22px;overflow:hidden;box-shadow:0 1px 8px rgba(0,0,0,.06);cursor:pointer;}
+.provider-cover{height:120px;background-size:cover;background-position:center;background-color:#EBEBEB;position:relative;}
+.provider-badge{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 10px;font-size:10px;font-weight:800;color:#111;}
+.provider-body{padding:14px 16px;}
+.provider-name{font-size:16px;font-weight:800;color:#111;margin-bottom:4px;}
+.provider-meta{font-size:12px;color:#717171;line-height:1.5;}
+.provider-price{font-size:14px;font-weight:800;color:#111;margin-top:8px;}
+.portfolio-strip{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:12px 20px 2px;}
+.portfolio-strip::-webkit-scrollbar{display:none;}
+.portfolio-img{width:142px;height:112px;border-radius:16px;background-size:cover;background-position:center;flex-shrink:0;border:1px solid #EBEBEB;}
+.package-card{background:#fff;border:1px solid #EBEBEB;border-radius:20px;padding:16px;margin-bottom:12px;}
+.package-title{font-size:15px;font-weight:800;color:#111;margin-bottom:4px;}
+.package-price{font-size:18px;font-weight:800;color:#FF385C;margin:8px 0;}
+.package-includes{font-size:12px;color:#717171;line-height:1.55;margin-bottom:12px;}
+.service-summary-lines{border-top:1px solid #EBEBEB;margin-top:8px;padding-top:8px;}
+.service-summary-line{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#484848;padding:5px 0;}
+.service-summary-line span:last-child{font-weight:700;color:#111;}
 
 /* Owner dashboard */
 .owner-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px;}
 .ostat{background:#fff;border:1px solid #EBEBEB;border-radius:22px;padding:18px;box-shadow:0 1px 4px rgba(0,0,0,0.07);}
-.ostat-icon{font-size:22px;margin-bottom:8px;}
-.ostat-num{font-family:var(–font-d);font-size:26px;font-weight:500;letter-spacing:-.5px;margin-bottom:2px;}
+.ostat-icon{margin-bottom:12px;}
+.ostat-num{font-family:var(--font-d);font-size:26px;font-weight:500;letter-spacing:-.5px;margin-bottom:2px;}
 .ostat-lbl{font-size:12px;color:#717171;}
 .ostat.c-red .ostat-num{color:#FF385C;}
 .ostat.c-green .ostat-num{color:#00A699;}
@@ -703,17 +752,38 @@ margin-left:auto;flex-shrink:0;
 /* Upload area */
 .upload-area{border:2px dashed #E0E0E0;border-radius:22px;padding:28px 20px;text-align:center;cursor:pointer;transition:all .2s;}
 .upload-area:active{border-color:#111111;background:#F7F7F7;}
+.icon-shell{width:40px;height:40px;border-radius:14px;background:#ffffff;border:1px solid rgba(17,17,17,.08);display:flex;align-items:center;justify-content:center;color:#111111;box-shadow:0 1px 8px rgba(0,0,0,.05);}
+.icon-shell svg{width:20px;height:20px;}
+.icon-shell.icon-soft{background:linear-gradient(135deg,#FFFFFF,#F7F7F7);}
+.icon-shell.icon-accent{background:rgba(255,56,92,.08);border-color:rgba(255,56,92,.16);color:#FF385C;}
+.icon-shell.icon-green{background:rgba(0,166,153,.08);border-color:rgba(0,166,153,.16);color:#00A699;}
+.icon-shell.icon-gold{background:rgba(232,163,0,.10);border-color:rgba(232,163,0,.18);color:#B97800;}
+.ostat-icon .icon-shell{width:38px;height:38px;}
+.upload-icon{margin:0 auto 10px;}
+.fac-check{letter-spacing:-.1px;}
 
 /* Notification dot */
 .notif-dot{position:absolute;top:2px;right:2px;width:8px;height:8px;background:#FF385C;border-radius:50%;border:2px solid #fff;}
 
 /* Auth */
-.auth-logo{font-family:var(–font-d);font-size:34px;font-weight:500;letter-spacing:-.5px;color:#111111;margin-bottom:4px;}
-.auth-logo em{color:#FF385C;font-style:italic;}
-.auth-sub{font-size:15px;color:#717171;margin-bottom:36px;line-height:1.5;}
-.role-toggle{display:flex;gap:0;background:#F7F7F7;border:1.5px solid #EBEBEB;border-radius:16px;padding:4px;margin-bottom:24px;}
-.rtab{flex:1;padding:10px;text-align:center;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;color:#717171;-webkit-tap-highlight-color:transparent;}
-.rtab.active{background:#fff;color:#111111;box-shadow:0 1px 4px rgba(0,0,0,0.07);}
+.auth-shell{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:44px 24px 34px;max-width:520px;margin:0 auto;}
+.auth-brand{margin-bottom:26px;}
+.auth-kicker{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#B0B0B0;margin-bottom:10px;}
+.auth-logo{font-family:var(--font-d);font-size:38px;font-weight:500;letter-spacing:-.7px;color:#111111;margin-bottom:8px;line-height:1;}
+.auth-logo em{color:#FF385C;font-style:italic;font-weight:300;}
+.auth-sub{font-size:15px;color:#717171;line-height:1.55;max-width:310px;}
+.auth-card{background:#fff;border:1px solid #EBEBEB;border-radius:28px;padding:20px;box-shadow:0 8px 34px rgba(0,0,0,.06);}
+.role-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#F7F7F7;border:1.5px solid #EBEBEB;border-radius:18px;padding:4px;margin-bottom:22px;}
+.rtab{padding:11px 10px;text-align:center;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;color:#717171;-webkit-tap-highlight-color:transparent;}
+.rtab.active{background:#fff;color:#111111;box-shadow:0 1px 8px rgba(0,0,0,0.08);}
+.auth-forgot-row{text-align:right;margin:-8px 0 20px;}
+.auth-forgot-row span{font-size:13px;color:#FF385C;font-weight:700;cursor:pointer;}
+.auth-footer-note{text-align:center;margin-top:18px;font-size:12px;color:#717171;line-height:1.5;}
+.auth-register-link{text-align:center;margin-top:14px;font-size:13px;color:#717171;}
+.auth-register-link span{color:#FF385C;font-weight:700;cursor:pointer;}
+.auth-screen.admin-mode .auth-card{border-color:#E0E0E0;}
+.auth-screen.admin-mode .auth-logo em{color:#111;font-style:normal;}
+.auth-screen.admin-mode .auth-kicker{color:#111;}
 
 /* Review */
 .review{background:#F7F7F7;border-radius:14px;padding:14px;margin-bottom:10px;}
@@ -806,13 +876,13 @@ Notch: 47pt top  |  Home bar: 34pt bottom
 .cal-cell { font-size: 13px; border-radius: 9px; }
 
 /* Bottom sheet modals */
-.modal-sheet { padding: 18px 18px calc(18px + var(–safe-b)); }
+.modal-sheet { padding: 18px 18px calc(18px + var(--safe-b)); }
 
 /* Auth screen top padding — accounts for notch */
 .auth-screen > div { padding-top: max(60px, env(safe-area-inset-top, 47px)) !important; }
 
 /* Toast — above home indicator */
-#toast { bottom: calc(var(–nav-h) + var(–safe-b) + 10px); }
+#toast { bottom: calc(var(--nav-h) + var(--safe-b) + 10px); }
 
 /* Screen headers that need notch clearance */
 .sec-hdr:first-child { padding-top: 20px; }
@@ -822,7 +892,6 @@ Notch: 47pt top  |  Home bar: 34pt bottom
 @media screen and (orientation: landscape) {
 html { font-size: 14px; }
 .detail-gallery { height: 200px; }
-#bottom-nav { display: none !important; }
 }
 
 </style>
@@ -835,64 +904,70 @@ html { font-size: 14px; }
 ══════════════════════════════════════ -->
 
 <div class="auth-screen scroll-y active" id="auth-login">
-  <div style="padding:60px 24px 40px;display:flex;flex-direction:column;">
-    <div style="flex:1;">
-      <div class="auth-logo">Venue<em>Book</em></div>
-      <p class="auth-sub">Discover & book the perfect<br>event venue near you</p>
-
-  <div class="role-toggle" id="role-toggle">
-    <div class="rtab active" onclick="setRole('customer',this)">Customer</div>
-    <div class="rtab" onclick="setRole('owner',this)">Hall Owner</div>
-    <div class="rtab" onclick="setRole('admin',this)">Admin</div>
-  </div>
-
-  <div class="inp-group">
-    <label class="lbl">Email Address</label>
-    <div class="inp-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      <input class="inp" type="email" id="l-email" placeholder="you@example.com" value="customer@demo.com">
+  <div class="auth-shell">
+    <div class="auth-brand">
+      <div class="auth-kicker" id="auth-kicker">Venue booking platform</div>
+      <h1 class="auth-logo" id="auth-title">Venue<em>Book</em></h1>
+      <p class="auth-sub" id="auth-subtitle">Discover and book verified event venues with a clean, simple booking flow.</p>
     </div>
-  </div>
-  <div class="inp-group">
-    <label class="lbl">Password</label>
-    <div class="inp-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      <input class="inp" type="password" id="l-pass" placeholder="••••••••" value="demo123">
-    </div>
-  </div>
-  <div style="text-align:right;margin:-8px 0 20px;"><span style="font-size:13px;color:#FF385C;font-weight:600;cursor:pointer;">Forgot password?</span></div>
-  <button class="btn btn-dark" onclick="doLogin()">Sign In</button>
-  <button class="btn btn-outline mt12" onclick="goTo('auth-login','auth-register')">Create Account</button>
-</div>
-<div style="text-align:center;margin-top:24px;font-size:13px;color:#717171;">
-  Demo — credentials pre-filled for each role
-</div>
 
+    <div class="auth-card">
+      <div class="role-toggle" id="role-toggle">
+        <div class="rtab active" onclick="setRole('customer',this)">Customer</div>
+        <div class="rtab" onclick="setRole('owner',this)">Hall Owner</div>
+      </div>
+
+      <div class="inp-group">
+        <label class="lbl" for="l-email">Email Address</label>
+        <div class="inp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <input class="inp" type="email" id="l-email" placeholder="you@example.com" value="customer@demo.com" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="inp-group">
+        <label class="lbl" for="l-pass">Password</label>
+        <div class="inp-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input class="inp" type="password" id="l-pass" placeholder="••••••••" value="demo123" autocomplete="current-password" required>
+        </div>
+      </div>
+
+      <div class="auth-forgot-row" id="auth-forgot"><span>Forgot password?</span></div>
+      <button class="btn btn-dark" id="login-btn" onclick="doLogin()">Sign In</button>
+      <button class="btn btn-outline mt12" id="create-account-btn" onclick="goTo('auth-login','auth-register')">Create Account</button>
+      <div class="auth-footer-note" id="auth-demo-note">Demo customer and owner credentials are pre-filled by role.</div>
+    </div>
   </div>
 </div>
 
 <!-- AUTH: REGISTER -->
 
 <div class="auth-screen scroll-y" id="auth-register">
-  <div style="padding:60px 24px 40px;display:flex;flex-direction:column;">
-    <div onclick="goTo('auth-register','auth-login')" style="display:flex;align-items:center;gap:8px;margin-bottom:24px;cursor:pointer;color:#717171;">
+  <div class="auth-shell">
+    <div onclick="goTo('auth-register','auth-login')" style="display:flex;align-items:center;gap:8px;margin-bottom:24px;cursor:pointer;color:#717171;width:max-content;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
-      <span style="font-size:14px;font-weight:500;">Back</span>
+      <span style="font-size:14px;font-weight:600;">Back</span>
     </div>
-    <div class="auth-logo" style="font-size:26px;">Create Account</div>
-    <p style="font-size:14px;color:#717171;margin:6px 0 28px;">Join thousands booking venues daily</p>
-    <div class="inp-group"><label class="lbl">Full Name</label><input class="inp" id="r-name" placeholder="Your full name"></div>
-    <div class="inp-group"><label class="lbl">Email</label><input class="inp" id="r-email" type="email" placeholder="you@example.com"></div>
-    <div class="inp-group"><label class="lbl">Password</label><input class="inp" id="r-pass" type="password" placeholder="Create a password"></div>
-    <div class="inp-group">
-      <label class="lbl">I am a</label>
-      <select class="inp" id="r-role">
-        <option value="customer">Customer / Event Planner</option>
-        <option value="owner">Hall / Venue Owner</option>
-      </select>
+    <div class="auth-brand" style="margin-bottom:20px;">
+      <div class="auth-kicker">Create your account</div>
+      <h2 class="auth-logo" style="font-size:30px;">Start with Venue<em>Book</em></h2>
+      <p class="auth-sub">Create a customer or owner account to manage venue discovery and bookings.</p>
     </div>
-    <button class="btn btn-dark mt8" onclick="doRegister()">Create Account</button>
-    <div style="text-align:center;margin-top:16px;font-size:13px;color:#717171;">Already have an account? <span style="color:#FF385C;font-weight:600;cursor:pointer;" onclick="goTo('auth-register','auth-login')">Sign in</span></div>
+    <div class="auth-card">
+      <div class="inp-group"><label class="lbl" for="r-name">Full Name</label><input class="inp" id="r-name" placeholder="Your full name" autocomplete="name" required></div>
+      <div class="inp-group"><label class="lbl" for="r-email">Email</label><input class="inp" id="r-email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="inp-group"><label class="lbl" for="r-pass">Password</label><input class="inp" id="r-pass" type="password" placeholder="Create a password" autocomplete="new-password" minlength="6" required></div>
+      <div class="inp-group">
+        <label class="lbl" for="r-role">I am a</label>
+        <select class="inp" id="r-role">
+          <option value="customer">Customer / Event Planner</option>
+          <option value="owner">Hall / Venue Owner</option>
+        </select>
+      </div>
+      <button class="btn btn-dark mt8" onclick="doRegister()">Create Account</button>
+      <div class="auth-register-link">Already have an account? <span onclick="goTo('auth-register','auth-login')">Sign in</span></div>
+    </div>
   </div>
 </div>
 
@@ -902,16 +977,20 @@ html { font-size: 14px; }
 
 <div id="main-app" style="display:none;height:100%;">
 
+<button class="global-back" id="global-back" type="button" onclick="goBack()" aria-label="Go back">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+</button>
+
 <!-- BOTTOM NAV -->
 
-<nav id="bottom-nav">
+<nav id="bottom-nav" aria-label="Primary navigation">
   <div class="nav-tab active" id="nt-home" onclick="navTo('home')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
     <span class="nl">Explore</span>
   </div>
-  <div class="nav-tab" id="nt-saved" onclick="navTo('saved')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-    <span class="nl">Saved</span>
+  <div class="nav-tab" id="nt-services" onclick="navTo('services')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+    <span class="nl">Services</span>
   </div>
   <div class="nav-tab" id="nt-bookings" onclick="navTo('bookings')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -935,32 +1014,15 @@ html { font-size: 14px; }
     <div class="icon-btn" onclick="showToast('No new notifications')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
   </div>
   <div style="padding:14px 20px 0;">
-    <div style="font-family:var(--font-d);font-size:28px;font-weight:500;color:#111111;line-height:1.18;letter-spacing:-.5px;" id="home-headline">Find Your<br><em style="color:#FF385C;">Perfect</em> Venue</div>
+    <h1 style="font-family:var(--font-d);font-size:28px;font-weight:500;color:#111111;line-height:1.18;letter-spacing:-.5px;" id="home-headline">Find Your<br><em style="color:#FF385C;">Perfect</em> Venue</h1>
   </div>
   <div class="search-wrap">
     <div class="search-bar" onclick="navTo('search')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input placeholder="Search city or venue..." readonly>
+      <input placeholder="Search city or venue..." aria-label="Search city or venue" readonly>
     </div>
     <div class="filter-btn" onclick="openModal('filter-modal')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-    </div>
-  </div>
-
-  <!-- Stats row -->
-
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 20px 0;">
-    <div style="background:#F7F7F7;border-radius:14px;padding:14px 12px;text-align:center;border:1.5px solid #EBEBEB;">
-      <div style="font-family:var(--font-d);font-size:20px;font-weight:500;color:#FF385C;">240+</div>
-      <div style="font-size:11px;color:#717171;margin-top:2px;">Venues</div>
-    </div>
-    <div style="background:#F7F7F7;border-radius:14px;padding:14px 12px;text-align:center;border:1.5px solid #EBEBEB;">
-      <div style="font-family:var(--font-d);font-size:20px;font-weight:500;color:#00A699;">18</div>
-      <div style="font-size:11px;color:#717171;margin-top:2px;">Cities</div>
-    </div>
-    <div style="background:#F7F7F7;border-radius:14px;padding:14px 12px;text-align:center;border:1.5px solid #EBEBEB;">
-      <div style="font-family:var(--font-d);font-size:20px;font-weight:500;color:#E8A300;">4.8&#9733;</div>
-      <div style="font-size:11px;color:#717171;margin-top:2px;">Avg Rating</div>
     </div>
   </div>
 
@@ -973,11 +1035,11 @@ html { font-size: 14px; }
   <div style="padding:8px 0 12px;">
     <div class="pills" id="cat-pills">
       <div class="pill active" onclick="setPill(this,'all')">All</div>
-      <div class="pill" onclick="setPill(this,'wedding')">&#128141; Weddings</div>
-      <div class="pill" onclick="setPill(this,'corporate')">&#128188; Corporate</div>
-      <div class="pill" onclick="setPill(this,'party')">&#127881; Parties</div>
-      <div class="pill" onclick="setPill(this,'concert')">&#127925; Concerts</div>
-      <div class="pill" onclick="setPill(this,'exhibition')">&#128444; Exhibitions</div>
+      <div class="pill" onclick="setPill(this,'wedding')">Weddings</div>
+      <div class="pill" onclick="setPill(this,'corporate')">Corporate</div>
+      <div class="pill" onclick="setPill(this,'party')">Parties</div>
+      <div class="pill" onclick="setPill(this,'concert')">Concerts</div>
+      <div class="pill" onclick="setPill(this,'exhibition')">Exhibitions</div>
     </div>
   </div>
 
@@ -993,7 +1055,7 @@ html { font-size: 14px; }
     <div class="search-wrap" style="padding:0 0 12px;">
       <div class="search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input id="search-inp" placeholder="Search city or venue..." oninput="doSearch(this.value)">
+        <input id="search-inp" placeholder="Search city or venue..." aria-label="Search city or venue" oninput="doSearch(this.value)">
       </div>
       <div class="filter-btn" onclick="openModal('filter-modal')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
@@ -1001,6 +1063,14 @@ html { font-size: 14px; }
     </div>
   </div>
   <div style="padding:0 20px 8px;font-size:13px;color:#717171;" id="search-count">All venues</div>
+  <div class="search-tools">
+    <select class="inp" id="search-cat" onchange="doSearch()" aria-label="Filter by venue type">
+      <option value="all">All types</option><option value="wedding">Wedding</option><option value="corporate">Corporate</option><option value="party">Party</option><option value="concert">Concert</option><option value="exhibition">Exhibition</option>
+    </select>
+    <select class="inp" id="search-sort" onchange="doSearch()" aria-label="Sort venues">
+      <option value="recommended">Recommended</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating-desc">Highest rated</option><option value="capacity-desc">Largest capacity</option>
+    </select>
+  </div>
   <div style="padding:0 20px;display:flex;flex-direction:column;gap:12px;" id="search-list"></div>
   <div class="pb mt16"></div>
 </div>
@@ -1100,18 +1170,26 @@ html { font-size: 14px; }
 
   <div class="sec-hdr mt16"><span class="sec-title">Event Details</span></div>
   <div class="pad">
-    <div class="inp-group"><label class="lbl">Event Type</label>
+    <div class="inp-group"><label class="lbl" for="bk-type">Event Type</label>
       <select class="inp" id="bk-type"><option value="">Select type</option><option>Wedding Ceremony</option><option>Corporate Meeting</option><option>Birthday Party</option><option>Concert / Show</option><option>Conference</option><option>Exhibition</option><option>Other</option></select>
     </div>
-    <div class="inp-group"><label class="lbl">Expected Guests</label><input class="inp" type="number" id="bk-guests" placeholder="e.g. 200"></div>
-    <div class="inp-group"><label class="lbl">Special Requirements</label><textarea class="inp" id="bk-notes" placeholder="Any special setup or requests..."></textarea></div>
+    <div class="inp-group"><label class="lbl" for="bk-guests">Expected Guests</label><input class="inp" type="number" id="bk-guests" placeholder="e.g. 200" min="1" inputmode="numeric"></div>
+    <div class="inp-group"><label class="lbl" for="bk-notes">Special Requirements</label><textarea class="inp" id="bk-notes" placeholder="Any special setup or requests..."></textarea></div>
+  </div>
+
+  <div class="sec-hdr mt16"><span class="sec-title">Event Services</span></div>
+  <div class="pad">
+    <div style="font-size:13px;color:#717171;line-height:1.5;margin-bottom:12px;">Browse trusted professionals, view portfolios, compare packages and add them to this event request.</div>
+    <div class="service-category-grid" id="booking-service-categories"></div>
+    <div class="selected-service-list" id="selected-services-list"></div>
   </div>
 
   <div class="mt12" style="margin:0 20px;" id="bk-summary-box">
     <div style="font-size:15px;font-weight:700;margin-bottom:12px;color:#111111;">Price Summary</div>
     <div class="bk-summary">
       <div class="bk-row"><span class="bk-lbl">Venue Rental</span><span class="bk-val" id="bs-price">—</span></div>
-      <div class="bk-row"><span class="bk-lbl">Service Fee (5%)</span><span class="bk-val" id="bs-fee">—</span></div>
+      <div id="bs-services" class="service-summary-lines"></div>
+      <div class="bk-row"><span class="bk-lbl">Platform Fee (5%)</span><span class="bk-val" id="bs-fee">—</span></div>
       <div class="bk-row"><span class="bk-lbl" style="color:#111111;font-weight:600;">Total</span><span class="bk-total" id="bs-total">—</span></div>
     </div>
   </div>
@@ -1121,65 +1199,131 @@ html { font-size: 14px; }
   </div>
 </div>
 
+<!-- ══ SCREEN: SERVICES HOME ══ -->
+
+<div class="screen scroll-y" id="sc-services">
+  <div class="services-hero">
+    <div class="t-wordmark">VenueBook</div>
+    <div class="services-headline">Event Services</div>
+    <div class="services-sub">Browse trusted professionals, compare portfolios, and request services with or without a venue booking.</div>
+  </div>
+
+  <div class="services-pills" id="services-home-pills"></div>
+  <div class="service-home-list" id="services-home-list"></div>
+
+  <div class="services-plan-card">
+    <div style="font-size:15px;font-weight:800;margin-bottom:10px;color:#111;">Your Event Plan</div>
+    <div class="selected-service-list" id="services-plan-list"></div>
+    <button class="btn btn-dark mt12" id="request-plan-btn" style="display:none;" onclick="openPlanServiceRequest()">Request Selected Services</button>
+  </div>
+
+  <div class="services-bottom-cta pb">
+    <button class="btn btn-dark" onclick="navTo('home')">Continue to Book Venue</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN: SERVICE PROVIDERS ══ -->
+
+<div class="screen scroll-y" id="sc-service-list">
+  <div style="padding:24px 20px 0;">
+    <div class="t-wordmark" style="margin-bottom:8px;">Event Services</div>
+    <div style="font-family:var(--font-d);font-size:28px;font-weight:500;color:#111111;" id="service-list-title">Service Providers</div>
+    <div style="font-size:13px;color:#717171;margin-top:4px;" id="service-list-subtitle">Compare professionals and view their work.</div>
+  </div>
+  <div style="padding:16px 20px 0;display:flex;flex-direction:column;gap:12px;" id="service-provider-list"></div>
+  <div class="pb mt16"></div>
+</div>
+
+<div class="screen scroll-y" id="sc-service-detail">
+  <div id="service-detail-inner"></div>
+</div>
+
+<!-- ══ SCREEN: SERVICE REQUEST ══ -->
+
+<div class="screen scroll-y" id="sc-service-request">
+  <div style="padding:24px 20px 0;">
+    <div class="t-wordmark" style="margin-bottom:8px;">Event Services</div>
+    <div style="font-family:var(--font-d);font-size:26px;font-weight:500;color:#111111;">Request Service</div>
+    <div style="font-size:13px;color:#717171;margin-top:4px;" id="service-request-subtitle">Share your event details with the provider.</div>
+  </div>
+  <div class="pad mt16">
+    <div class="confirm-detail-card" style="margin:0 0 16px;" id="service-request-provider-card"></div>
+    <div class="inp-group"><label class="lbl" for="sr-date">Event Date</label><input class="inp" id="sr-date" type="date"></div>
+    <div class="inp-group"><label class="lbl" for="sr-time">Event Time</label><input class="inp" id="sr-time" type="time"></div>
+    <div class="inp-group"><label class="lbl" for="sr-city">City</label><input class="inp" id="sr-city" placeholder="e.g. Kochi"></div>
+    <div class="inp-group"><label class="lbl" for="sr-type">Event Type</label><select class="inp" id="sr-type"><option>Wedding Ceremony</option><option>Corporate Event</option><option>Birthday Party</option><option>Conference</option><option>Other</option></select></div>
+    <div class="inp-group"><label class="lbl" for="sr-guests">Expected Guests</label><input class="inp" id="sr-guests" type="number" placeholder="e.g. 200" min="1"></div>
+    <div class="inp-group"><label class="lbl" for="sr-venue">Venue Name / Location Optional</label><input class="inp" id="sr-venue" placeholder="If already decided"></div>
+    <div class="inp-group"><label class="lbl" for="sr-notes">Requirements</label><textarea class="inp" id="sr-notes" placeholder="Describe your requirement..."></textarea></div>
+    <button class="btn btn-dark mt8" onclick="submitServiceRequest()">Submit Service Request</button>
+  </div>
+  <div class="pb mt16"></div>
+</div>
+
 <!-- ══ SCREEN: CONFIRM ══ -->
 
 <div class="screen scroll-y" id="sc-confirm">
   <div class="confirm-screen-wrap">
-
-<!-- Dark top banner with SVG check icon -->
-<div class="confirm-banner">
-  <div class="confirm-icon-ring">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="20 6 9 17 4 12"/>
-    </svg>
-  </div>
-  <div class="confirm-title">Booking Submitted</div>
-  <div class="confirm-subtitle">Your request is being reviewed by the venue</div>
-  <div class="booking-ref-new">
-    <span>REF</span>
-    <span id="conf-ref" style="color:rgba(255,255,255,.9);font-family:Courier New,monospace;font-size:15px;font-weight:700;letter-spacing:2.5px;">VB-000000</span>
-  </div>
-</div>
-
-<!-- Progress steps -->
-<div class="confirm-steps">
-  <div class="step done">
-    <div class="step-dot">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+    <div class="confirm-banner">
+      <div class="confirm-icon-ring">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="confirm-title" id="confirm-title">Booking request submitted</div>
+      <div class="confirm-subtitle" id="confirm-subtitle">Your request has been sent to the venue team for availability review.</div>
+      <div class="booking-ref-new">
+        <span>Reference</span>
+        <span id="conf-ref">VB-000000</span>
+      </div>
     </div>
-    <div class="step-lbl">Submitted</div>
-  </div>
-  <div class="step active">
-    <div class="step-dot">2</div>
-    <div class="step-lbl">Review</div>
-  </div>
-  <div class="step idle">
-    <div class="step-dot">3</div>
-    <div class="step-lbl">Confirmed</div>
-  </div>
-  <div class="step idle">
-    <div class="step-dot">4</div>
-    <div class="step-lbl">Complete</div>
-  </div>
-</div>
 
-<!-- Booking details card -->
-<div class="confirm-detail-card" id="conf-details">
-  <!-- Populated by JS -->
-</div>
+    <div class="confirm-steps-section">
+      <div class="confirm-section-title" id="confirm-status-title">Request status</div>
+      <div class="confirm-steps">
+        <div class="step done">
+          <div class="step-dot">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="step-lbl">Submitted</div>
+        </div>
+        <div class="step active">
+          <div class="step-dot">2</div>
+          <div class="step-lbl">Review</div>
+        </div>
+        <div class="step idle">
+          <div class="step-dot">3</div>
+          <div class="step-lbl">Confirmed</div>
+        </div>
+        <div class="step idle">
+          <div class="step-dot">4</div>
+          <div class="step-lbl">Complete</div>
+        </div>
+      </div>
+    </div>
 
-<!-- Notice -->
-<div class="confirm-notice">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-  <p>You will receive a notification once the venue owner reviews and confirms your booking. This typically takes 2–4 hours.</p>
-</div>
+    <div class="confirm-detail-card" id="conf-details">
+      <!-- Populated by JS -->
+    </div>
 
-<!-- Action buttons -->
-<div class="pad mt20 pb" style="padding-bottom:28px;">
-  <button class="btn btn-dark" onclick="navTo('bookings')">View My Bookings</button>
-  <button class="btn btn-outline mt12" onclick="navTo('home')">Back to Explore</button>
-</div>
+    <div class="confirm-next-section">
+      <div class="confirm-section-title" id="confirm-next-title">What happens next</div>
+      <div class="next-step-list" id="confirm-next-list">
+        <div class="next-step-item"><div class="next-step-marker">1</div><div class="next-step-copy"><strong>Venue review</strong><span>The owner checks availability, guest capacity, and event requirements.</span></div></div>
+        <div class="next-step-item"><div class="next-step-marker">2</div><div class="next-step-copy"><strong>Confirmation update</strong><span>You will receive an update in your bookings page after review.</span></div></div>
+        <div class="next-step-item"><div class="next-step-marker">3</div><div class="next-step-copy"><strong>Finalize booking</strong><span>After approval, complete the advance payment to reserve the venue.</span></div></div>
+      </div>
+    </div>
 
+    <div class="confirm-notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p>Most venue owners respond within 2 to 4 hours. Track this request from your bookings page.</p>
+    </div>
+
+    <div class="confirm-actions pb">
+      <button class="btn btn-dark" onclick="navTo('bookings', {noHistory:true})">View My Bookings</button>
+      <button class="btn btn-outline" onclick="navTo('home', {noHistory:true})">Back to Explore</button>
+    </div>
   </div>
 </div>
 
@@ -1207,6 +1351,8 @@ html { font-size: 14px; }
     <div class="pill" onclick="setBookTab(this,'pending')">Pending</div>
     <div class="pill" onclick="setBookTab(this,'confirmed')">Confirmed</div>
     <div class="pill" onclick="setBookTab(this,'rejected')">Rejected</div>
+    <div class="pill" onclick="setBookTab(this,'payment_pending')">Payment</div>
+    <div class="pill" onclick="setBookTab(this,'services')">Services</div>
   </div>
   <div style="padding:16px 20px 0;display:flex;flex-direction:column;gap:12px;" id="bookings-list"></div>
   <div class="pb mt8"></div>
@@ -1267,18 +1413,18 @@ html { font-size: 14px; }
   <div class="feat-grid mt16">
     <div class="feat-card" onclick="navTo('bookings')">
       <div class="feat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
-      <div class="feat-icon">&#128197;</div>
+      <div class="feat-icon"><div class="icon-shell icon-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div></div>
       <div><div class="feat-title">Past Bookings</div><div class="feat-sub">View history</div></div>
     </div>
     <div class="feat-card" onclick="showToast('Connections coming soon')">
       <div class="feat-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
-      <div class="feat-icon">&#129309;</div>
+      <div class="feat-icon"><div class="icon-shell icon-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="m8.5 8.5 2 6"/><path d="m15.5 8.5-2 6"/><path d="M9 6h6"/></svg></div></div>
       <div><div class="feat-title">Connections</div><div class="feat-sub">Your network</div></div>
     </div>
   </div>
 
   <div class="host-card" onclick="showToast('Switch to Owner Mode to list venues')">
-    <div class="host-icon">🏠</div>
+    <div class="host-icon"><div class="icon-shell icon-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/><path d="M9 21v-6h6v6"/></svg></div></div>
     <div class="host-text">
       <div class="host-title">Become a host</div>
       <div class="host-sub">List your auditorium and earn from bookings.</div>
@@ -1292,6 +1438,10 @@ html { font-size: 14px; }
       <div class="sitem" onclick="openModal('edit-profile-modal')">
         <div class="sicon" style="background:#F0F0FF;"><svg viewBox="0 0 24 24" fill="none" stroke="#6060E8" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
         <span class="slabel">Account Settings</span><div class="sarrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
+      </div>
+      <div class="sitem" onclick="navTo('saved')">
+        <div class="sicon" style="background:#FFF7F0;"><svg viewBox="0 0 24 24" fill="none" stroke="#D46B08" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></div>
+        <span class="slabel">Saved Venues</span><div class="sarrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div>
       </div>
       <div class="sitem" onclick="showToast('Payment methods')">
         <div class="sicon" style="background:#F0FFF4;"><svg viewBox="0 0 24 24" fill="none" stroke="#00A050" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
@@ -1323,10 +1473,10 @@ html { font-size: 14px; }
     <p style="font-size:13px;color:#717171;margin-top:4px;">Manage your venues & bookings</p>
   </div>
   <div class="owner-stats mt16">
-    <div class="ostat"><div class="ostat-icon">🏛️</div><div class="ostat-num" id="os-venues">3</div><div class="ostat-lbl">My Venues</div></div>
-    <div class="ostat c-red"><div class="ostat-icon">📋</div><div class="ostat-num" id="os-pending">4</div><div class="ostat-lbl">Pending Requests</div></div>
-    <div class="ostat c-green"><div class="ostat-icon">✅</div><div class="ostat-num" id="os-approved">12</div><div class="ostat-lbl">Confirmed</div></div>
-    <div class="ostat c-gold"><div class="ostat-icon">💰</div><div class="ostat-num" id="os-revenue">₹2.4L</div><div class="ostat-lbl">Revenue</div></div>
+    <div class="ostat"><div class="ostat-icon"><div class="icon-shell icon-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16"/><path d="M9 21v-4h3v4"/><path d="M8 7h1"/><path d="M12 7h1"/><path d="M8 11h1"/><path d="M12 11h1"/><path d="M17 9h2a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/></svg></div></div><div class="ostat-num" id="os-venues">3</div><div class="ostat-lbl">My Venues</div></div>
+    <div class="ostat c-red"><div class="ostat-icon"><div class="icon-shell icon-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h6"/><path d="M9 3h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1V5a2 2 0 0 1 2-2Z"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div></div><div class="ostat-num" id="os-pending">4</div><div class="ostat-lbl">Pending Requests</div></div>
+    <div class="ostat c-green"><div class="ostat-icon"><div class="icon-shell icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/><circle cx="12" cy="12" r="10"/></svg></div></div><div class="ostat-num" id="os-approved">12</div><div class="ostat-lbl">Confirmed</div></div>
+    <div class="ostat c-gold"><div class="ostat-icon"><div class="icon-shell icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg></div></div><div class="ostat-num" id="os-revenue">₹2.4L</div><div class="ostat-lbl">Revenue</div></div>
   </div>
   <div class="pad mt16"><button class="btn btn-dark" onclick="navTo('add-venue')">+ Add New Venue</button></div>
   <div class="tabs mt20">
@@ -1347,31 +1497,31 @@ html { font-size: 14px; }
   </div>
   <div class="pad mt16">
     <div class="upload-area" onclick="showToast('Connect to cloud storage to enable image uploads','ok')">
-      <div style="font-size:32px;margin-bottom:8px;">📸</div>
+      <div class="icon-shell icon-soft upload-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
       <div style="font-size:14px;font-weight:600;color:#484848;">Upload Venue Photos</div>
       <div style="font-size:12px;color:#B0B0B0;margin-top:4px;">Tap to select images</div>
     </div>
-    <div class="inp-group mt16"><label class="lbl">Venue Name</label><input class="inp" id="av-name" placeholder="e.g. Grand Durbar Hall"></div>
-    <div class="inp-group"><label class="lbl">Description</label><textarea class="inp" id="av-desc" placeholder="Describe your venue..."></textarea></div>
-    <div class="inp-group"><label class="lbl">City</label><input class="inp" id="av-city" placeholder="e.g. Mumbai"></div>
-    <div class="inp-group"><label class="lbl">Full Address</label><input class="inp" id="av-addr" placeholder="Street address"></div>
+    <div class="inp-group mt16"><label class="lbl" for="av-name">Venue Name</label><input class="inp" id="av-name" placeholder="e.g. Grand Durbar Hall" required></div>
+    <div class="inp-group"><label class="lbl" for="av-desc">Description</label><textarea class="inp" id="av-desc" placeholder="Describe your venue..."></textarea></div>
+    <div class="inp-group"><label class="lbl" for="av-city">City</label><input class="inp" id="av-city" placeholder="e.g. Mumbai" required></div>
+    <div class="inp-group"><label class="lbl" for="av-addr">Full Address</label><input class="inp" id="av-addr" placeholder="Street address" autocomplete="street-address"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-      <div class="inp-group"><label class="lbl">Capacity</label><input class="inp" id="av-cap" type="number" placeholder="e.g. 500"></div>
-      <div class="inp-group"><label class="lbl">Price / Day (₹)</label><input class="inp" id="av-price" type="number" placeholder="e.g. 75000"></div>
+      <div class="inp-group"><label class="lbl" for="av-cap">Capacity</label><input class="inp" id="av-cap" type="number" placeholder="e.g. 500" min="1" inputmode="numeric" required></div>
+      <div class="inp-group"><label class="lbl" for="av-price">Price / Day (₹)</label><input class="inp" id="av-price" type="number" placeholder="e.g. 75000" min="1" inputmode="numeric" required></div>
     </div>
-    <div class="inp-group"><label class="lbl">Category</label>
+    <div class="inp-group"><label class="lbl" for="av-cat">Category</label>
       <select class="inp" id="av-cat"><option value="">Select category</option><option value="wedding">Wedding Hall</option><option value="corporate">Corporate Venue</option><option value="concert">Concert Hall</option><option value="exhibition">Exhibition Centre</option><option value="party">Party Hall</option></select>
     </div>
-    <div class="inp-group"><label class="lbl" style="margin-bottom:12px;">Facilities</label>
+    <div class="inp-group"><div class="lbl" style="margin-bottom:12px;">Facilities</div>
       <div class="fac-grid-check" id="fac-grid">
-        <div class="fac-check" onclick="toggleFac(this,'Air Conditioning')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>❄️ AC</div>
-        <div class="fac-check" onclick="toggleFac(this,'Parking')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>🚗 Parking</div>
-        <div class="fac-check" onclick="toggleFac(this,'WiFi')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>📶 WiFi</div>
-        <div class="fac-check" onclick="toggleFac(this,'Catering')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>🍽️ Catering</div>
-        <div class="fac-check" onclick="toggleFac(this,'AV System')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>🎤 AV System</div>
-        <div class="fac-check" onclick="toggleFac(this,'Stage')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>🎭 Stage</div>
-        <div class="fac-check" onclick="toggleFac(this,'Prayer Room')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>🕌 Prayer Room</div>
-        <div class="fac-check" onclick="toggleFac(this,'Security')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>🔒 Security</div>
+        <div class="fac-check" onclick="toggleFac(this,'Air Conditioning')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>AC</div>
+        <div class="fac-check" onclick="toggleFac(this,'Parking')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Parking</div>
+        <div class="fac-check" onclick="toggleFac(this,'WiFi')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>WiFi</div>
+        <div class="fac-check" onclick="toggleFac(this,'Catering')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Catering</div>
+        <div class="fac-check" onclick="toggleFac(this,'AV System')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>AV System</div>
+        <div class="fac-check" onclick="toggleFac(this,'Stage')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Stage</div>
+        <div class="fac-check" onclick="toggleFac(this,'Prayer Room')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Prayer Room</div>
+        <div class="fac-check" onclick="toggleFac(this,'Security')"><div class="fac-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>Security</div>
       </div>
     </div>
     <button class="btn btn-dark mt16" onclick="publishVenue()">Publish Venue</button>
@@ -1388,11 +1538,16 @@ html { font-size: 14px; }
     <div style="font-family:var(--font-d);font-size:26px;font-weight:500;">System Overview</div>
   </div>
   <div class="owner-stats mt16">
-    <div class="ostat c-gold"><div class="ostat-icon">👥</div><div class="ostat-num">1,240</div><div class="ostat-lbl">Total Users</div></div>
-    <div class="ostat c-green"><div class="ostat-icon">🏛️</div><div class="ostat-num">240</div><div class="ostat-lbl">Venues Listed</div></div>
-    <div class="ostat c-red"><div class="ostat-icon">📋</div><div class="ostat-num">3,892</div><div class="ostat-lbl">Bookings</div></div>
-    <div class="ostat"><div class="ostat-icon">💰</div><div class="ostat-num" style="color:#111111;">₹21M</div><div class="ostat-lbl">GMV</div></div>
+    <div class="ostat c-gold"><div class="ostat-icon"><div class="icon-shell icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div><div class="ostat-num">1,240</div><div class="ostat-lbl">Total Users</div></div>
+    <div class="ostat c-green"><div class="ostat-icon"><div class="icon-shell icon-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16"/><path d="M9 21v-4h3v4"/><path d="M8 7h1"/><path d="M12 7h1"/><path d="M8 11h1"/><path d="M12 11h1"/><path d="M17 9h2a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/></svg></div></div><div class="ostat-num">240</div><div class="ostat-lbl">Venues Listed</div></div>
+    <div class="ostat c-red"><div class="ostat-icon"><div class="icon-shell icon-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h6"/><path d="M9 3h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1V5a2 2 0 0 1 2-2Z"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div></div><div class="ostat-num">3,892</div><div class="ostat-lbl">Bookings</div></div>
+    <div class="ostat"><div class="ostat-icon"><div class="icon-shell icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg></div></div><div class="ostat-num" style="color:#111111;">₹21M</div><div class="ostat-lbl">GMV</div></div>
   </div>
+  <div class="admin-queue">
+    <div class="settings-lbl" style="margin-bottom:10px;">Venue Approval Queue</div>
+    <div id="admin-venue-queue"></div>
+  </div>
+
   <div class="settings-section mt20">
     <div class="settings-lbl" style="margin-bottom:10px;">Manage</div>
     <div class="settings-list">
@@ -1434,7 +1589,7 @@ html { font-size: 14px; }
 
 <!-- Name field -->
 <div style="margin-bottom:16px;">
-  <label style="display:block;font-size:11px;font-weight:700;color:#717171;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;">Full Name</label>
+  <label for="edit-name" style="display:block;font-size:11px;font-weight:700;color:#717171;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;">Full Name</label>
   <input id="edit-name" type="text" placeholder="Enter your name"
     style="width:100%;background:#fff;border:1.5px solid #E0E0E0;border-radius:14px;padding:14px 16px;font-size:16px;font-weight:500;color:#111111;outline:none;-webkit-appearance:none;box-sizing:border-box;"
     oninput="updateEditPreview()">
@@ -1442,7 +1597,7 @@ html { font-size: 14px; }
 
 <!-- Email field (read-only) -->
 <div style="margin-bottom:24px;">
-  <label style="display:block;font-size:11px;font-weight:700;color:#717171;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;">Email Address</label>
+  <label for="edit-email" style="display:block;font-size:11px;font-weight:700;color:#717171;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;">Email Address</label>
   <input id="edit-email" type="email" placeholder="Email"
     style="width:100%;background:#F7F7F7;border:1.5px solid #EBEBEB;border-radius:14px;padding:14px 16px;font-size:16px;color:#B0B0B0;outline:none;-webkit-appearance:none;box-sizing:border-box;" readonly>
 </div>
@@ -1486,28 +1641,34 @@ html { font-size: 14px; }
   <div class="modal-sheet" onclick="event.stopPropagation()">
     <div class="modal-handle"></div>
     <div class="modal-title">Filter Venues</div>
-    <div class="inp-group"><label class="lbl">City</label>
+    <div class="inp-group"><label class="lbl" for="f-city">City</label>
       <select class="inp" id="f-city"><option value="">All Cities</option><option>Mumbai</option><option>Delhi</option><option>Bangalore</option><option>Chennai</option><option>Hyderabad</option><option>Kochi</option><option>Jaipur</option></select>
     </div>
-    <div class="inp-group"><label class="lbl">Price Range (₹/day)</label>
+    <div class="inp-group"><label class="lbl" for="f-price">Price Range (₹/day)</label>
       <input type="range" id="f-price" min="10000" max="200000" value="200000" style="width:100%;accent-color:#111111;height:4px;" oninput="document.getElementById('f-price-lbl').textContent='Up to ₹'+parseInt(this.value).toLocaleString('en-IN')">
       <div style="display:flex;justify-content:space-between;font-size:12px;color:#717171;margin-top:6px;"><span>₹10K</span><span id="f-price-lbl">Up to ₹2,00,000</span><span>₹2L+</span></div>
     </div>
-    <div class="inp-group"><label class="lbl">Min. Seating Capacity</label>
+    <div class="inp-group"><label class="lbl" for="f-cap">Min. Seating Capacity</label>
       <select class="inp" id="f-cap"><option value="0">Any size</option><option value="100">100+ guests</option><option value="300">300+ guests</option><option value="500">500+ guests</option><option value="1000">1,000+ guests</option></select>
     </div>
-    <div class="inp-group"><label class="lbl">Facilities</label>
+    <div class="inp-group"><label class="lbl" for="f-cat">Venue Type</label>
+      <select class="inp" id="f-cat"><option value="all">All types</option><option value="wedding">Wedding</option><option value="corporate">Corporate</option><option value="party">Party</option><option value="concert">Concert</option><option value="exhibition">Exhibition</option></select>
+    </div>
+    <div class="inp-group"><label class="lbl" for="f-sort">Sort By</label>
+      <select class="inp" id="f-sort"><option value="recommended">Recommended</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="rating-desc">Highest rated</option><option value="capacity-desc">Largest capacity</option></select>
+    </div>
+    <div class="inp-group"><div class="lbl">Facilities</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
-        <div class="pill" onclick="this.classList.toggle('active')">❄️ AC</div>
-        <div class="pill" onclick="this.classList.toggle('active')">🚗 Parking</div>
-        <div class="pill" onclick="this.classList.toggle('active')">🍽️ Catering</div>
-        <div class="pill" onclick="this.classList.toggle('active')">📶 WiFi</div>
-        <div class="pill" onclick="this.classList.toggle('active')">🎤 AV</div>
-        <div class="pill" onclick="this.classList.toggle('active')">🎭 Stage</div>
+        <div class="pill" onclick="this.classList.toggle('active')">AC</div>
+        <div class="pill" onclick="this.classList.toggle('active')">Parking</div>
+        <div class="pill" onclick="this.classList.toggle('active')">Catering</div>
+        <div class="pill" onclick="this.classList.toggle('active')">WiFi</div>
+        <div class="pill" onclick="this.classList.toggle('active')">AV</div>
+        <div class="pill" onclick="this.classList.toggle('active')">Stage</div>
       </div>
     </div>
     <div style="display:flex;gap:10px;margin-top:8px;">
-      <button class="btn btn-outline" style="flex:1;" onclick="closeModal('filter-modal')">Reset</button>
+      <button class="btn btn-outline" style="flex:1;" onclick="resetFilters()">Reset</button>
       <button class="btn btn-dark" style="flex:1;" onclick="applyFilter()">Apply</button>
     </div>
   </div>
@@ -1537,7 +1698,7 @@ function escapeHTML(str) {
 // VenueBook - Clean iOS-safe JavaScript
 var VENUES = [
   {id:1,name:'Heritage Durbar Hall',city:'Chennai',addr:'Anna Salai, Chennai 600002',cap:1000,price:65000,rating:4.9,reviews:421,cat:'wedding',img:'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=800',desc:'A magnificent heritage hall with Chettinad grandeur. Perfect for grand weddings and royal celebrations.',facilities:['Air Conditioning','Parking','WiFi','Catering','AV System','Stage','Security'],featured:true},
-  {id:2,name:'Azure Convention Centre',city:'Mumbai',addr:'Bandra Kurla Complex, Mumbai',cap:600,price:82000,rating:5.0,reviews:203,cat:'corporate',img:'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800',desc:'Modern waterfront convention centre. Ideal for corporate conferences and product launches.',facilities:['Air Conditioning','Parking','WiFi','AV System','Stage','Security','Catering'],featured:true},
+  {id:2,name:'Azure Convention Centre',city:'Mumbai',addr:'Bandra Kurla Complex, Mumbai',cap:600,price:82000,rating:5.0,reviews:203,cat:'corporate',img:'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=800',desc:'Modern waterfront convention centre. Ideal for corporate conferences and product launches.',facilities:['Air Conditioning','Parking','WiFi','AV System','Stage','Security','Catering'],featured:true},
   {id:3,name:'Emerald Garden Hall',city:'Bangalore',addr:'Indiranagar, Bangalore 560038',cap:400,price:48000,rating:4.7,reviews:88,cat:'wedding',img:'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=800',desc:'Lush outdoor pavilion surrounded by greenery. A romantic setting for garden weddings and intimate events.',facilities:['Parking','Catering','WiFi','AV System'],featured:true},
   {id:4,name:'Royal Amphitheatre',city:'Delhi',addr:'Connaught Place, New Delhi',cap:2000,price:95000,rating:4.9,reviews:512,cat:'concert',img:'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80&w=800',desc:'Grand open-air amphitheatre for concerts and large-scale performances.',facilities:['Parking','Security','AV System','Stage','WiFi'],featured:true},
   {id:5,name:'Grand Palace Auditorium',city:'Kochi',addr:'Marine Drive, Kochi 682031',cap:800,price:55000,rating:4.8,reviews:350,cat:'wedding',img:'https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?auto=format&fit=crop&q=80&w=800',desc:'Elegant palace-style auditorium. Perfect for royal weddings and high-profile galas.',facilities:['Air Conditioning','Parking','WiFi','Catering','AV System','Stage','Prayer Room','Security'],featured:false},
@@ -1558,11 +1719,62 @@ var myBookings = [
   {id:'VB-B34T22',venueId:2,venue:'Azure Convention Centre',date:'Mar 28, 2026',time:'9:00 AM to 5:00 PM',type:'Corporate Conference',guests:120,price:82000,status:'pending'}
 ];
 var ownerRequests = [
-  {id:'REQ-001',customer:'Ahmad Razi',initials:'AR',venue:'Heritage Durbar Hall',date:'Apr 20, 2026',time:'6 PM to 11 PM',type:'Wedding',guests:400,price:65000,status:'pending'},
-  {id:'REQ-002',customer:'Priya Nair',initials:'PN',venue:'Azure Convention Centre',date:'Apr 25, 2026',time:'9 AM to 5 PM',type:'Corporate',guests:200,price:82000,status:'pending'},
-  {id:'REQ-003',customer:'Wei Jie Lee',initials:'WL',venue:'Heritage Durbar Hall',date:'May 1, 2026',time:'7 PM to 12 AM',type:'Party',guests:150,price:65000,status:'pending'},
-  {id:'REQ-004',customer:'Siti Zain',initials:'SZ',venue:'Emerald Garden Hall',date:'May 10, 2026',time:'11 AM to 4 PM',type:'Wedding',guests:180,price:48000,status:'pending'}
+  {id:'REQ-001',customer:'Ahmad Razi',initials:'AR',venueId:1,venue:'Heritage Durbar Hall',date:'Apr 20, 2026',time:'6 PM to 11 PM',type:'Wedding',guests:400,price:65000,status:'pending',notes:'Requires stage lighting and additional parking.'},
+  {id:'REQ-002',customer:'Priya Nair',initials:'PN',venueId:2,venue:'Azure Convention Centre',date:'Apr 25, 2026',time:'9 AM to 5 PM',type:'Corporate',guests:200,price:82000,status:'pending',notes:'Conference seating with AV support.'},
+  {id:'REQ-003',customer:'Wei Jie Lee',initials:'WL',venueId:1,venue:'Heritage Durbar Hall',date:'May 1, 2026',time:'7 PM to 12 AM',type:'Party',guests:150,price:65000,status:'pending',notes:'Late evening event with catering.'},
+  {id:'REQ-004',customer:'Siti Zain',initials:'SZ',venueId:3,venue:'Emerald Garden Hall',date:'May 10, 2026',time:'11 AM to 4 PM',type:'Wedding',guests:180,price:48000,status:'pending',notes:'Outdoor ceremony setup.'}
 ];
+
+var VENUE_AVAILABILITY = {
+  1:{'2026-04':[5,8,15,20,22,28],'2026-05':[1,12,26]},
+  2:{'2026-04':[10,18,25],'2026-05':[3,11,19]},
+  3:{'2026-04':[7,14,21],'2026-05':[10,18,24]},
+  4:{'2026-04':[6,13,27],'2026-05':[4,17,30]},
+  5:{'2026-04':[9,18,29],'2026-05':[6,20,28]},
+  6:{'2026-04':[11,19,26],'2026-05':[8,15,22]},
+  7:{'2026-04':[12,16,23],'2026-05':[2,9,23]}
+};
+
+var pendingVenues = [
+  {id:901,name:'Lotus Convention Hall',city:'Thiruvananthapuram',addr:'Kowdiar, Thiruvananthapuram',cap:650,price:72000,cat:'wedding',owner:'Nikhil Menon',facilities:['Air Conditioning','Parking','WiFi','Stage'],desc:'Premium convention hall awaiting verification.',status:'pending'},
+  {id:902,name:'Civic Expo Centre',city:'Kochi',addr:'Edappally, Kochi',cap:900,price:88000,cat:'exhibition',owner:'Anjali Rao',facilities:['Parking','WiFi','Security'],desc:'Flexible exhibition centre submitted for approval.',status:'pending'}
+];
+var SERVICE_CATEGORIES = [
+  {id:'photography',name:'Photography',description:'Candid, traditional and event coverage'},
+  {id:'makeup',name:'Makeup Artist',description:'Bridal, party and event styling'},
+  {id:'event-management',name:'Event Management',description:'Planning, coordination and execution'},
+  {id:'decor',name:'Decoration',description:'Stage, floral and venue styling'},
+  {id:'catering',name:'Catering',description:'Food and beverage service'},
+  {id:'sound-lighting',name:'Sound & Lighting',description:'Audio, lighting and technical setup'}
+];
+
+var SERVICE_CATEGORY_IMAGES = {
+  'photography':'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800',
+  'makeup':'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&q=80&w=800',
+  'event-management':'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=800',
+  'decor':'https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&q=80&w=800',
+  'catering':'https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&q=80&w=800',
+  'sound-lighting':'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=800'
+};
+
+var SERVICE_PROVIDERS = [
+  {id:1,category:'photography',name:'LensCraft Studio',city:'Kochi',rating:4.9,reviews:128,verified:true,startingPrice:15000,experience:'8 years',shortDescription:'Wedding and event photography specialists.',about:'A professional photography team specializing in weddings, corporate events and candid coverage across Kerala.',portfolio:['https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800'],packages:[{id:'photo-basic',name:'Basic Event Coverage',price:15000,includes:['4 hours coverage','100 edited photos','Online gallery']},{id:'photo-premium',name:'Premium Wedding Package',price:45000,includes:['Full day coverage','Candid + traditional','Album included']}],availability:{'2026-04':[4,6,11,18]}},
+  {id:2,category:'photography',name:'FrameHouse Weddings',city:'Thiruvananthapuram',rating:4.8,reviews:96,verified:true,startingPrice:22000,experience:'6 years',shortDescription:'Premium candid photography and cinematic stories.',about:'FrameHouse creates premium wedding stories with candid photography, highlights and album design.',portfolio:['https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=800'],packages:[{id:'frame-candid',name:'Candid Event Package',price:22000,includes:['6 hours candid coverage','Edited gallery','Short reel']},{id:'frame-film',name:'Wedding Film Package',price:60000,includes:['Photo + video team','Highlight film','Premium album']}],availability:{'2026-04':[8,14,20]}},
+  {id:3,category:'makeup',name:'Glam by Anaya',city:'Kochi',rating:4.9,reviews:74,verified:true,startingPrice:8000,experience:'7 years',shortDescription:'Bridal and occasion makeup artist.',about:'Anaya and team provide bridal, engagement and event makeup with premium products and on-site service.',portfolio:['https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&q=80&w=800'],packages:[{id:'makeup-party',name:'Party Makeup',price:8000,includes:['Event makeup','Hair styling','Draping support']},{id:'makeup-bridal',name:'Bridal Signature',price:18000,includes:['Bridal makeup','Hair styling','Saree/dupatta draping']}],availability:{'2026-04':[5,12,26]}},
+  {id:4,category:'event-management',name:'Elite Events Co.',city:'Kochi',rating:4.7,reviews:88,verified:true,startingPrice:25000,experience:'10 years',shortDescription:'End-to-end event planning and operations.',about:'Elite Events handles guest coordination, vendor management, stage flow, logistics and on-site supervision.',portfolio:['https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&q=80&w=800'],packages:[{id:'event-day',name:'Event Day Coordination',price:25000,includes:['One event manager','Vendor coordination','Guest flow support']},{id:'event-full',name:'Full Planning Package',price:75000,includes:['Planning team','Vendor sourcing','End-to-end execution']}],availability:{'2026-04':[9,13,21]}},
+  {id:5,category:'decor',name:'Bloom & Stage Decor',city:'Kochi',rating:4.8,reviews:64,verified:true,startingPrice:18000,experience:'5 years',shortDescription:'Stage, floral and venue styling.',about:'A decor team creating clean modern stages, floral installations and custom venue styling.',portfolio:['https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1545167622-3a6ac756afa4?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&q=80&w=800'],packages:[{id:'decor-basic',name:'Essential Stage Decor',price:18000,includes:['Backdrop setup','Basic floral accents','Stage lighting support']},{id:'decor-premium',name:'Premium Venue Styling',price:52000,includes:['Stage design','Entrance decor','Table styling']}],availability:{'2026-04':[7,15,23]}},
+  {id:6,category:'catering',name:'Saffron Banquets',city:'Thiruvananthapuram',rating:4.6,reviews:112,verified:true,startingPrice:350,experience:'12 years',shortDescription:'Traditional and multi-cuisine catering.',about:'Saffron Banquets provides vegetarian, non-vegetarian and custom buffet menus for events of all sizes.',portfolio:['https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?auto=format&fit=crop&q=80&w=800'],packages:[{id:'catering-standard',name:'Standard Buffet',price:350,includes:['Per guest pricing','2 main courses','Dessert counter']},{id:'catering-premium',name:'Premium Buffet',price:650,includes:['Per guest pricing','Live counters','Premium dessert selection']}],availability:{'2026-04':[10,19,27]}},
+  {id:7,category:'sound-lighting',name:'Acoustic Pro Events',city:'Kochi',rating:4.7,reviews:51,verified:true,startingPrice:12000,experience:'9 years',shortDescription:'Professional audio and lighting setup.',about:'Audio, lighting, microphones, LED wash and technical crew for corporate and celebration events.',portfolio:['https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80&w=800'],packages:[{id:'sound-basic',name:'Basic Audio Setup',price:12000,includes:['Speakers','2 wireless microphones','Technician']},{id:'sound-stage',name:'Stage Lighting Setup',price:30000,includes:['Audio system','Stage lights','Technical crew']}],availability:{'2026-04':[6,16,24]}}
+];
+
+var selectedServices = [];
+var serviceRequests = [];
+var currentServiceCategory = null;
+var currentProviderId = null;
+var currentServicePackageId = null;
+var serviceEntryPoint = 'services';
+var serviceRequestMode = 'single';
+
 var myFacilities = [];
 var currentVenueId = null;
 var selDate = null;
@@ -1619,13 +1831,63 @@ function starsHTML(r, white) {
 
 function rupee(n) { return '\u20B9' + Number(n).toLocaleString('en-IN'); }
 
+function isAdminRoute() {
+  var path = (window.location && window.location.pathname) ? window.location.pathname.replace(/\/+$/, '') : '';
+  return path === '/admin';
+}
+
+function sessionAllowedForRoute() {
+  if (!currentUser) return false;
+  return isAdminRoute() ? currentUser.role === 'admin' : currentUser.role !== 'admin';
+}
+
+function initAuthMode() {
+  var adminMode = isAdminRoute();
+  var login = R('auth-login');
+  if (login) login.classList.toggle('admin-mode', adminMode);
+  var roleToggle = R('role-toggle');
+  var title = R('auth-title');
+  var kicker = R('auth-kicker');
+  var subtitle = R('auth-subtitle');
+  var email = R('l-email');
+  var pass = R('l-pass');
+  var createBtn = R('create-account-btn');
+  var forgot = R('auth-forgot');
+  var loginBtn = R('login-btn');
+  var note = R('auth-demo-note');
+
+  if (adminMode) {
+    if (roleToggle) roleToggle.style.display = 'none';
+    if (kicker) kicker.textContent = 'Admin Portal';
+    if (title) title.innerHTML = 'VenueBook <em>Admin</em>';
+    if (subtitle) subtitle.textContent = 'Manage platform operations, venue listings, users, and booking oversight from a dedicated admin workspace.';
+    if (email) email.value = 'admin@demo.com';
+    if (pass) pass.value = 'demo123';
+    if (createBtn) createBtn.style.display = 'none';
+    if (forgot) forgot.style.display = 'none';
+    if (loginBtn) loginBtn.textContent = 'Sign In to Admin Panel';
+    if (note) note.textContent = 'Admin access is available only from this dedicated URL.';
+  } else {
+    if (roleToggle) roleToggle.style.display = '';
+    if (kicker) kicker.textContent = 'Venue booking platform';
+    if (title) title.innerHTML = 'Venue<em>Book</em>';
+    if (subtitle) subtitle.textContent = 'Discover and book verified event venues with a clean, simple booking flow.';
+    if (email && email.value === 'admin@demo.com') email.value = 'customer@demo.com';
+    if (pass) pass.value = 'demo123';
+    if (createBtn) createBtn.style.display = '';
+    if (forgot) forgot.style.display = '';
+    if (loginBtn) loginBtn.textContent = 'Sign In';
+    if (note) note.textContent = 'Demo customer and owner credentials are pre-filled by role.';
+  }
+}
+
 // AUTH
 function setRole(r, el) {
   var tabs = document.querySelectorAll('.rtab');
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
   el.classList.add('active');
-  var emails = {customer:'customer@demo.com', owner:'owner@demo.com', admin:'admin@demo.com'};
-  R('l-email').value = emails[r];
+  var emails = {customer:'customer@demo.com', owner:'owner@demo.com'};
+  R('l-email').value = emails[r] || emails.customer;
 }
 
 function doLogin() {
@@ -1633,12 +1895,16 @@ function doLogin() {
   var pass = R('l-pass').value;
   var u = USERS[email];
   if (!u || u.pass !== pass) { showToast('Invalid email or password', 'err'); return; }
+  if (isAdminRoute() && u.role !== 'admin') { showToast('Admin access only', 'err'); return; }
+  if (!isAdminRoute() && u.role === 'admin') { showToast('Use /admin for admin access', 'err'); return; }
   currentUser = {email:email, name:u.name, role:u.role, initials:u.initials};
   // Save session to localStorage
   try {
     localStorage.setItem('vb_user', JSON.stringify(currentUser));
     localStorage.setItem('vb_bookings', JSON.stringify(myBookings));
     localStorage.setItem('vb_saved', JSON.stringify(savedIds));
+      localStorage.setItem('vb_service_requests', JSON.stringify(serviceRequests));
+      localStorage.setItem('vb_selected_services', JSON.stringify(selectedServices));
   } catch(e) {}
   R('auth-login').classList.remove('active');
   R('main-app').style.display = 'block';
@@ -1669,10 +1935,14 @@ function doLogout() {
     localStorage.removeItem('vb_user');
     localStorage.removeItem('vb_bookings');
     localStorage.removeItem('vb_saved');
+    localStorage.removeItem('vb_service_requests');
+    localStorage.removeItem('vb_selected_services');
   } catch(e) {}
   currentUser = null;
   savedIds = [];
   myBookings = [];
+  serviceRequests = [];
+  selectedServices = [];
   R('main-app').style.display = 'none';
   R('bottom-nav').classList.remove('visible');
   var ss = document.querySelectorAll('.auth-screen');
@@ -1692,6 +1962,8 @@ function saveState() {
       localStorage.setItem('vb_user', JSON.stringify(currentUser));
       localStorage.setItem('vb_bookings', JSON.stringify(myBookings));
       localStorage.setItem('vb_saved', JSON.stringify(savedIds));
+      localStorage.setItem('vb_service_requests', JSON.stringify(serviceRequests));
+      localStorage.setItem('vb_selected_services', JSON.stringify(selectedServices));
     }
   } catch(e) {}
 }
@@ -1708,6 +1980,10 @@ function restoreSession() {
     // Restore saved venues
     var savedSv = localStorage.getItem('vb_saved');
     if (savedSv) savedIds = JSON.parse(savedSv);
+    var savedReq = localStorage.getItem('vb_service_requests');
+    if (savedReq) serviceRequests = JSON.parse(savedReq);
+    var savedSel = localStorage.getItem('vb_selected_services');
+    if (savedSel) selectedServices = JSON.parse(savedSel);
     return true;
   } catch(e) {
     return false;
@@ -1723,7 +1999,7 @@ function setupApp() {
   el = R('ph-role'); if (el) el.textContent = role==='owner' ? 'Venue Owner' : role==='admin' ? 'Administrator' : 'Guest';
   var fn = currentUser.name.split(' ')[0];
   el = R('home-headline');
-  if (el) el.innerHTML = 'Hello, ' + escapeHTML(fn) + '! &#128075;<br><em style="color:#FF385C;font-family:var(--font-d);">Find Your</em> Venue';
+  if (el) el.innerHTML = 'Welcome, ' + escapeHTML(fn) + '<br><em style="color:#FF385C;font-family:var(--font-d);">Find Your</em> Venue';
 
   if (role === 'owner') {
     el = R('nt-bookings'); if (el) el.style.display = 'none';
@@ -1732,6 +2008,7 @@ function setupApp() {
     renderOwnerRequests();
   } else if (role === 'admin') {
     navTo('admin');
+    renderAdminVenueQueue();
   } else {
     navTo('home');
   }
@@ -1743,21 +2020,76 @@ function setupApp() {
   renderInbox('all');
   updateProfileStats();
   renderCalendar();
+  renderBookingServiceCategories();
+  renderServicesHome();
+  renderSelectedServices();
+  initAccessibility();
 }
 
 // NAVIGATION
-function navTo(page) {
+var currentPage = null;
+var pageHistory = [];
+
+function navTo(page, opts) {
+  opts = opts || {};
+  if (!opts.noHistory && currentPage && currentPage !== page) pageHistory.push(currentPage);
+  currentPage = page;
+
   var all = document.querySelectorAll('.screen');
-  for (var i = 0; i < all.length; i++) all[i].classList.remove('active');
+  for (var i = 0; i < all.length; i++) {
+    all[i].classList.remove('active');
+    all[i].classList.remove('has-global-back');
+  }
   var tabs = document.querySelectorAll('.nav-tab');
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
-  var map = {home:'sc-home',search:'sc-search',detail:'sc-detail',booking:'sc-booking',confirm:'sc-confirm',saved:'sc-saved',bookings:'sc-bookings',inbox:'sc-inbox',profile:'sc-profile',owner:'sc-owner','add-venue':'sc-add-venue',admin:'sc-admin'};
-  var navMap = {home:'nt-home',search:'nt-home',saved:'nt-saved',bookings:'nt-bookings',inbox:'nt-inbox',profile:'nt-profile',confirm:'nt-bookings',owner:'nt-profile',admin:'nt-profile','add-venue':'nt-profile'};
-  var sc = R(map[page]); if (sc) { sc.classList.add('active'); sc.scrollTop = 0; }
+  var map = {home:'sc-home',search:'sc-search',detail:'sc-detail',booking:'sc-booking',confirm:'sc-confirm',services:'sc-services','service-list':'sc-service-list','service-detail':'sc-service-detail','service-request':'sc-service-request',saved:'sc-saved',bookings:'sc-bookings',inbox:'sc-inbox',profile:'sc-profile',owner:'sc-owner','add-venue':'sc-add-venue',admin:'sc-admin'};
+  var navMap = {home:'nt-home',search:'nt-home',saved:'nt-saved',bookings:'nt-bookings',inbox:'nt-inbox',profile:'nt-profile',confirm:'nt-bookings',services:'nt-services','service-list':'nt-services','service-detail':'nt-services','service-request':'nt-services',owner:'nt-profile',admin:'nt-profile','add-venue':'nt-profile'};
+  var sc = R(map[page]);
+  if (sc) {
+    sc.classList.add('active');
+    if (page !== 'home') sc.classList.add('has-global-back');
+    sc.scrollTop = 0;
+  }
   var nt = R(navMap[page]); if (nt) nt.classList.add('active');
+  updateBackButton(page, sc);
+}
+
+function updateBackButton(page, activeScreen) {
+  var btn = R('global-back');
+  if (!btn) return;
+  var shouldShow = !!page && page !== 'home';
+  btn.classList.toggle('visible', shouldShow);
+  if (shouldShow && activeScreen && btn.parentNode !== activeScreen) {
+    activeScreen.insertBefore(btn, activeScreen.firstChild);
+  }
+}
+
+function goBack() {
+  if (currentPage === 'confirm') { navTo('bookings', { noHistory: true }); return; }
+  var fallback = {search:'home',detail:'home',booking:'detail',saved:'home',bookings:'home',inbox:'home',profile:'home',owner:'home','add-venue':'owner',services:'home','service-list':'services','service-detail':'service-list','service-request':'service-detail',admin:'home'};
+  var prev = pageHistory.length ? pageHistory.pop() : fallback[currentPage] || 'home';
+  navTo(prev, { noHistory: true });
 }
 
 // CAROUSEL
+var carouselTimer = null;
+
+function startCarouselAutoSwipe() {
+  var track = R('carousel');
+  if (!track || track.children.length <= 1) return;
+  if (carouselTimer) clearInterval(carouselTimer);
+  carouselTimer = setInterval(function() {
+    if (currentPage && currentPage !== 'home') return;
+    var cards = track.children;
+    if (!cards.length) return;
+    var step = cards[0].offsetWidth + 14;
+    var current = Math.round(track.scrollLeft / step);
+    var next = current + 1;
+    if (next >= cards.length) next = 0;
+    track.scrollTo({ left: next * step, behavior: 'smooth' });
+  }, 3200);
+}
+
 function renderCarousel() {
   var track = R('carousel');
   var dotsEl = R('carousel-dots');
@@ -1782,6 +2114,7 @@ function renderCarousel() {
   var dots = '';
   for (var i = 0; i < featured.length; i++) dots += '<div class="dot' + (i === 0 ? ' active' : '') + '"></div>';
   dotsEl.innerHTML = dots;
+  startCarouselAutoSwipe();
 }
 
 function updateDots(el) {
@@ -1807,11 +2140,11 @@ function renderVenueList(containerId, venues) {
   for (var i = 0; i < venues.length; i++) {
     var v = venues[i];
     var sv = hasSaved(v.id);
-    html += '<div class="vc" onclick="openDetail(' + v.id + ')">';
-    html += '<div class="vc-img" style="background-image:url(\'' + v.img + '\');"></div>';
+    html += '<div class="vc" onclick="openDetail(' + v.id + ')" aria-label="View details for ' + escapeHTML(v.name) + '">';
+    html += '<div class="vc-img" role="img" aria-label="Photo of ' + escapeHTML(v.name) + '" style="background-image:url(\'' + escapeHTML(v.img || '') + '\');"></div>';
     html += '<div class="vc-body"><div>';
-    html += '<div class="vc-name">' + v.name + '</div>';
-    html += '<div class="vc-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' + v.city + '</div>';
+    html += '<div class="vc-name">' + escapeHTML(v.name) + '</div>';
+    html += '<div class="vc-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' + escapeHTML(v.city) + '</div>';
     html += '</div><div class="vc-foot">';
     html += '<div class="vc-rating"><svg viewBox="0 0 24 24" fill="#E8A300" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' + v.rating + ' <span>(' + v.reviews + ')</span></div>';
     html += '<div class="vc-price">' + rupee(Math.round(v.price / 1000)) + 'K <span>/ day</span></div>';
@@ -1821,10 +2154,11 @@ function renderVenueList(containerId, venues) {
     html += '</div></div>';
   }
   el.innerHTML = html;
+  initAccessibility();
 }
 
 // DETAIL
-// VENUE SLIDE DATA — emoji + gradient per category, 5 slides each
+// VENUE SLIDE DATA - image gallery per category
 var VENUE_SLIDES = {
   wedding: [
     { label: 'Main Hall',      img: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=800' },
@@ -1834,7 +2168,7 @@ var VENUE_SLIDES = {
     { label: 'Stage & Decor',  img: 'https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&q=80&w=800' }
   ],
   corporate: [
-    { label: 'Conference Hall',   img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800' },
+    { label: 'Conference Hall',   img: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=800' },
     { label: 'Board Room',        img: 'https://images.unsplash.com/photo-1549451371-64aa98a6f660?auto=format&fit=crop&q=80&w=800' },
     { label: 'Auditorium',        img: 'https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&q=80&w=800' },
     { label: 'Presentation Area', img: 'https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80&w=800' },
@@ -1893,10 +2227,78 @@ function updateGallery() {
   for (var i = 0; i < thumbs.length; i++) thumbs[i].classList.toggle('active', i === galleryIdx);
 }
 
-// Touch/swipe support
+// Gallery swipe / drag support
+var gallerySwipe = { active:false, pointerId:null, startX:0, startY:0, dx:0, startedAt:0 };
+
+function galPointerDown(e) {
+  if (!galleryPhotos.length) return;
+  if (e.button !== undefined && e.button !== 0) return;
+  if (e.target && e.target.closest && e.target.closest('.gallery-controls,.gallery-dot')) return;
+  gallerySwipe.active = true;
+  gallerySwipe.pointerId = e.pointerId;
+  gallerySwipe.startX = e.clientX;
+  gallerySwipe.startY = e.clientY;
+  gallerySwipe.dx = 0;
+  gallerySwipe.startedAt = Date.now();
+  var gallery = e.currentTarget;
+  var track = R('gallery-track');
+  if (gallery) gallery.classList.add('dragging');
+  if (track) track.style.transition = 'none';
+  if (gallery && gallery.setPointerCapture && e.pointerId !== undefined) {
+    try { gallery.setPointerCapture(e.pointerId); } catch(err) {}
+  }
+}
+
+function galPointerMove(e) {
+  if (!gallerySwipe.active) return;
+  if (gallerySwipe.pointerId !== null && e.pointerId !== undefined && e.pointerId !== gallerySwipe.pointerId) return;
+  var dx = e.clientX - gallerySwipe.startX;
+  var dy = e.clientY - gallerySwipe.startY;
+  if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+  if (Math.abs(dy) > Math.abs(dx) * 1.35) return;
+  gallerySwipe.dx = dx;
+  if (e.cancelable) e.preventDefault();
+  var track = R('gallery-track');
+  if (track) track.style.transform = 'translateX(calc(-' + (galleryIdx * 100) + '% + ' + dx + 'px))';
+}
+
+function galPointerEnd(e) {
+  if (!gallerySwipe.active) return;
+  if (gallerySwipe.pointerId !== null && e.pointerId !== undefined && e.pointerId !== gallerySwipe.pointerId) return;
+  var gallery = e.currentTarget;
+  var track = R('gallery-track');
+  var dx = gallerySwipe.dx || (e.clientX - gallerySwipe.startX);
+  var elapsed = Math.max(1, Date.now() - gallerySwipe.startedAt);
+  var velocity = Math.abs(dx) / elapsed;
+  var width = gallery ? gallery.offsetWidth : 0;
+  var threshold = Math.max(42, Math.min(90, width * 0.18));
+  gallerySwipe.active = false;
+  gallerySwipe.pointerId = null;
+  if (gallery) gallery.classList.remove('dragging');
+  if (track) track.style.transition = '';
+  if (Math.abs(dx) > threshold || (Math.abs(dx) > 28 && velocity > 0.45)) {
+    galleryGo(dx < 0 ? 1 : -1);
+  } else {
+    updateGallery();
+  }
+}
+
+function galPointerCancel(e) {
+  if (!gallerySwipe.active) return;
+  gallerySwipe.active = false;
+  gallerySwipe.pointerId = null;
+  var gallery = e.currentTarget;
+  var track = R('gallery-track');
+  if (gallery) gallery.classList.remove('dragging');
+  if (track) track.style.transition = '';
+  updateGallery();
+}
+
+// Fallback for older browsers that do not support Pointer Events.
 var touchStartX = 0;
-function galTouchStart(e) { touchStartX = e.touches[0].clientX; }
+function galTouchStart(e) { if (window.PointerEvent) return; touchStartX = e.touches[0].clientX; }
 function galTouchEnd(e) {
+  if (window.PointerEvent) return;
   var dx = touchStartX - e.changedTouches[0].clientX;
   if (Math.abs(dx) > 40) galleryGo(dx > 0 ? 1 : -1);
 }
@@ -1906,24 +2308,12 @@ function buildGallerySlidesHtml(photos) {
   var html = '';
   for (var i = 0; i < photos.length; i++) {
     var slide = photos[i];
-    html += '<div class="gallery-slide" style="background:' + escapeHTML(slide.grad || '') + ';">';
-    html += '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;">';
-    html += '<span style="font-size:72px;line-height:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4));">' + escapeHTML(slide.emoji || '') + '</span>';
-    html += '<span style="font-size:13px;font-weight:600;color:rgba(255,255,255,.65);letter-spacing:.5px;text-transform:uppercase;">' + escapeHTML(slide.label || '') + '</span>';
-    html += '</div>';
+    html += '<div class="gallery-slide" role="img" aria-label="' + escapeHTML(slide.label || 'Venue photo') + '" style="background-image:url(\'' + escapeHTML(slide.img || '') + '\');">';
     html += '<div class="slide-overlay"></div>';
+    html += '<div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);text-align:center;z-index:20;">';
+    html += '<span style="font-size:13px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.5px;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,0.5);">' + escapeHTML(slide.label || '') + '</span>';
     html += '</div>';
-  }
-  // Build slides
-  var slidesHtml = '';
-  for (var i = 0; i < galleryPhotos.length; i++) {
-    var slide = galleryPhotos[i];
-    slidesHtml += '<div class="gallery-slide" style="background-image:url(\'' + slide.img + '\');">';
-    slidesHtml += '<div class="slide-overlay"></div>';
-    slidesHtml += '<div style="position:absolute;bottom:14px;left:50%;transform:translateX(-50%);text-align:center;z-index:20;">';
-    slidesHtml += '<span style="font-size:13px;font-weight:600;color:rgba(255,255,255,.9);letter-spacing:.5px;text-transform:uppercase;text-shadow:0 1px 4px rgba(0,0,0,0.5);">' + slide.label + '</span>';
-    slidesHtml += '</div>';
-    slidesHtml += '</div>';
+    html += '</div>';
   }
   return html;
 }
@@ -1931,7 +2321,7 @@ function buildGallerySlidesHtml(photos) {
 function buildGalleryDotsHtml(photos) {
   var html = '';
   for (var i = 0; i < photos.length; i++) {
-    html += '<div class="gallery-dot' + (i === 0 ? ' active' : '') + '" onclick="galleryGoTo(' + i + ')"></div>';
+    html += '<div class="gallery-dot' + (i === 0 ? ' active' : '') + '" onclick="galleryGoTo(' + i + ')" aria-label="Show photo ' + (i + 1) + '"></div>';
   }
   return html;
 }
@@ -1940,19 +2330,10 @@ function buildThumbnailsHtml(photos) {
   var html = '';
   for (var i = 0; i < photos.length; i++) {
     var slide = photos[i];
-    html += '<div class="thumb-item' + (i === 0 ? ' active' : '') + '" onclick="galleryGoTo(' + i + ')" style="background:' + escapeHTML(slide.grad || '') + ';">';
-    html += '<span class="t-emoji">' + escapeHTML(slide.emoji || '') + '</span>';
-    html += '<span class="t-num">' + escapeHTML(slide.label || '') + '</span>';
+    html += '<div class="thumb-item' + (i === 0 ? ' active' : '') + '" onclick="galleryGoTo(' + i + ')" aria-label="Show ' + escapeHTML(slide.label || 'venue photo') + '" style="background-image:url(\'' + escapeHTML(slide.img || '') + '\');">';
+    html += '<div style="position:absolute;inset:0;background:rgba(0,0,0,.3);"></div>';
+    html += '<span class="t-num" style="position:relative;z-index:1;">' + escapeHTML(slide.label || '') + '</span>';
     html += '</div>';
-  }
-  // Build thumbnails
-  var thumbsHtml = '';
-  for (var i = 0; i < galleryPhotos.length; i++) {
-    var slide = galleryPhotos[i];
-    thumbsHtml += '<div class="thumb-item' + (i === 0 ? ' active' : '') + '" onclick="galleryGoTo(' + i + ')" style="background-image:url(\'' + slide.img + '\');">';
-    thumbsHtml += '<div style="position:absolute;inset:0;background:rgba(0,0,0,.3);"></div>';
-    thumbsHtml += '<span class="t-num" style="position:relative;z-index:1;">' + slide.label + '</span>';
-    thumbsHtml += '</div>';
   }
   return html;
 }
@@ -1960,7 +2341,7 @@ function buildThumbnailsHtml(photos) {
 function buildFacilitiesHtml(facilities) {
   var html = '';
   for (var i = 0; i < facilities.length; i++) {
-    html += '<div class="fac-item"><span style="color:#00A699;">&#10003;</span>' + escapeHTML(facilities[i]) + '</div>';
+    html += '<div class="fac-item"><span class="fac-dot"></span>' + escapeHTML(facilities[i]) + '</div>';
   }
   return html;
 }
@@ -1985,8 +2366,8 @@ function buildStickyBarHtml(v) {
 function buildGalleryControlsHtml(photosCount) {
   var html = '';
   html += '<div class="gallery-controls">';
-  html += '<div class="detail-back" onclick="navTo(\'home\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></div>';
-  html += '<div class="detail-share" onclick="showToast(\'Link copied!\',\'ok\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>';
+  html += '<div class="detail-back" onclick="navTo(\'home\')" aria-label="Back to home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></div>';
+  html += '<div class="detail-share" onclick="showToast(\'Link copied!\',\'ok\')" aria-label="Share venue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>';
   html += '</div>';
   html += '<div class="gallery-counter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span id="gallery-counter-num">1 / ' + photosCount + '</span></div>';
   html += '<div style="position:absolute;bottom:14px;left:14px;display:flex;gap:6px;z-index:10;">';
@@ -2012,7 +2393,7 @@ function openDetail(id) {
   var html = '';
 
   // PHOTO GALLERY
-  html += '<div class="detail-gallery" ontouchstart="galTouchStart(event)" ontouchend="galTouchEnd(event)">';
+  html += '<div class="detail-gallery" onpointerdown="galPointerDown(event)" onpointermove="galPointerMove(event)" onpointerup="galPointerEnd(event)" onpointercancel="galPointerCancel(event)" onpointerleave="galPointerEnd(event)" ontouchstart="galTouchStart(event)" ontouchend="galTouchEnd(event)">';
   html += '<div class="gallery-track" id="gallery-track">' + slidesHtml + '</div>';
   html += buildGalleryControlsHtml(galleryPhotos.length);
   html += '<div class="gallery-dots">' + dotsHtml + '</div>';
@@ -2034,9 +2415,9 @@ function openDetail(id) {
   html += '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' + escapeHTML(v.addr);
   html += '</div>';
   html += '<div class="info-row">';
-  html += '<div class="info-chip">&#128101; Up to ' + v.cap.toLocaleString('en-IN') + ' guests</div>';
+  html += '<div class="info-chip">Up to ' + v.cap.toLocaleString('en-IN') + ' guests</div>';
   html += '<div class="info-chip">' + rupee(Math.round(v.price / 1000)) + 'K/day</div>';
-  html += '<div class="info-chip">&#11088; ' + v.rating + ' rated</div>';
+  html += '<div class="info-chip">Rated ' + v.rating + '</div>';
   html += '</div>';
   html += '<div class="divider"></div>';
   html += '<div style="font-size:16px;font-weight:700;margin-bottom:10px;">About This Venue</div>';
@@ -2054,21 +2435,367 @@ function openDetail(id) {
   html += buildStickyBarHtml(v);
 
   R('detail-inner').innerHTML = html;
+  initAccessibility();
   navTo('detail');
 }
 
 
-// SEARCH
-function doSearch(q) {
-  var r = [];
-  if (q) {
-    var ql = q.toLowerCase();
-    for (var i = 0; i < VENUES.length; i++) {
-      if (VENUES[i].name.toLowerCase().indexOf(ql) >= 0 || VENUES[i].city.toLowerCase().indexOf(ql) >= 0) r.push(VENUES[i]);
+// SERVICE MARKETPLACE
+function getServiceCategory(id) {
+  for (var i = 0; i < SERVICE_CATEGORIES.length; i++) if (SERVICE_CATEGORIES[i].id === id) return SERVICE_CATEGORIES[i];
+  return null;
+}
+
+function getProvider(id) {
+  for (var i = 0; i < SERVICE_PROVIDERS.length; i++) if (SERVICE_PROVIDERS[i].id === id) return SERVICE_PROVIDERS[i];
+  return null;
+}
+
+function getProviderPackage(provider, packageId) {
+  if (!provider || !provider.packages) return null;
+  for (var i = 0; i < provider.packages.length; i++) if (provider.packages[i].id === packageId) return provider.packages[i];
+  return null;
+}
+
+function serviceProviderCount(category) {
+  var count = 0;
+  for (var i = 0; i < SERVICE_PROVIDERS.length; i++) if (SERVICE_PROVIDERS[i].category === category) count++;
+  return count;
+}
+
+function serviceTotal() {
+  var total = 0;
+  for (var i = 0; i < selectedServices.length; i++) total += Number(selectedServices[i].price) || 0;
+  return total;
+}
+
+function selectedServicesText(services) {
+  services = services || selectedServices;
+  if (!services.length) return 'No additional services selected';
+  var names = [];
+  for (var i = 0; i < services.length; i++) names.push(services[i].providerName + ' — ' + services[i].packageName);
+  return names.join(', ');
+}
+
+function renderBookingServiceCategories() {
+  var el = R('booking-service-categories');
+  if (!el) return;
+  var html = '';
+  for (var i = 0; i < SERVICE_CATEGORIES.length; i++) {
+    var c = SERVICE_CATEGORIES[i];
+    html += '<div class="service-card" onclick="openServiceList(\'' + c.id + '\')">';
+    html += '<div><div class="service-card-title">' + escapeHTML(c.name) + '</div><div class="service-card-sub">' + escapeHTML(c.description) + '</div></div>';
+    html += '<div class="service-card-meta">' + serviceProviderCount(c.id) + ' providers available</div>';
+    html += '</div>';
+  }
+  el.innerHTML = html;
+}
+
+var activeServiceHomeCategory = 'all';
+
+function categoryCoverImage(categoryId) {
+  if (SERVICE_CATEGORY_IMAGES[categoryId]) return SERVICE_CATEGORY_IMAGES[categoryId];
+  for (var i = 0; i < SERVICE_PROVIDERS.length; i++) {
+    if (SERVICE_PROVIDERS[i].category === categoryId && SERVICE_PROVIDERS[i].portfolio && SERVICE_PROVIDERS[i].portfolio.length) return SERVICE_PROVIDERS[i].portfolio[0];
+  }
+  return 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=800';
+}
+
+function renderServicesHome() {
+  var pills = R('services-home-pills');
+  if (pills) {
+    var pillHtml = '<div class="pill' + (activeServiceHomeCategory === 'all' ? ' active' : '') + '" onclick="setServiceHomePill(\'all\')">All</div>';
+    for (var i = 0; i < SERVICE_CATEGORIES.length; i++) {
+      var c = SERVICE_CATEGORIES[i];
+      pillHtml += '<div class="pill' + (activeServiceHomeCategory === c.id ? ' active' : '') + '" onclick="setServiceHomePill(\'' + c.id + '\')">' + escapeHTML(c.name) + '</div>';
     }
-  } else { r = VENUES; }
+    pills.innerHTML = pillHtml;
+  }
+
+  var list = R('services-home-list');
+  if (list) {
+    var html = '';
+    for (var j = 0; j < SERVICE_CATEGORIES.length; j++) {
+      var cat = SERVICE_CATEGORIES[j];
+      if (activeServiceHomeCategory !== 'all' && activeServiceHomeCategory !== cat.id) continue;
+      html += '<div class="service-home-card" onclick="openServiceList(\'' + cat.id + '\')" style="background-image:url(\'' + escapeHTML(categoryCoverImage(cat.id)) + '\');">';
+      html += '<div class="service-home-card-body"><div class="service-home-title">' + escapeHTML(cat.name) + '</div><div class="service-home-sub">' + escapeHTML(cat.description) + '</div><div class="service-home-meta">' + serviceProviderCount(cat.id) + ' providers available</div></div>';
+      html += '</div>';
+    }
+    list.innerHTML = html;
+  }
+  renderSelectedServices();
+  initAccessibility();
+}
+
+function setServiceHomePill(category) {
+  activeServiceHomeCategory = category;
+  renderServicesHome();
+}
+
+function renderSelectedServices() {
+  var html = '';
+  if (!selectedServices.length) {
+    html = '<div style="font-size:12px;color:#717171;background:#F7F7F7;border:1px solid #EBEBEB;border-radius:16px;padding:12px 14px;">No event services selected yet.</div>';
+  } else {
+    for (var i = 0; i < selectedServices.length; i++) {
+      var s = selectedServices[i];
+      html += '<div class="selected-service-item"><div><div class="selected-service-name">' + escapeHTML(s.providerName) + '</div><div class="selected-service-meta">' + escapeHTML(s.categoryName) + ' · ' + escapeHTML(s.packageName) + '<br>' + rupee(s.price) + '</div></div><div class="selected-service-remove" onclick="removeSelectedService(' + s.providerId + ',\'' + s.packageId + '\')">Remove</div></div>';
+    }
+  }
+  var bookingEl = R('selected-services-list'); if (bookingEl) bookingEl.innerHTML = html;
+  var planEl = R('services-plan-list'); if (planEl) planEl.innerHTML = html;
+  var requestBtn = R('request-plan-btn'); if (requestBtn) requestBtn.style.display = selectedServices.length ? 'flex' : 'none';
+  renderServiceSummaryLines();
+}
+
+function renderServiceSummaryLines() {
+  var el = R('bs-services');
+  if (!el) return;
+  if (!selectedServices.length) { el.innerHTML = ''; return; }
+  var html = '';
+  for (var i = 0; i < selectedServices.length; i++) {
+    var s = selectedServices[i];
+    html += '<div class="service-summary-line"><span>' + escapeHTML(s.providerName) + '</span><span>' + rupee(s.price) + '</span></div>';
+  }
+  el.innerHTML = html;
+}
+
+function openServiceList(category) {
+  serviceEntryPoint = currentPage === 'booking' ? 'booking' : 'services';
+  currentServiceCategory = category;
+  var cat = getServiceCategory(category);
+  var title = R('service-list-title'); if (title) title.textContent = cat ? cat.name + ' Providers' : 'Service Providers';
+  var sub = R('service-list-subtitle'); if (sub) sub.textContent = 'View portfolios, packages, ratings and pricing before adding a provider.';
+  var el = R('service-provider-list');
+  if (!el) return;
+  var html = '';
+  for (var i = 0; i < SERVICE_PROVIDERS.length; i++) {
+    var p = SERVICE_PROVIDERS[i];
+    if (p.category !== category) continue;
+    html += '<div class="provider-card" onclick="openServiceProvider(' + p.id + ')">';
+    html += '<div class="provider-cover" style="background-image:url(\'' + escapeHTML(p.portfolio[0]) + '\');"><div class="provider-badge">' + (p.verified ? 'Verified' : 'Listed') + '</div></div>';
+    html += '<div class="provider-body"><div class="provider-name">' + escapeHTML(p.name) + '</div><div class="provider-meta">' + escapeHTML(p.city) + ' · Rated ' + p.rating + ' · ' + p.reviews + ' reviews<br>' + escapeHTML(p.shortDescription) + '</div><div class="provider-price">From ' + rupee(p.startingPrice) + '</div></div>';
+    html += '</div>';
+  }
+  el.innerHTML = html || '<div class="empty-state"><div class="empty-title">No providers found</div><div class="empty-sub">Try another service category.</div></div>';
+  navTo('service-list');
+  initAccessibility();
+}
+
+function openServiceProvider(id) {
+  currentProviderId = id;
+  var p = getProvider(id);
+  var cat = getServiceCategory(p ? p.category : null);
+  var el = R('service-detail-inner');
+  if (!p || !el) return;
+  var html = '';
+  html += '<div style="height:220px;background-image:url(\'' + escapeHTML(p.portfolio[0]) + '\');background-size:cover;background-position:center;position:relative;"><div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.08),rgba(0,0,0,.62));"></div><div style="position:absolute;left:20px;right:20px;bottom:20px;color:#fff;"><div style="font-family:var(--font-d);font-size:28px;font-weight:500;line-height:1.1;">' + escapeHTML(p.name) + '</div><div style="font-size:13px;margin-top:6px;color:rgba(255,255,255,.78);">' + escapeHTML(cat ? cat.name : 'Service Provider') + ' · ' + escapeHTML(p.city) + ' · Rated ' + p.rating + '</div></div></div>';
+  html += '<div class="portfolio-strip">';
+  for (var i = 0; i < p.portfolio.length; i++) html += '<div class="portfolio-img" style="background-image:url(\'' + escapeHTML(p.portfolio[i]) + '\');"></div>';
+  html += '</div>';
+  html += '<div class="pad mt16"><div style="font-size:16px;font-weight:800;margin-bottom:8px;">About</div><div style="font-size:14px;color:#717171;line-height:1.65;">' + escapeHTML(p.about) + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><span class="badge badge-green">Verified</span><span class="badge badge-gray">' + escapeHTML(p.experience) + '</span><span class="badge badge-gold">' + p.reviews + ' reviews</span></div></div>';
+  html += '<div class="pad mt20"><div style="font-size:16px;font-weight:800;margin-bottom:12px;">Packages</div>';
+  for (var j = 0; j < p.packages.length; j++) {
+    var pkg = p.packages[j];
+    html += '<div class="package-card"><div class="package-title">' + escapeHTML(pkg.name) + '</div><div class="package-price">' + rupee(pkg.price) + '</div><div class="package-includes">Includes: ' + escapeHTML(pkg.includes.join(', ')) + '</div><div style="display:grid;grid-template-columns:1fr;gap:8px;"><button class="btn btn-dark btn-sm" onclick="selectServicePackage(' + p.id + ',\'' + pkg.id + '\')">Add to Event Plan</button><button class="btn btn-outline btn-sm" onclick="openServiceRequest(' + p.id + ',\'' + pkg.id + '\')">Request Service Only</button></div></div>';
+  }
+  html += '</div><div class="pb mt16"></div>';
+  el.innerHTML = html;
+  navTo('service-detail');
+  initAccessibility();
+}
+
+function selectServicePackage(providerId, packageId) {
+  var p = getProvider(providerId);
+  var pkg = getProviderPackage(p, packageId);
+  var cat = getServiceCategory(p ? p.category : null);
+  if (!p || !pkg) return;
+  for (var i = 0; i < selectedServices.length; i++) {
+    if (selectedServices[i].category === p.category) {
+      selectedServices.splice(i, 1);
+      break;
+    }
+  }
+  selectedServices.push({providerId:p.id, providerName:p.name, category:p.category, categoryName:cat ? cat.name : p.category, packageId:pkg.id, packageName:pkg.name, price:pkg.price, status:'requested'});
+  renderSelectedServices();
+  updateBookingSummary();
+  showToast(serviceEntryPoint === 'booking' ? 'Service added to booking' : 'Service added to event plan', 'ok');
+  navTo(serviceEntryPoint === 'booking' ? 'booking' : 'services', {noHistory:true});
+}
+
+function openServiceRequest(providerId, packageId) {
+  serviceRequestMode = 'single';
+  currentProviderId = providerId;
+  currentServicePackageId = packageId;
+  var p = getProvider(providerId);
+  var pkg = getProviderPackage(p, packageId);
+  var card = R('service-request-provider-card');
+  if (card && p && pkg) {
+    card.innerHTML = '<div class="confirm-card-header"><span>Selected Service</span></div><div class="cdr"><span class="cdr-lbl">Provider</span><span class="cdr-val">' + escapeHTML(p.name) + '</span></div><div class="cdr"><span class="cdr-lbl">Package</span><span class="cdr-val">' + escapeHTML(pkg.name) + '</span></div><div class="cdr"><span class="cdr-lbl">Price</span><span class="cdr-total">' + rupee(pkg.price) + '</span></div>';
+  }
+  var sub = R('service-request-subtitle'); if (sub && p) sub.textContent = 'Send a service-only request to ' + p.name + '.';
+  navTo('service-request');
+}
+
+function openPlanServiceRequest() {
+  if (!selectedServices.length) { showToast('Select at least one service first', 'err'); return; }
+  if (selectedServices.length === 1) {
+    openServiceRequest(selectedServices[0].providerId, selectedServices[0].packageId);
+    return;
+  }
+  serviceRequestMode = 'plan';
+  currentProviderId = null;
+  currentServicePackageId = null;
+  var card = R('service-request-provider-card');
+  if (card) {
+    var rows = '<div class="confirm-card-header"><span>Selected Services</span></div>';
+    for (var i = 0; i < selectedServices.length; i++) {
+      rows += '<div class="cdr"><span class="cdr-lbl">' + escapeHTML(selectedServices[i].categoryName) + '</span><span class="cdr-val">' + escapeHTML(selectedServices[i].providerName + ' — ' + selectedServices[i].packageName) + '<br>' + rupee(selectedServices[i].price) + '</span></div>';
+    }
+    rows += '<div class="cdr" style="background:rgba(255,56,92,.035);"><span class="cdr-lbl" style="font-weight:800;color:#111;">Estimated total</span><span class="cdr-total">' + rupee(serviceTotal()) + '</span></div>';
+    card.innerHTML = rows;
+  }
+  var sub = R('service-request-subtitle'); if (sub) sub.textContent = 'Share event details once and send requests to all selected providers.';
+  navTo('service-request');
+}
+
+function submitServiceRequest() {
+  var date = R('sr-date') ? R('sr-date').value : '';
+  var time = R('sr-time') ? R('sr-time').value : '';
+  var city = R('sr-city') ? R('sr-city').value.trim() : '';
+  var type = R('sr-type') ? R('sr-type').value : '';
+  var guests = R('sr-guests') ? R('sr-guests').value || 'N/A' : 'N/A';
+  var venue = R('sr-venue') ? R('sr-venue').value.trim() : '';
+  var notes = R('sr-notes') ? R('sr-notes').value.trim() : '';
+  if (!date || !time || !city || !type) { showToast('Please fill date, time, city and event type', 'err'); return; }
+
+  if (serviceRequestMode === 'plan') {
+    if (!selectedServices.length) { showToast('Select at least one service first', 'err'); return; }
+    var created = [];
+    for (var i = 0; i < selectedServices.length; i++) {
+      var selected = selectedServices[i];
+      var ref = 'SR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      var req = {id:ref, providerId:selected.providerId, providerName:selected.providerName, category:selected.category, categoryName:selected.categoryName, packageId:selected.packageId, packageName:selected.packageName, price:selected.price, eventDate:date, eventTime:time, city:city, eventType:type, guests:guests, venueName:venue || 'Venue not decided', notes:notes || 'No special requirements provided.', status:'requested'};
+      serviceRequests.unshift(req);
+      created.push(req);
+    }
+    selectedServices = [];
+    saveState();
+    renderSelectedServices();
+    renderBookings('all');
+    renderPlanServiceConfirmation(created);
+    navTo('confirm');
+    showToast('Service requests submitted', 'ok');
+    return;
+  }
+
+  var p = getProvider(currentProviderId);
+  var pkg = getProviderPackage(p, currentServicePackageId);
+  if (!p || !pkg) { showToast('Select a service package first', 'err'); return; }
+  var cat = getServiceCategory(p.category);
+  var ref = 'SR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+  var req = {id:ref, providerId:p.id, providerName:p.name, category:p.category, categoryName:cat ? cat.name : p.category, packageId:pkg.id, packageName:pkg.name, price:pkg.price, eventDate:date, eventTime:time, city:city, eventType:type, guests:guests, venueName:venue || 'Venue not decided', notes:notes || 'No special requirements provided.', status:'requested'};
+  serviceRequests.unshift(req);
+  saveState();
+  renderBookings('all');
+  renderServiceConfirmation(req);
+  navTo('confirm');
+  showToast('Service request submitted', 'ok');
+}
+
+function renderPlanServiceConfirmation(requests) {
+  var title = R('confirm-title'); if (title) title.textContent = 'Service requests submitted';
+  var subtitle = R('confirm-subtitle'); if (subtitle) subtitle.textContent = 'Your requests have been sent to the selected providers for review.';
+  var cr = R('conf-ref'); if (cr) cr.textContent = requests.length + ' REQUESTS';
+  var statusTitle = R('confirm-status-title'); if (statusTitle) statusTitle.textContent = 'Service request status';
+  var nextTitle = R('confirm-next-title'); if (nextTitle) nextTitle.textContent = 'What happens next';
+  var nextList = R('confirm-next-list');
+  if (nextList) nextList.innerHTML = '<div class="next-step-item"><div class="next-step-marker">1</div><div class="next-step-copy"><strong>Provider review</strong><span>Each provider checks availability and requirements.</span></div></div><div class="next-step-item"><div class="next-step-marker">2</div><div class="next-step-copy"><strong>Confirmation update</strong><span>Responses will appear in your bookings page.</span></div></div><div class="next-step-item"><div class="next-step-marker">3</div><div class="next-step-copy"><strong>Finalize services</strong><span>Complete payment after provider confirmation.</span></div></div>';
+  var total = 0;
+  var rows = '<div class="confirm-card-header"><span>Service requests summary</span></div>';
+  for (var i = 0; i < requests.length; i++) {
+    total += Number(requests[i].price) || 0;
+    rows += '<div class="cdr"><span class="cdr-lbl">' + escapeHTML(requests[i].categoryName) + '</span><span class="cdr-val">' + escapeHTML(requests[i].providerName + ' — ' + requests[i].packageName) + '<br>' + rupee(requests[i].price) + '</span></div>';
+  }
+  rows += '<div class="cdr" style="background:rgba(255,56,92,.035);"><span class="cdr-lbl" style="font-weight:800;color:#111;font-size:14px;">Estimated total</span><span class="cdr-total">' + rupee(total) + '</span></div>';
+  var cd = R('conf-details'); if (cd) cd.innerHTML = rows;
+}
+
+function renderServiceConfirmation(req) {
+  var title = R('confirm-title'); if (title) title.textContent = 'Service request submitted';
+  var subtitle = R('confirm-subtitle'); if (subtitle) subtitle.textContent = 'Your request has been sent to the provider for review.';
+  var cr = R('conf-ref'); if (cr) cr.textContent = req.id;
+  var statusTitle = R('confirm-status-title'); if (statusTitle) statusTitle.textContent = 'Service request status';
+  var nextTitle = R('confirm-next-title'); if (nextTitle) nextTitle.textContent = 'What happens next';
+  var nextList = R('confirm-next-list');
+  if (nextList) nextList.innerHTML = '<div class="next-step-item"><div class="next-step-marker">1</div><div class="next-step-copy"><strong>Provider review</strong><span>The provider checks availability and event requirements.</span></div></div><div class="next-step-item"><div class="next-step-marker">2</div><div class="next-step-copy"><strong>Quote or confirmation</strong><span>You will receive an update in your bookings page.</span></div></div><div class="next-step-item"><div class="next-step-marker">3</div><div class="next-step-copy"><strong>Finalize service</strong><span>Complete payment after provider confirmation.</span></div></div>';
+  var cd = R('conf-details');
+  if (cd) cd.innerHTML = '<div class="confirm-card-header"><span>Service request summary</span></div><div class="cdr"><span class="cdr-lbl">Provider</span><span class="cdr-val">' + escapeHTML(req.providerName) + '</span></div><div class="cdr"><span class="cdr-lbl">Package</span><span class="cdr-val">' + escapeHTML(req.packageName) + '</span></div><div class="cdr"><span class="cdr-lbl">Event</span><span class="cdr-val">' + escapeHTML(req.eventType) + '</span></div><div class="cdr"><span class="cdr-lbl">Date & time</span><span class="cdr-val">' + escapeHTML(req.eventDate + ' · ' + req.eventTime) + '</span></div><div class="cdr"><span class="cdr-lbl">City</span><span class="cdr-val">' + escapeHTML(req.city) + '</span></div><div class="cdr"><span class="cdr-lbl">Venue</span><span class="cdr-val">' + escapeHTML(req.venueName) + '</span></div><div class="cdr" style="background:rgba(255,56,92,.035);"><span class="cdr-lbl" style="font-weight:800;color:#111;font-size:14px;">Estimated total</span><span class="cdr-total">' + rupee(req.price) + '</span></div>';
+}
+
+function removeSelectedService(providerId, packageId) {
+  for (var i = 0; i < selectedServices.length; i++) {
+    if (selectedServices[i].providerId === providerId && selectedServices[i].packageId === packageId) { selectedServices.splice(i, 1); break; }
+  }
+  renderSelectedServices();
+  updateBookingSummary();
+  showToast('Service removed');
+}
+
+// SEARCH
+var searchState = { q:'', city:'', maxPrice:200000, minCap:0, cat:'all', sort:'recommended', facilities:[] };
+
+function venueHasFacility(v, fac) {
+  var map = {AC:'Air Conditioning', AV:'AV System'};
+  var name = map[fac] || fac;
+  return v.facilities && v.facilities.indexOf(name) >= 0;
+}
+
+function sortVenues(list, sort) {
+  var arr = list.slice();
+  if (sort === 'price-asc') arr.sort(function(a,b){ return a.price - b.price; });
+  else if (sort === 'price-desc') arr.sort(function(a,b){ return b.price - a.price; });
+  else if (sort === 'rating-desc') arr.sort(function(a,b){ return b.rating - a.rating || b.reviews - a.reviews; });
+  else if (sort === 'capacity-desc') arr.sort(function(a,b){ return b.cap - a.cap; });
+  return arr;
+}
+
+function getFilteredVenues() {
+  var q = (searchState.q || '').toLowerCase().trim();
+  var r = [];
+  for (var i = 0; i < VENUES.length; i++) {
+    var v = VENUES[i];
+    var searchable = (v.name + ' ' + v.city + ' ' + v.cat + ' ' + (v.facilities || []).join(' ')).toLowerCase();
+    if (q && searchable.indexOf(q) < 0) continue;
+    if (searchState.city && v.city !== searchState.city) continue;
+    if (searchState.cat && searchState.cat !== 'all' && v.cat !== searchState.cat) continue;
+    if (v.price > searchState.maxPrice) continue;
+    if (v.cap < searchState.minCap) continue;
+    var ok = true;
+    for (var f = 0; f < searchState.facilities.length; f++) {
+      if (!venueHasFacility(v, searchState.facilities[f])) { ok = false; break; }
+    }
+    if (ok) r.push(v);
+  }
+  return sortVenues(r, searchState.sort);
+}
+
+function doSearch(q) {
+  if (typeof q === 'string') searchState.q = q;
+  else {
+    var inp = R('search-inp');
+    searchState.q = inp ? inp.value : searchState.q;
+  }
+  var catEl = R('search-cat'); if (catEl) searchState.cat = catEl.value || 'all';
+  var sortEl = R('search-sort'); if (sortEl) searchState.sort = sortEl.value || 'recommended';
+  var r = getFilteredVenues();
   var el = R('search-count');
-  if (el) el.textContent = q ? r.length + ' result' + (r.length !== 1 ? 's' : '') + ' for "' + q + '"' : 'All venues';
+  if (el) {
+    var qText = searchState.q ? ' for "' + searchState.q + '"' : '';
+    var defaults = !searchState.q && !searchState.city && searchState.cat === 'all' && searchState.maxPrice === 200000 && searchState.minCap === 0 && searchState.facilities.length === 0;
+    el.textContent = defaults ? 'All venues' : r.length + ' result' + (r.length !== 1 ? 's' : '') + qText;
+  }
   renderVenueList('search-list', r);
 }
 
@@ -2078,26 +2805,42 @@ function setPill(el, cat) {
   el.classList.add('active');
   var filtered = [];
   for (var i = 0; i < VENUES.length; i++) { if (cat === 'all' || VENUES[i].cat === cat) filtered.push(VENUES[i]); }
-  renderVenueList('home-venue-list', filtered);
+  renderVenueList('home-venue-list', sortVenues(filtered, 'rating-desc'));
+}
+
+function getActiveFilterFacilities() {
+  var active = [];
+  var pills = document.querySelectorAll('#filter-modal .pill.active');
+  for (var i = 0; i < pills.length; i++) active.push(pills[i].textContent.trim());
+  return active;
 }
 
 function applyFilter() {
-  var city = R('f-city').value;
-  var maxP = parseInt(R('f-price').value);
-  var minCap = parseInt(R('f-cap').value) || 0;
-  var r = [];
-  for (var i = 0; i < VENUES.length; i++) {
-    var v = VENUES[i];
-    if (city && v.city !== city) continue;
-    if (v.price > maxP) continue;
-    if (v.cap < minCap) continue;
-    r.push(v);
-  }
+  searchState.city = R('f-city') ? R('f-city').value : '';
+  searchState.maxPrice = R('f-price') ? parseInt(R('f-price').value) : 200000;
+  searchState.minCap = R('f-cap') ? parseInt(R('f-cap').value) || 0 : 0;
+  searchState.cat = R('f-cat') ? R('f-cat').value : 'all';
+  searchState.sort = R('f-sort') ? R('f-sort').value : 'recommended';
+  searchState.facilities = getActiveFilterFacilities();
+  var searchCat = R('search-cat'); if (searchCat) searchCat.value = searchState.cat;
+  var searchSort = R('search-sort'); if (searchSort) searchSort.value = searchState.sort;
+  var r = getFilteredVenues();
   closeModal('filter-modal');
   renderVenueList('search-list', r);
   var el = R('search-count'); if (el) el.textContent = r.length + ' venues found';
   navTo('search');
   showToast(r.length + ' venues found', 'ok');
+}
+
+function resetFilters() {
+  searchState = { q:'', city:'', maxPrice:200000, minCap:0, cat:'all', sort:'recommended', facilities:[] };
+  var ids = { 'f-city':'', 'f-price':'200000', 'f-cap':'0', 'f-cat':'all', 'f-sort':'recommended', 'search-cat':'all', 'search-sort':'recommended', 'search-inp':'' };
+  for (var id in ids) { var el = R(id); if (el) el.value = ids[id]; }
+  var pills = document.querySelectorAll('#filter-modal .pill.active');
+  for (var i = 0; i < pills.length; i++) pills[i].classList.remove('active');
+  var label = R('f-price-lbl'); if (label) label.textContent = 'Up to ₹2,00,000';
+  doSearch('');
+  closeModal('filter-modal');
 }
 
 // SAVED
@@ -2133,6 +2876,35 @@ function renderSaved() {
 }
 
 // BOOKING
+function monthKey(y, m) { return y + '-' + String(m + 1).padStart(2, '0'); }
+
+function parseBookingDate(dateStr) {
+  var months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+  var parts = String(dateStr || '').split(' ');
+  if (parts.length < 3) return null;
+  return { day:parseInt(parts[0]), month:months[parts[1]], year:parseInt(parts[2]) };
+}
+
+function getVenueBookedDays(venueId, y, m) {
+  var days = [];
+  var base = VENUE_AVAILABILITY[venueId] && VENUE_AVAILABILITY[venueId][monthKey(y, m)];
+  if (base) days = base.slice();
+  for (var i = 0; i < myBookings.length; i++) {
+    var b = myBookings[i];
+    if (b.venueId !== venueId || b.status === 'rejected' || b.status === 'cancelled') continue;
+    var parsed = parseBookingDate(b.date);
+    if (parsed && parsed.year === y && parsed.month === m && days.indexOf(parsed.day) < 0) days.push(parsed.day);
+  }
+  return days;
+}
+
+function addVenueBookedDay(venueId, y, m, d) {
+  if (!VENUE_AVAILABILITY[venueId]) VENUE_AVAILABILITY[venueId] = {};
+  var key = monthKey(y, m);
+  if (!VENUE_AVAILABILITY[venueId][key]) VENUE_AVAILABILITY[venueId][key] = [];
+  if (VENUE_AVAILABILITY[venueId][key].indexOf(d) < 0) VENUE_AVAILABILITY[venueId][key].push(d);
+}
+
 function openBooking(id) {
   currentVenueId = id;
   var v = null;
@@ -2140,6 +2912,9 @@ function openBooking(id) {
   if (!v) return;
   var el = R('bk-venue-name'); if (el) el.textContent = v.name + ' \u00B7 ' + v.city;
   selDate = null; selTime = null;
+  renderBookingServiceCategories();
+  renderServicesHome();
+  renderSelectedServices();
   updateBookingSummary();
   renderCalendar();
   navTo('booking');
@@ -2152,27 +2927,35 @@ function renderCalendar() {
   var firstDay = new Date(calY, calM, 1).getDay();
   var total = new Date(calY, calM + 1, 0).getDate();
   var today = new Date();
+  var bookedDays = getVenueBookedDays(currentVenueId, calY, calM);
   var h = '';
   for (var i = 0; i < days.length; i++) h += '<div class="cal-cell day-lbl">' + days[i] + '</div>';
   for (var i = 0; i < firstDay; i++) h += '<div class="cal-cell" style="opacity:0;pointer-events:none;"></div>';
   for (var d = 1; d <= total; d++) {
     var isPast = (calY < today.getFullYear()) || (calY === today.getFullYear() && calM < today.getMonth()) || (calY === today.getFullYear() && calM === today.getMonth() && d < today.getDate());
-    var isBooked = BOOKED_DAYS.indexOf(d) >= 0;
+    var isBooked = bookedDays.indexOf(d) >= 0;
     var isSel = selDate === d;
     var isToday = calY === today.getFullYear() && calM === today.getMonth() && d === today.getDate();
     var cls = 'cal-cell';
     if (isSel) cls += ' selected';
     else if (isBooked || isPast) cls += ' booked';
     else if (isToday) cls += ' today';
-    var onclick = (!isBooked && !isPast) ? ' onclick="selDay(' + d + ')"' : '';
-    h += '<div class="' + cls + '"' + onclick + '>' + d + '</div>';
+    var title = isBooked ? ' title="Unavailable for this venue"' : isPast ? ' title="Past date"' : '';
+    var onclick = (!isBooked && !isPast) ? ' onclick="selDay(' + d + ')"' : ' onclick="showToast(\'This date is unavailable\',\'err\')"';
+    h += '<div class="' + cls + '"' + onclick + title + '>' + d + '</div>';
   }
   var calEl = R('booking-cal'); if (calEl) calEl.innerHTML = h;
 }
 
-function calPrev() { calM--; if (calM < 0) { calM = 11; calY--; } renderCalendar(); }
-function calNext() { calM++; if (calM > 11) { calM = 0; calY++; } renderCalendar(); }
-function selDay(d) { selDate = d; renderCalendar(); updateBookingSummary(); }
+function calPrev() { calM--; if (calM < 0) { calM = 11; calY--; } selDate = null; renderCalendar(); updateBookingSummary(); }
+function calNext() { calM++; if (calM > 11) { calM = 0; calY++; } selDate = null; renderCalendar(); updateBookingSummary(); }
+function selDay(d) {
+  var bookedDays = getVenueBookedDays(currentVenueId, calY, calM);
+  if (bookedDays.indexOf(d) >= 0) { showToast('This date is unavailable', 'err'); return; }
+  selDate = d;
+  renderCalendar();
+  updateBookingSummary();
+}
 
 function updateTimeDuration() {
   var startEl = R('time-start');
@@ -2205,11 +2988,23 @@ function updateBookingSummary() {
   var v = null;
   for (var i = 0; i < VENUES.length; i++) { if (VENUES[i].id === currentVenueId) { v = VENUES[i]; break; } }
   if (!v) return;
-  var fee = Math.round(v.price * 0.05);
+  var services = serviceTotal();
+  var subtotal = v.price + services;
+  var fee = Math.round(subtotal * 0.05);
   var el;
   el = R('bs-price'); if (el) el.textContent = rupee(v.price);
+  renderServiceSummaryLines();
   el = R('bs-fee'); if (el) el.textContent = rupee(fee);
-  el = R('bs-total'); if (el) el.textContent = rupee(v.price + fee);
+  el = R('bs-total'); if (el) el.textContent = rupee(subtotal + fee);
+}
+
+function renderVenueConfirmationTexts() {
+  var title = R('confirm-title'); if (title) title.textContent = 'Booking request submitted';
+  var subtitle = R('confirm-subtitle'); if (subtitle) subtitle.textContent = 'Your request has been sent to the venue team for availability review.';
+  var statusTitle = R('confirm-status-title'); if (statusTitle) statusTitle.textContent = 'Request status';
+  var nextTitle = R('confirm-next-title'); if (nextTitle) nextTitle.textContent = 'What happens next';
+  var nextList = R('confirm-next-list');
+  if (nextList) nextList.innerHTML = '<div class="next-step-item"><div class="next-step-marker">1</div><div class="next-step-copy"><strong>Venue review</strong><span>The owner checks availability, guest capacity, and event requirements.</span></div></div><div class="next-step-item"><div class="next-step-marker">2</div><div class="next-step-copy"><strong>Confirmation update</strong><span>You will receive an update in your bookings page after review.</span></div></div><div class="next-step-item"><div class="next-step-marker">3</div><div class="next-step-copy"><strong>Finalize booking</strong><span>After approval, complete the advance payment to reserve the venue.</span></div></div>';
 }
 
 function confirmBooking() {
@@ -2227,8 +3022,14 @@ function confirmBooking() {
   var timeStr = startT + ' to ' + endT;
   var ref = 'VB-' + Math.random().toString(36).substring(2, 8).toUpperCase();
   var guests = R('bk-guests') ? R('bk-guests').value || 'N/A' : 'N/A';
-  myBookings.unshift({id:ref, venueId:v.id, venue:v.name, date:dateStr, time:timeStr, type:type, guests:guests, price:v.price, status:'pending'});
+  var notes = R('bk-notes') ? R('bk-notes').value.trim() : '';
+  var bookingServices = JSON.parse(JSON.stringify(selectedServices));
+  var booking = {id:ref, venueId:v.id, venue:v.name, date:dateStr, time:timeStr, type:type, guests:guests, price:v.price, services:bookingServices, servicesTotal:serviceTotal(), status:'pending', submittedAt:'Just now'};
+  myBookings.unshift(booking);
+  addVenueBookedDay(v.id, calY, calM, selDate);
+  ownerRequests.unshift({id:ref, bookingId:ref, customer:currentUser ? currentUser.name : 'Guest Customer', initials:currentUser ? currentUser.initials : 'GC', venueId:v.id, venue:v.name, date:dateStr, time:timeStr, type:type, guests:guests, price:v.price, services:bookingServices, servicesTotal:serviceTotal(), status:'pending', notes:notes || 'No special requirements provided.'});
 
+  renderVenueConfirmationTexts();
   var cr = R('conf-ref'); if (cr) cr.textContent = ref;
 
   renderBookingSummary(v, dateStr, timeStr, type, guests);
@@ -2246,63 +3047,112 @@ function renderBookingSummary(v, dateStr, timeStr, type, guests) {
     cd.innerHTML =
       '<div class="confirm-card-header">' +
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
-        '<span>Booking Summary</span>' +
+        '<span>Booking summary</span>' +
       '</div>' +
       '<div class="cdr">' +
         '<span class="cdr-lbl">Venue</span>' +
-        '<span class="cdr-val" style="font-weight:700;max-width:55%;text-align:right;">' + v.name + '</span>' +
+        '<span class="cdr-val" style="font-weight:800;max-width:58%;text-align:right;">' + escapeHTML(v.name) + '</span>' +
       '</div>' +
       '<div class="cdr">' +
         '<span class="cdr-lbl">Location</span>' +
-        '<span class="cdr-val">' + v.city + '</span>' +
+        '<span class="cdr-val">' + escapeHTML(v.city) + '</span>' +
       '</div>' +
       '<div class="cdr">' +
         '<span class="cdr-lbl">Date</span>' +
-        '<span class="cdr-val">' + dateStr + '</span>' +
+        '<span class="cdr-val">' + escapeHTML(dateStr) + '</span>' +
       '</div>' +
       '<div class="cdr">' +
         '<span class="cdr-lbl">Time</span>' +
-        '<span class="cdr-val">' + timeStr + '</span>' +
+        '<span class="cdr-val">' + escapeHTML(timeStr) + '</span>' +
       '</div>' +
       '<div class="cdr">' +
-        '<span class="cdr-lbl">Event Type</span>' +
-        '<span class="cdr-val">' + type + '</span>' +
+        '<span class="cdr-lbl">Event type</span>' +
+        '<span class="cdr-val">' + escapeHTML(type) + '</span>' +
       '</div>' +
       '<div class="cdr">' +
         '<span class="cdr-lbl">Guests</span>' +
-        '<span class="cdr-val">' + guests + '</span>' +
+        '<span class="cdr-val">' + escapeHTML(String(guests)) + '</span>' +
       '</div>' +
-      '<div class="cdr" style="background:rgba(255,56,92,.03);">' +
-        '<span class="cdr-lbl" style="font-weight:700;color:#111111;font-size:14px;">Total Amount</span>' +
-        '<span class="cdr-total">' + rupee(Math.round(v.price * 1.05)) + '</span>' +
+      '<div class="cdr">' +
+        '<span class="cdr-lbl">Event services</span>' +
+        '<span class="cdr-val" style="max-width:60%;">' + escapeHTML(selectedServicesText()) + '</span>' +
+      '</div>' +
+      '<div class="cdr" style="background:rgba(255,56,92,.035);">' +
+        '<span class="cdr-lbl" style="font-weight:800;color:#111111;font-size:14px;">Estimated total</span>' +
+        '<span class="cdr-total">' + rupee(Math.round((v.price + serviceTotal()) * 1.05)) + '</span>' +
       '</div>';
   }
 }
 
 // BOOKINGS LIST
+function bookingStatusLabel(status) {
+  var labels = {requested:'Requested', pending:'Under review', payment_pending:'Payment pending', confirmed:'Confirmed', completed:'Completed', rejected:'Rejected', cancelled:'Cancelled'};
+  return labels[status] || status;
+}
+
+function bookingTimelineHTML(status) {
+  var steps = [
+    {key:'submitted', label:'Submitted'},
+    {key:'pending', label:'Review'},
+    {key:'payment_pending', label:'Payment'},
+    {key:'confirmed', label:'Confirmed'}
+  ];
+  var order = {pending:1, payment_pending:2, confirmed:3, completed:3, rejected:1, cancelled:1};
+  var activeIdx = order[status] || 1;
+  var html = '<div class="booking-timeline">';
+  for (var i = 0; i < steps.length; i++) {
+    var cls = 'booking-step';
+    if (status === 'rejected' && i === 1) cls += ' rejected';
+    else if (i < activeIdx) cls += ' done';
+    else if (i === activeIdx) cls += ' active';
+    html += '<div class="' + cls + '"><div class="booking-step-dot">' + (i + 1) + '</div><div class="booking-step-label">' + steps[i].label + '</div></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
 function renderBookings(filter) {
   if (!filter) filter = 'all';
   var list = [];
   for (var i = 0; i < myBookings.length; i++) {
-    if (filter === 'all' || myBookings[i].status === filter) list.push(myBookings[i]);
+    var b = Object.assign({requestKind:'venue'}, myBookings[i]);
+    if (filter === 'all' || filter === b.status || (filter === 'venues' && b.requestKind === 'venue')) list.push(b);
+  }
+  for (var j = 0; j < serviceRequests.length; j++) {
+    var sr = Object.assign({requestKind:'service'}, serviceRequests[j]);
+    if (filter === 'all' || filter === 'services' || filter === sr.status) list.push(sr);
   }
   var el = R('bookings-list'); if (!el) return;
   if (!list.length) {
-    el.innerHTML = '<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/></svg></div><div class="empty-title">No bookings yet</div><div class="empty-sub">Book your first venue and it will appear here</div></div>';
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/></svg></div><div class="empty-title">No requests yet</div><div class="empty-sub">Venue bookings and service requests will appear here</div></div>';
     return;
   }
-  var bmap = {confirmed:'badge-green', pending:'badge-gold', rejected:'badge-red'};
+  var bmap = {confirmed:'badge-green', payment_pending:'badge-gold', pending:'badge-gold', requested:'badge-gold', rejected:'badge-red', completed:'badge-green'};
   var html = '';
-  for (var i = 0; i < list.length; i++) {
-    var b = list[i];
-    html += '<div class="bh-card">';
-    html += '<div class="bh-top"><div>';
-    html += '<div class="bh-name">' + b.venue + '</div>';
-    html += '<div class="bh-meta">&#128197; ' + b.date + ' &middot; ' + b.time + '</div>';
-    html += '<div class="bh-meta">&#127881; ' + b.type + '</div>';
-    html += '</div><span class="badge ' + (bmap[b.status] || 'badge-gray') + '">' + b.status + '</span></div>';
-    html += '<div class="bh-foot"><span class="bh-ref">' + b.id + '</span><span class="bh-price">' + rupee(b.price) + '</span></div>';
-    html += '</div>';
+  for (var k = 0; k < list.length; k++) {
+    var item = list[k];
+    if (item.requestKind === 'service') {
+      html += '<div class="bh-card">';
+      html += '<div class="bh-top"><div><div class="bh-name">' + escapeHTML(item.providerName) + '</div>';
+      html += '<div class="bh-meta">Service: ' + escapeHTML(item.categoryName) + ' · ' + escapeHTML(item.packageName) + '</div>';
+      html += '<div class="bh-meta">Event: ' + escapeHTML(item.eventType) + ' · ' + escapeHTML(item.eventDate) + ' · ' + escapeHTML(item.eventTime) + '</div>';
+      html += '</div><span class="badge ' + (bmap[item.status] || 'badge-gray') + '">' + bookingStatusLabel(item.status) + '</span></div>';
+      html += bookingTimelineHTML(item.status === 'requested' ? 'pending' : item.status);
+      html += '<div class="bh-foot"><span class="bh-ref">' + escapeHTML(item.id) + '</span><span class="bh-price">' + rupee(item.price) + '</span></div></div>';
+    } else {
+      var b = item;
+      html += '<div class="bh-card">';
+      html += '<div class="bh-top"><div>';
+      html += '<div class="bh-name">' + escapeHTML(b.venue) + '</div>';
+      html += '<div class="bh-meta">Date: ' + escapeHTML(b.date) + ' &middot; ' + escapeHTML(b.time) + '</div>';
+      html += '<div class="bh-meta">Event: ' + escapeHTML(b.type) + '</div>';
+      if (b.services && b.services.length) html += '<div class="bh-meta">Services: ' + escapeHTML(selectedServicesText(b.services)) + '</div>';
+      html += '</div><span class="badge ' + (bmap[b.status] || 'badge-gray') + '">' + bookingStatusLabel(b.status) + '</span></div>';
+      html += bookingTimelineHTML(b.status);
+      if (b.rejectionReason) html += '<div class="req-note"><strong>Reason:</strong> ' + escapeHTML(b.rejectionReason) + '</div>';
+      html += '<div class="bh-foot"><span class="bh-ref">' + escapeHTML(b.id) + '</span><span class="bh-price">' + rupee(b.price + (b.servicesTotal || 0)) + '</span></div>';
+      html += '</div>';
+    }
   }
   el.innerHTML = html;
 }
@@ -2360,7 +3210,7 @@ function updateProfileStats() {
 
 // OWNER
 function ownerTab(el, tab) {
-  var tabs = document.querySelectorAll('.tab');
+  var tabs = document.querySelectorAll('#sc-owner .tab');
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
   el.classList.add('active');
   if (tab === 'requests') renderOwnerRequests();
@@ -2382,24 +3232,52 @@ function renderOwnerRequests() {
     var r = pending[i];
     html += '<div class="req-card">';
     html += '<div class="req-top">';
-    html += '<div class="req-avatar">' + r.initials + '</div>';
-    html += '<div class="req-info"><div class="req-name">' + r.customer + '</div><div class="req-venue">&#128205; ' + r.venue + '</div><div class="req-date">&#128197; ' + r.date + ' &middot; ' + r.time + '</div></div>';
-    html += '<div><div class="req-price">' + rupee(Math.round(r.price / 1000)) + 'K</div><div class="req-type">' + r.type + ' &middot; ' + r.guests + ' guests</div></div>';
+    html += '<div class="req-avatar">' + escapeHTML(r.initials) + '</div>';
+    html += '<div class="req-info"><div class="req-name">' + escapeHTML(r.customer) + '</div><div class="req-venue">Venue: ' + escapeHTML(r.venue) + '</div><div class="req-date">' + escapeHTML(r.date) + ' &middot; ' + escapeHTML(r.time) + '</div></div>';
+    html += '<div><div class="req-price">' + rupee(Math.round(r.price / 1000)) + 'K</div><div class="req-type">' + escapeHTML(r.type) + ' &middot; ' + escapeHTML(String(r.guests)) + ' guests</div></div>';
     html += '</div>';
+    html += '<div class="req-note"><strong>Requirements:</strong> ' + escapeHTML(r.notes || 'No special requirements provided.') + '</div>';
+    if (r.services && r.services.length) html += '<div class="req-note"><strong>Requested Services:</strong> ' + escapeHTML(selectedServicesText(r.services)) + '</div>';
     html += '<div class="req-actions">';
-    html += '<button class="btn btn-outline btn-sm" style="flex:1;color:#FF385C;border-color:#FF385C;" onclick="handleReq(\'' + r.id + '\',\'reject\')">&#10007; Reject</button>';
-    html += '<button class="btn btn-dark btn-sm" style="flex:1;" onclick="handleReq(\'' + r.id + '\',\'approve\')">&#10003; Approve</button>';
+    html += '<button class="btn btn-outline btn-sm" style="flex:1;color:#FF385C;border-color:#FF385C;" onclick="handleReq(\'' + r.id + '\',\'reject\')">Reject with Reason</button>';
+    html += '<button class="btn btn-dark btn-sm" style="flex:1;" onclick="handleReq(\'' + r.id + '\',\'approve\')">Approve</button>';
     html += '</div></div>';
   }
   el.innerHTML = html;
 }
 
+function syncBookingStatus(request, status, reason) {
+  var bookingId = request.bookingId || request.id;
+  for (var i = 0; i < myBookings.length; i++) {
+    if (myBookings[i].id === bookingId) {
+      myBookings[i].status = status;
+      if (reason) myBookings[i].rejectionReason = reason;
+      return;
+    }
+  }
+}
+
 function handleReq(id, action) {
   for (var i = 0; i < ownerRequests.length; i++) {
-    if (ownerRequests[i].id === id) { ownerRequests[i].status = action === 'approve' ? 'confirmed' : 'rejected'; break; }
+    if (ownerRequests[i].id === id) {
+      if (action === 'approve') {
+        ownerRequests[i].status = 'payment_pending';
+        syncBookingStatus(ownerRequests[i], 'payment_pending');
+      } else {
+        var reason = prompt('Reason for rejecting this booking request:', 'Date unavailable or requirements cannot be supported.');
+        if (reason === null) return;
+        ownerRequests[i].status = 'rejected';
+        ownerRequests[i].rejectionReason = reason || 'Request rejected by venue owner.';
+        syncBookingStatus(ownerRequests[i], 'rejected', ownerRequests[i].rejectionReason);
+      }
+      break;
+    }
   }
-  showToast(action === 'approve' ? 'Booking approved!' : 'Booking rejected', action === 'approve' ? 'ok' : 'err');
+  saveState();
   renderOwnerRequests();
+  renderBookings('all');
+  updateProfileStats();
+  showToast(action === 'approve' ? 'Booking approved. Payment pending.' : 'Booking rejected with reason', action === 'approve' ? 'ok' : 'err');
 }
 
 function renderOwnerVenues() {
@@ -2408,25 +3286,68 @@ function renderOwnerVenues() {
   for (var i = 0; i < Math.min(3, VENUES.length); i++) {
     var v = VENUES[i];
     html += '<div style="background:#fff;border:1px solid #EBEBEB;border-radius:22px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.07);">';
-    html += '<div style="height:100px;background-image:url(\'' + v.img + '\');background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#EBEBEB;"></div>';
+    html += '<div style="height:100px;background-image:url(\'' + escapeHTML(v.img || '') + '\');background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#EBEBEB;"></div>';
     html += '<div style="padding:14px;">';
-    html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;"><div style="font-size:15px;font-weight:700;">' + v.name + '</div><span class="badge badge-green">Active</span></div>';
-    html += '<div style="font-size:12px;color:#717171;margin-bottom:10px;">&#128205; ' + v.city + ' &middot; &#128101; ' + v.cap.toLocaleString('en-IN') + '</div>';
+    html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;"><div style="font-size:15px;font-weight:700;">' + escapeHTML(v.name) + '</div><span class="badge badge-green">Active</span></div>';
+    html += '<div style="font-size:12px;color:#717171;margin-bottom:10px;">' + escapeHTML(v.city) + ' &middot; ' + v.cap.toLocaleString('en-IN') + ' guests</div>';
     html += '<div style="display:flex;gap:8px;"><button class="btn btn-outline btn-sm" style="flex:1;" onclick="showToast(\'Edit venue\')">Edit</button><button class="btn btn-ghost btn-sm" style="flex:1;" onclick="showToast(\'View bookings\')">Bookings</button></div>';
     html += '</div></div>';
   }
+  if (pendingVenues.length) html += '<div class="req-note"><strong>' + pendingVenues.length + '</strong> submitted venue listing' + (pendingVenues.length !== 1 ? 's are' : ' is') + ' waiting for admin approval.</div>';
   el.innerHTML = html;
 }
 
 function renderOwnerCalendar() {
-  var bookedDays = [3,8,10,15,17,22,24,29];
+  var bookedDays = getVenueBookedDays(currentVenueId || 1, calY, calM);
   var days = ['S','M','T','W','T','F','S'];
   var h = '';
   for (var i = 0; i < days.length; i++) h += '<div class="ocal-cell hdr">' + days[i] + '</div>';
   for (var i = 0; i < 2; i++) h += '<div class="ocal-cell" style="opacity:0;"></div>';
   for (var d = 1; d <= 31; d++) h += '<div class="ocal-cell' + (bookedDays.indexOf(d) >= 0 ? ' booked' : '') + '">' + d + '</div>';
   var el = R('owner-tab-content');
-  if (el) el.innerHTML = '<div style="font-size:14px;font-weight:700;color:#111111;margin-bottom:12px;">March 2026 &mdash; Bookings</div><div class="ocal">' + h + '</div><div style="display:flex;gap:16px;margin-top:12px;font-size:12px;color:#717171;"><span>&#128308; Booked</span><span>&#9634; Available</span></div>';
+  if (el) el.innerHTML = '<div style="font-size:14px;font-weight:700;color:#111111;margin-bottom:12px;">' + monthKey(calY, calM) + ' — Venue Availability</div><div class="ocal">' + h + '</div><div style="display:flex;gap:16px;margin-top:12px;font-size:12px;color:#717171;"><span>Booked / blocked</span><span>Available</span></div>';
+}
+
+// ADMIN
+function renderAdminVenueQueue() {
+  var el = R('admin-venue-queue');
+  if (!el) return;
+  if (!pendingVenues.length) {
+    el.innerHTML = '<div class="empty-state" style="padding:26px 20px;"><div class="empty-title">No venues pending approval</div><div class="empty-sub">New owner submissions will appear here.</div></div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < pendingVenues.length; i++) {
+    var v = pendingVenues[i];
+    html += '<div class="admin-card">';
+    html += '<div class="admin-card-title">' + escapeHTML(v.name) + '</div>';
+    html += '<div class="admin-card-meta">Owner: ' + escapeHTML(v.owner || 'Venue Owner') + '<br>' + escapeHTML(v.city) + ' &middot; ' + v.cap.toLocaleString('en-IN') + ' guests &middot; ' + rupee(v.price) + '/day<br>Facilities: ' + escapeHTML((v.facilities || []).join(', ')) + '</div>';
+    html += '<div class="admin-actions"><button class="btn btn-outline btn-sm" style="flex:1;color:#FF385C;border-color:#FF385C;" onclick="handleVenueApproval(' + v.id + ',\'reject\')">Reject</button><button class="btn btn-dark btn-sm" style="flex:1;" onclick="handleVenueApproval(' + v.id + ',\'approve\')">Approve Listing</button></div>';
+    html += '</div>';
+  }
+  el.innerHTML = html;
+}
+
+function handleVenueApproval(id, action) {
+  for (var i = 0; i < pendingVenues.length; i++) {
+    if (pendingVenues[i].id === id) {
+      var v = pendingVenues.splice(i, 1)[0];
+      if (action === 'approve') {
+        var images = ['https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=800','https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=800'];
+        v.id = VENUES.length + 1;
+        v.img = v.img || images[Math.floor(Math.random() * images.length)];
+        v.rating = 5.0; v.reviews = 0; v.featured = false; v.status = 'active';
+        VENUES.push(v);
+        showToast('Venue approved and published', 'ok');
+      } else {
+        showToast('Venue listing rejected', 'err');
+      }
+      break;
+    }
+  }
+  renderAdminVenueQueue();
+  renderVenueList('home-venue-list', VENUES);
+  renderVenueList('search-list', VENUES);
 }
 
 // ADD VENUE
@@ -2445,16 +3366,15 @@ function publishVenue() {
   if (!name || !city || !cap || !price) { showToast('Please fill all required fields', 'err'); return; }
   var images = [
     'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&q=80&w=800',
-    'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800',
+    'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=800',
     'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&q=80&w=800',
     'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&q=80&w=800',
     'https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?auto=format&fit=crop&q=80&w=800'
   ];
   var idx = Math.floor(Math.random() * images.length);
-  VENUES.push({id:VENUES.length+1, name:name, city:city, addr:R('av-addr').value||city, cap:cap, price:price, rating:5.0, reviews:0, cat:R('av-cat').value||'venue', img:images[idx], desc:R('av-desc').value||'A beautiful event venue.', facilities:myFacilities.slice(), featured:false});
+  pendingVenues.push({id:Date.now(), name:name, city:city, addr:R('av-addr').value||city, cap:cap, price:price, cat:R('av-cat').value||'venue', img:images[idx], desc:R('av-desc').value||'A beautiful event venue.', facilities:myFacilities.slice(), owner:currentUser ? currentUser.name : 'Venue Owner', status:'pending'});
   myFacilities = [];
-  var cnt = R('os-venues'); if (cnt) cnt.textContent = parseInt(cnt.textContent) + 1;
-  showToast('Venue published!', 'ok');
+  showToast('Venue submitted for admin approval', 'ok');
   navTo('owner');
   var firstTab = document.querySelector('#sc-owner .tab');
   if (firstTab) ownerTab(firstTab, 'requests');
@@ -2514,7 +3434,7 @@ function saveProfile() {
   el = R('ph-name'); if (el) el.textContent = currentUser.name;
   var fn = newName.split(' ')[0];
   el = R('home-headline');
-  if (el) el.innerHTML = 'Hello, ' + escapeHTML(fn) + '! &#128075;<br><em style="color:#FF385C;font-family:Georgia,serif;">Find Your</em> Venue';
+  if (el) el.innerHTML = 'Welcome, ' + escapeHTML(fn) + '<br><em style="color:#FF385C;font-family:Georgia,serif;">Find Your</em> Venue';
 
   saveState();
   closeModal('edit-profile-modal');
@@ -2554,15 +3474,42 @@ function showToast(msg, type) {
   toastTimer = setTimeout(function() { t.className = ''; }, 2400);
 }
 
+
+// ACCESSIBILITY ENHANCEMENTS
+function initAccessibility() {
+  var interactive = document.querySelectorAll('div[onclick], span[onclick]');
+  for (var i = 0; i < interactive.length; i++) {
+    var el = interactive[i];
+    if (!el.hasAttribute('role')) el.setAttribute('role', 'button');
+    if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+    if (!el.hasAttribute('aria-label') && el.textContent && el.textContent.trim()) {
+      el.setAttribute('aria-label', el.textContent.trim().replace(/\s+/g, ' '));
+    }
+    if (el.getAttribute('data-a11y-keyboard') !== 'true') {
+      el.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.click();
+        }
+      });
+      el.setAttribute('data-a11y-keyboard', 'true');
+    }
+  }
+}
+
 // ── AUTO-RESTORE SESSION ON PAGE LOAD ──
 window.addEventListener('load', function() {
-  if (restoreSession()) {
+  initAccessibility();
+  initAuthMode();
+  if (restoreSession() && sessionAllowedForRoute()) {
     // Session found — skip login, go straight to app
     var screens = document.querySelectorAll('.auth-screen');
     for (var i = 0; i < screens.length; i++) screens[i].classList.remove('active');
     R('main-app').style.display = 'block';
     R('bottom-nav').classList.add('visible');
     setupApp();
+  } else {
+    currentUser = null;
   }
 });
 

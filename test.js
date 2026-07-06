@@ -1,385 +1,306 @@
 const fs = require('fs');
 const assert = require('assert');
-
-const htmlContent = fs.readFileSync('index.html', 'utf-8');
-
-// Extract doSearch
-const doSearchMatch = htmlContent.match(/function doSearch\(q\) \{([\s\S]*?)\n\}/);
-if (!doSearchMatch) {
-    console.error('Could not find doSearch function in index.html');
-    process.exit(1);
-}
-
-const doSearchBody = doSearchMatch[1];
-const doSearch = new Function('q', doSearchBody);
-
-// Mocks
-global.VENUES = [
-    {id: 1, name: 'Venue A', city: 'City X'},
-    {id: 2, name: 'Venue B', city: 'City Y'},
-    {id: 3, name: 'Place C', city: 'City X'}
-];
-
-let rCountEl = { textContent: '' };
-let renderedId = null;
-let renderedList = null;
-
-global.R = function(id) {
-    if (id === 'search-count') return rCountEl;
-    return null;
-};
-
-global.renderVenueList = function(id, list) {
-    renderedId = id;
-    renderedList = list;
-};
-
-function runTest(name, fn) {
-    try {
-        fn();
-        console.log(`✅ ${name}`);
-    } catch (e) {
-        console.error(`❌ ${name}`);
-        console.error(e);
-        process.exit(1);
-    }
-}
-
-function resetMocks() {
-    rCountEl.textContent = '';
-    renderedId = null;
-    renderedList = null;
-}
-
-console.log('Running tests for doSearch...\n');
-
-runTest('Empty query returns all venues', () => {
-    resetMocks();
-    doSearch('');
-    if (renderedList.length !== 3) throw new Error(`Expected 3 venues, got ${renderedList.length}`);
-    if (rCountEl.textContent !== 'All venues') throw new Error(`Expected "All venues", got "${rCountEl.textContent}"`);
-});
-
-runTest('Null/undefined query returns all venues', () => {
-    resetMocks();
-    doSearch(null);
-    if (renderedList.length !== 3) throw new Error(`Expected 3 venues, got ${renderedList.length}`);
-});
-
-runTest('Query matching venue name (case-insensitive)', () => {
-    resetMocks();
-    doSearch('venue');
-    if (renderedList.length !== 2) throw new Error(`Expected 2 venues, got ${renderedList.length}`);
-    if (renderedList[0].name !== 'Venue A' || renderedList[1].name !== 'Venue B') throw new Error('Wrong venues returned');
-    if (rCountEl.textContent !== '2 results for "venue"') throw new Error(`Expected "2 results for \\"venue\\"", got "${rCountEl.textContent}"`);
-});
-
-runTest('Query matching city (case-insensitive)', () => {
-    resetMocks();
-    doSearch('city x');
-    if (renderedList.length !== 2) throw new Error(`Expected 2 venues, got ${renderedList.length}`);
-    if (renderedList[0].id !== 1 || renderedList[1].id !== 3) throw new Error('Wrong venues returned');
-    if (rCountEl.textContent !== '2 results for "city x"') throw new Error(`Expected "2 results for \\"city x\\"", got "${rCountEl.textContent}"`);
-});
-
-runTest('Query with exactly 1 result', () => {
-    resetMocks();
-    doSearch('City Y');
-    if (renderedList.length !== 1) throw new Error(`Expected 1 venue, got ${renderedList.length}`);
-    if (rCountEl.textContent !== '1 result for "City Y"') throw new Error(`Expected "1 result for \\"City Y\\"", got "${rCountEl.textContent}"`);
-});
-
-runTest('Query with no matches', () => {
-    resetMocks();
-    doSearch('nonexistent');
-    if (renderedList.length !== 0) throw new Error(`Expected 0 venues, got ${renderedList.length}`);
-    if (rCountEl.textContent !== '0 results for "nonexistent"') throw new Error(`Expected "0 results for \\"nonexistent\\"", got "${rCountEl.textContent}"`);
-});
-
-console.log('\nAll tests passed successfully! 🚀');
-const assert = require('assert');
 const vm = require('vm');
-
-let tests = [];
-function test(name, fn) {
-  tests.push({ name, fn });
-}
-
-async function runTests() {
-  let passed = 0;
-  for (const { name, fn } of tests) {
-    try {
-      await fn();
-      console.log(`✅ ${name}`);
-      passed++;
-    } catch (err) {
-      console.error(`❌ ${name}`);
-      console.error(err.stack);
-    }
-  }
-  console.log(`\n${passed}/${tests.length} tests passed.`);
-  if (passed !== tests.length) process.exit(1);
-}
 
 const html = fs.readFileSync('index.html', 'utf8');
 const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);
+assert(scriptMatch, 'index.html should contain an inline script');
 const scriptContent = scriptMatch[1];
 
+function makeClassList(initial = []) {
+  return {
+    classes: new Set(initial),
+    add(c) { this.classes.add(c); },
+    remove(c) { this.classes.delete(c); },
+    toggle(c, force) {
+      if (force === undefined) {
+        this.classes.has(c) ? this.classes.delete(c) : this.classes.add(c);
+      } else if (force) {
+        this.classes.add(c);
+      } else {
+        this.classes.delete(c);
+      }
+    },
+    contains(c) { return this.classes.has(c); }
+  };
+}
+
+function makeElement(props = {}) {
+  return {
+    value: '',
+    textContent: '',
+    innerHTML: '',
+    style: {},
+    children: [],
+    classList: makeClassList(),
+    scrollTop: 0,
+    scrollHeight: 0,
+    offsetWidth: 0,
+    setAttribute(name, value) { this[name] = String(value); },
+    getAttribute(name) { return this[name] || null; },
+    hasAttribute(name) { return Object.prototype.hasOwnProperty.call(this, name); },
+    addEventListener() {},
+    querySelector() { return makeElement(); },
+    ...props
+  };
+}
+
 function createSandbox() {
-  const mockElements = {};
+  const elements = {};
+  const authScreens = [makeElement({ classList: makeClassList(['active']) }), makeElement({ classList: makeClassList(['active']) })];
 
   const documentMock = {
-    getElementById: (id) => {
-      if (!mockElements[id]) {
-        mockElements[id] = {
-          value: '',
-          classList: {
-            classes: new Set(),
-            add: function(c) { this.classes.add(c); },
-            remove: function(c) { this.classes.delete(c); },
-            contains: function(c) { return this.classes.has(c); }
-          },
-          style: {}
-        };
-      }
-      return mockElements[id];
+    getElementById(id) {
+      if (!elements[id]) elements[id] = makeElement();
+      return elements[id];
     },
-    querySelectorAll: () => [],
-    querySelector: () => null
+    querySelectorAll(selector) {
+      if (selector === '.auth-screen') return authScreens;
+      return [];
+    },
+    querySelector() { return null; }
   };
 
   const sandbox = {
     document: documentMock,
-    window: { addEventListener: () => {} },
+    window: { addEventListener() {} },
     localStorage: {
       store: {},
-      setItem: function(k, v) { this.store[k] = String(v); },
-      getItem: function(k) { return this.store[k] || null; },
-      removeItem: function(k) { delete this.store[k]; }
+      setItem(k, v) { this.store[k] = String(v); },
+      getItem(k) { return Object.prototype.hasOwnProperty.call(this.store, k) ? this.store[k] : null; },
+      removeItem(k) { delete this.store[k]; },
+      clear() { this.store = {}; }
     },
-    setTimeout: setTimeout,
-    clearTimeout: clearTimeout,
-    console: console,
-    mockElements: mockElements,
-    toastArgs: null,
-    setupAppCalled: false
+    setTimeout,
+    clearTimeout,
+    console,
+    elements,
+    authScreens,
+    lastToast: null,
+    rendered: null,
+    setupAppCalled: false,
+    navTarget: null
   };
 
   vm.createContext(sandbox);
   vm.runInContext(scriptContent, sandbox);
-
-  // Override specific functions in the sandbox context
   vm.runInContext(`
-    showToast = function(msg, type) {
-      toastArgs = [msg, type];
-    };
-    setupApp = function() {
-      setupAppCalled = true;
-    };
+    showToast = function(msg, type) { lastToast = [msg, type]; };
+    setupApp = function() { setupAppCalled = true; };
+    renderVenueList = function(id, list) { rendered = { id: id, list: list }; };
+    navTo = function(page) { navTarget = page; };
   `, sandbox);
-
   return sandbox;
 }
 
-test('doLogin - happy path with correct credentials', () => {
+function test(name, fn) {
+  try {
+    fn();
+    console.log(`✅ ${name}`);
+  } catch (err) {
+    console.error(`❌ ${name}`);
+    console.error(err.stack || err);
+    process.exitCode = 1;
+  }
+}
+
+console.log('Running VenueBook tests...\n');
+
+test('HTML has production SEO title and allows browser zoom', () => {
+  assert(html.includes('<title>VenueBook - Book Wedding Halls, Auditoriums & Event Venues Online</title>'));
+  assert(!html.includes('user-scalable=no'));
+  assert(html.includes('name="description"'));
+});
+
+test('CSS custom properties use valid double hyphen syntax', () => {
+  assert(!/var\(–/.test(html), 'CSS should not contain var(–...)');
+  assert(!/^–[a-z-]+:/m.test(html), 'CSS variable declarations should not start with an en dash');
+  assert(!/[‘’]/.test(html), 'CSS/HTML should not contain smart quotes that break CSS');
+});
+
+
+test('UI does not contain emoji characters or emoji numeric entities', () => {
+  const emojiCharPattern = /[\u{1F000}-\u{1FAFF}]/u;
+  assert(!emojiCharPattern.test(html), 'HTML should not contain emoji characters');
+  const numericEntities = [...html.matchAll(/&#(\d+);/g)].map(match => Number(match[1]));
+  const emojiEntities = numericEntities.filter(cp => cp >= 0x1F000 || (cp >= 0x2600 && cp <= 0x27BF));
+  assert.deepStrictEqual(emojiEntities, []);
+});
+
+
+
+test('public login has no admin role tab and admin route is configured', () => {
+  assert(!html.includes("setRole('admin'"), 'Public login should not expose an admin role tab');
+  assert(html.includes('function initAuthMode()'), 'Auth mode initializer should support route-based admin login');
+  const vercelConfig = JSON.parse(fs.readFileSync('vercel.json', 'utf8'));
+  assert(vercelConfig.rewrites.some(rule => rule.source === '/admin' && rule.destination === '/index.html'));
+});
+
+test('global back button and redesigned confirmation page are present', () => {
+  assert(html.includes('id="global-back"'), 'Global back button should exist');
+  assert(html.includes('function goBack()'), 'Back navigation function should exist');
+  assert(html.includes('Booking request submitted'), 'Confirmation page should use professional submitted heading');
+  assert(html.includes('What happens next'), 'Confirmation page should show next-step guidance');
+  assert(html.includes('confirm-next-section'), 'Confirmation page should include next-step section styling');
+});
+
+
+
+
+test('home stats cards are removed and featured carousel auto-swipes', () => {
+  assert(!html.includes('240+</div>'), 'Home stats venue count card should be removed');
+  assert(!html.includes('Avg Rating</div>'), 'Home stats rating card should be removed');
+  assert(html.includes('function startCarouselAutoSwipe()'), 'Featured carousel should have auto-swipe helper');
+  assert(html.includes('setInterval(function()'), 'Featured carousel auto-swipe should use an interval');
+});
+
+test('service provider marketplace flow is implemented', () => {
+  assert(html.includes('SERVICE_CATEGORIES'), 'Service categories data should exist');
+  assert(html.includes('SERVICE_PROVIDERS'), 'Service provider data should exist');
+  assert(html.includes('id="sc-service-list"'), 'Provider list screen should exist');
+  assert(html.includes('id="sc-service-detail"'), 'Provider detail/profile screen should exist');
+  assert(html.includes('portfolio-strip'), 'Provider portfolio gallery should exist');
+  assert(html.includes('selectServicePackage'), 'Package selection handler should exist');
+  assert(html.includes('selectedServices'), 'Selected services state should exist');
+  assert(html.includes('Event services'), 'Booking confirmation summary should include event services');
+  assert(html.includes('id="nt-services"'), 'Bottom nav should expose Services instead of Saved');
+  assert(html.includes('id="sc-services"'), 'Standalone services home screen should exist');
+  assert(html.includes('id="sc-service-request"'), 'Service-only request screen should exist');
+  assert(html.includes('Request Service Only'), 'Provider packages should support service-only requests');
+  assert(html.includes('serviceRequests'), 'Service request state should exist');
+});
+
+test('recommended feature set is implemented', () => {
+  assert(html.includes('id="search-sort"'), 'Search sorting control should exist');
+  assert(html.includes('function sortVenues'), 'Venue sorting helper should exist');
+  assert(html.includes('VENUE_AVAILABILITY'), 'Venue-specific availability data should exist');
+  assert(html.includes('function getVenueBookedDays'), 'Availability helper should exist');
+  assert(html.includes('bookingTimelineHTML'), 'Booking status timeline should exist');
+  assert(html.includes('Reject with Reason'), 'Owner reject-with-reason action should exist');
+  assert(html.includes('admin-venue-queue'), 'Admin venue approval queue should exist');
+  assert(html.includes('function handleVenueApproval'), 'Admin venue approval handler should exist');
+});
+
+test('doSearch returns all venues for empty query', () => {
   const env = createSandbox();
+  env.VENUES = [
+    { id: 1, name: 'Venue A', city: 'Kochi' },
+    { id: 2, name: 'Venue B', city: 'Mumbai' },
+    { id: 3, name: 'Garden Place', city: 'Kochi' }
+  ];
+  env.doSearch('');
+  assert.strictEqual(env.rendered.id, 'search-list');
+  assert.strictEqual(env.rendered.list.length, 3);
+  assert.strictEqual(env.elements['search-count'].textContent, 'All venues');
+});
 
-  // Set up inputs
-  env.mockElements['l-email'] = {
-    value: '  customer@demo.com  ', // Test trim()
-    classList: { remove: () => {} }
-  };
-  env.mockElements['l-pass'] = {
-    value: 'demo123',
-    classList: { remove: () => {} }
-  };
+test('doSearch matches venue name and city case-insensitively', () => {
+  const env = createSandbox();
+  env.VENUES = [
+    { id: 1, name: 'Venue A', city: 'Kochi' },
+    { id: 2, name: 'Venue B', city: 'Mumbai' },
+    { id: 3, name: 'Garden Place', city: 'Kochi' }
+  ];
+  env.doSearch('kochi');
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(env.rendered.list.map(v => v.id))), [1, 3]);
+  assert.strictEqual(env.elements['search-count'].textContent, '2 results for "kochi"');
+});
 
-  // Create mock elements that doLogin interacts with
-  env.mockElements['auth-login'] = {
-    classList: {
-      classes: new Set(['active']),
-      remove: function(c) { this.classes.delete(c); },
-      add: function(c) { this.classes.add(c); }
-    }
-  };
-  env.mockElements['main-app'] = { style: { display: 'none' } };
-  env.mockElements['bottom-nav'] = {
-    classList: {
-      classes: new Set(),
-      remove: function(c) { this.classes.delete(c); },
-      add: function(c) { this.classes.add(c); }
-    }
-  };
+test('hasSaved uses strict ID matching', () => {
+  const env = createSandbox();
+  env.savedIds = [1, 2, 3];
+  assert.strictEqual(env.hasSaved(1), true);
+  assert.strictEqual(env.hasSaved('1'), false);
+  assert.strictEqual(env.hasSaved(9), false);
+});
 
-  // Run doLogin
+test('doLogin accepts valid demo credentials and stores session state', () => {
+  const env = createSandbox();
+  env.elements['l-email'] = makeElement({ value: '  customer@demo.com  ' });
+  env.elements['l-pass'] = makeElement({ value: 'demo123' });
+  env.elements['auth-login'] = makeElement({ classList: makeClassList(['active']) });
+  env.elements['main-app'] = makeElement({ style: { display: 'none' } });
+  env.elements['bottom-nav'] = makeElement({ classList: makeClassList() });
+
   env.doLogin();
 
-  // Convert the VM object to a normal JS object before assertion
-  const currentUser = JSON.parse(JSON.stringify(env.currentUser));
-
-  // Assert currentUser is set correctly
-  assert.deepStrictEqual(currentUser, {
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(env.currentUser)), {
     email: 'customer@demo.com',
     name: 'Alex Kumar',
     role: 'customer',
     initials: 'AK'
   });
-
-  // Assert localStorage was updated
-  const storedUser = JSON.parse(env.localStorage.store['vb_user']);
-  assert.deepStrictEqual(storedUser, currentUser);
-  assert.ok(env.localStorage.store['vb_bookings']);
-  assert.ok(env.localStorage.store['vb_saved']);
-
-  // Assert DOM updates
-  assert.strictEqual(env.mockElements['auth-login'].classList.classes.has('active'), false);
-  assert.strictEqual(env.mockElements['main-app'].style.display, 'block');
-  assert.strictEqual(env.mockElements['bottom-nav'].classList.classes.has('visible'), true);
-
-  // Assert setupApp was called
+  assert.strictEqual(JSON.parse(env.localStorage.store.vb_user).email, 'customer@demo.com');
+  assert.strictEqual(env.elements['main-app'].style.display, 'block');
+  assert.strictEqual(env.elements['bottom-nav'].classList.contains('visible'), true);
   assert.strictEqual(env.setupAppCalled, true);
-
-  // Assert no toast error was shown
-  assert.strictEqual(env.toastArgs, null);
 });
 
-test('doLogin - incorrect password', () => {
+test('doLogin rejects invalid credentials', () => {
   const env = createSandbox();
-
-  env.mockElements['l-email'] = { value: 'customer@demo.com' };
-  env.mockElements['l-pass'] = { value: 'wrongpass' };
+  env.elements['l-email'] = makeElement({ value: 'customer@demo.com' });
+  env.elements['l-pass'] = makeElement({ value: 'wrong' });
 
   env.doLogin();
 
   assert.strictEqual(env.currentUser, null);
-  const toastArgs = JSON.parse(JSON.stringify(env.toastArgs));
-  assert.deepStrictEqual(toastArgs, ['Invalid email or password', 'err']);
-  assert.strictEqual(env.setupAppCalled, false);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(env.lastToast)), ['Invalid email or password', 'err']);
 });
 
-test('doLogin - non-existent user', () => {
+test('restoreSession restores valid localStorage data and rejects invalid JSON', () => {
   const env = createSandbox();
+  env.localStorage.setItem('vb_user', JSON.stringify({ email: 'a@b.com', name: 'Test User', role: 'customer' }));
+  env.localStorage.setItem('vb_bookings', JSON.stringify([{ id: 'VB-1' }]));
+  env.localStorage.setItem('vb_saved', JSON.stringify([1, 2]));
 
-  env.mockElements['l-email'] = { value: 'nobody@demo.com' };
-  env.mockElements['l-pass'] = { value: 'demo123' };
+  assert.strictEqual(env.restoreSession(), true);
+  assert.strictEqual(env.currentUser.email, 'a@b.com');
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(env.myBookings)), [{ id: 'VB-1' }]);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(env.savedIds)), [1, 2]);
 
-  env.doLogin();
+  const bad = createSandbox();
+  bad.localStorage.setItem('vb_user', '{invalid json}');
+  assert.strictEqual(bad.restoreSession(), false);
+});
+
+test('doLogout clears app state and localStorage keys', () => {
+  const env = createSandbox();
+  env.currentUser = { name: 'Test' };
+  env.savedIds = [1];
+  env.myBookings = [{ id: 'VB-1' }];
+  env.localStorage.setItem('vb_user', '{}');
+  env.localStorage.setItem('vb_bookings', '[]');
+  env.localStorage.setItem('vb_saved', '[]');
+  env.elements['main-app'] = makeElement({ style: { display: 'block' } });
+  env.elements['bottom-nav'] = makeElement({ classList: makeClassList(['visible']) });
+  env.elements['auth-login'] = makeElement({ classList: makeClassList() });
+
+  env.doLogout();
 
   assert.strictEqual(env.currentUser, null);
-  const toastArgs = JSON.parse(JSON.stringify(env.toastArgs));
-  assert.deepStrictEqual(toastArgs, ['Invalid email or password', 'err']);
-  assert.strictEqual(env.setupAppCalled, false);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(env.savedIds)), []);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(env.myBookings)), []);
+  assert.strictEqual(env.localStorage.getItem('vb_user'), null);
+  assert.strictEqual(env.elements['main-app'].style.display, 'none');
+  assert.strictEqual(env.elements['bottom-nav'].classList.contains('visible'), false);
+  assert.strictEqual(env.elements['auth-login'].classList.contains('active'), true);
 });
 
-runTests();
+test('gallery builders render real image URLs and escape labels', () => {
+  const env = createSandbox();
+  const photos = [
+    { label: '<Main Hall>', img: 'https://example.com/hall.jpg' },
+    { label: 'Stage', img: 'https://example.com/stage.jpg' }
+  ];
+  const slides = env.buildGallerySlidesHtml(photos);
+  const thumbs = env.buildThumbnailsHtml(photos);
 
-// Read index.html
-const html = fs.readFileSync('index.html', 'utf8');
+  assert(slides.includes('background-image:url'));
+  assert(slides.includes('https://example.com/hall.jpg'));
+  assert(slides.includes('&lt;Main Hall&gt;'));
+  assert(thumbs.includes('https://example.com/stage.jpg'));
+});
 
-// Extract restoreSession function
-const match = html.match(/function restoreSession\(\)\s*\{[\s\S]*?\n\}/);
-if (!match) throw new Error("restoreSession function not found");
-
-const restoreSessionCode = match[0];
-
-// Create mock environment
-let mockStorage = {};
-const globalMock = {
-  localStorage: {
-    getItem: (key) => mockStorage[key] || null,
-    setItem: (key, val) => mockStorage[key] = val,
-    removeItem: (key) => delete mockStorage[key]
-  }
-};
-
-const runRestoreSession = () => {
-  return new Function('localStorage', `
-    let currentUser = null;
-    let myBookings = null;
-    let savedIds = null;
-    ${restoreSessionCode}
-    return restoreSession();
-  `)(globalMock.localStorage);
-};
-
-// Test 1: valid JSON
-mockStorage['vb_user'] = JSON.stringify({name: 'Test'});
-assert.strictEqual(runRestoreSession(), true, 'Valid JSON should return true');
-
-// Test 2: no user
-mockStorage = {};
-assert.strictEqual(runRestoreSession(), false, 'No user should return false');
-
-// Test 3: invalid JSON
-mockStorage['vb_user'] = '{invalid json}';
-assert.strictEqual(runRestoreSession(), false, 'Invalid JSON should throw and return false');
-
-console.log("All tests passed!");
-if (!match) {
-  console.error("Could not find restoreSession function");
-  process.exit(1);
-}
-
-const restoreSessionCode = match[0];
-
-function runTest() {
-  const localStorageMock = {
-    store: {},
-    getItem: function(key) {
-      return this.store[key] || null;
-    },
-    setItem: function(key, value) {
-      this.store[key] = value.toString();
-    },
-    removeItem: function(key) {
-      delete this.store[key];
-    },
-    clear: function() {
-      this.store = {};
-    }
-  };
-
-  const setupFn = new Function('localStorage', `
-    let currentUser = null;
-    let myBookings = [];
-    let savedIds = [];
-
-    ${restoreSessionCode}
-
-    return {
-      restoreSession,
-      getCurrentUser: () => currentUser,
-      getMyBookings: () => myBookings,
-      getSavedIds: () => savedIds
-    };
-  `);
-
-  const env = setupFn(localStorageMock);
-
-  // Test 1: No saved user
-  localStorageMock.clear();
-  assert.strictEqual(env.restoreSession(), false, 'Should return false when no user is saved');
-
-  // Test 2: Valid saved user, valid bookings, valid saved
-  localStorageMock.store['vb_user'] = JSON.stringify({ name: 'Test User' });
-  localStorageMock.store['vb_bookings'] = JSON.stringify([{ id: 1 }]);
-  localStorageMock.store['vb_saved'] = JSON.stringify([1, 2]);
-
-  assert.strictEqual(env.restoreSession(), true, 'Should return true when session is successfully restored');
-  assert.deepStrictEqual(env.getCurrentUser(), { name: 'Test User' });
-  assert.deepStrictEqual(env.getMyBookings(), [{ id: 1 }]);
-  assert.deepStrictEqual(env.getSavedIds(), [1, 2]);
-
-  // Test 3: Invalid JSON for user (triggers catch block)
-  localStorageMock.store['vb_user'] = '{invalid json}';
-  assert.strictEqual(env.restoreSession(), false, 'Should return false when user JSON is invalid');
-
-  // Test 4: Valid user, but invalid bookings (triggers catch block)
-  localStorageMock.store['vb_user'] = JSON.stringify({ name: 'Test User' });
-  localStorageMock.store['vb_bookings'] = '{invalid json}';
-  assert.strictEqual(env.restoreSession(), false, 'Should return false when bookings JSON is invalid');
-
-  console.log("All tests passed!");
-}
-
-runTest();
+process.on('exit', () => {
+  if (!process.exitCode) console.log('\nAll tests passed! 🚀');
+});

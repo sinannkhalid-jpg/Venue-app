@@ -1,16 +1,22 @@
 {
   "name": "app",
   "version": "1.0.0",
-  "description": "The app will let you book the convection centre",
-  "main": "test.js",
+  "description": "Venue booking app for discovering and booking convention centres, halls, and event venues.",
+  "main": "index.html",
   "scripts": {
-    "test": "node test.js"
+    "test": "node test.js && node logout.test.js && node test_hasSaved.js",
+    "check": "node --check test.js && node --check logout.test.js && node --check test_hasSaved.js"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sinannkhalid-jpg/Venue-app.git"
   },
-  "keywords": [],
+  "keywords": [
+    "venue-booking",
+    "events",
+    "auditorium",
+    "convention-centre"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
