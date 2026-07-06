@@ -840,7 +840,6 @@ html { font-size: 14px; }
       <div class="auth-logo">Venue<em>Book</em></div>
       <p class="auth-sub">Discover & book the perfect<br>event venue near you</p>
 
-```
   <div class="role-toggle" id="role-toggle">
     <div class="rtab active" onclick="setRole('customer',this)">Customer</div>
     <div class="rtab" onclick="setRole('owner',this)">Hall Owner</div>
@@ -868,7 +867,6 @@ html { font-size: 14px; }
 <div style="text-align:center;margin-top:24px;font-size:13px;color:#717171;">
   Demo — credentials pre-filled for each role
 </div>
-```
 
   </div>
 </div>
@@ -1128,7 +1126,6 @@ html { font-size: 14px; }
 <div class="screen scroll-y" id="sc-confirm">
   <div class="confirm-screen-wrap">
 
-```
 <!-- Dark top banner with SVG check icon -->
 <div class="confirm-banner">
   <div class="confirm-icon-ring">
@@ -1182,7 +1179,6 @@ html { font-size: 14px; }
   <button class="btn btn-dark" onclick="navTo('bookings')">View My Bookings</button>
   <button class="btn btn-outline mt12" onclick="navTo('home')">Back to Explore</button>
 </div>
-```
 
   </div>
 </div>
@@ -1423,7 +1419,6 @@ html { font-size: 14px; }
   <div class="modal-sheet" onclick="event.stopPropagation()">
     <div class="modal-handle"></div>
 
-```
 <!-- Header -->
 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
   <div style="font-size:18px;font-weight:700;color:#111111;">Edit Profile</div>
@@ -1459,7 +1454,6 @@ html { font-size: 14px; }
 <button onclick="closeModal('edit-profile-modal')" style="width:100%;background:transparent;color:#717171;border:none;border-radius:999px;padding:14px;font-size:14px;font-weight:600;cursor:pointer;margin-top:8px;">
   Cancel
 </button>
-```
 
   </div>
 </div>
@@ -1558,7 +1552,7 @@ var USERS = {
 };
 
 var currentUser = null;
-var savedIds = new Set();
+var savedIds = [];
 var myBookings = [
   {id:'VB-A82K91',venueId:5,venue:'Grand Palace Auditorium',date:'Apr 18, 2026',time:'9:00 AM to 5:00 PM',type:'Wedding Ceremony',guests:350,price:55000,status:'confirmed'},
   {id:'VB-B34T22',venueId:2,venue:'Azure Convention Centre',date:'Mar 28, 2026',time:'9:00 AM to 5:00 PM',type:'Corporate Conference',guests:120,price:82000,status:'pending'}
@@ -1610,7 +1604,7 @@ function escapeHTML(str) {
 }
 
 function hasSaved(id) {
-  return savedIds.has(id);
+  return savedIds.indexOf(id) !== -1;
 }
 
 function starsHTML(r, white) {
@@ -1644,7 +1638,7 @@ function doLogin() {
   try {
     localStorage.setItem('vb_user', JSON.stringify(currentUser));
     localStorage.setItem('vb_bookings', JSON.stringify(myBookings));
-    localStorage.setItem('vb_saved', JSON.stringify(Array.from(savedIds)));
+    localStorage.setItem('vb_saved', JSON.stringify(savedIds));
   } catch(e) {}
   R('auth-login').classList.remove('active');
   R('main-app').style.display = 'block';
@@ -1677,7 +1671,7 @@ function doLogout() {
     localStorage.removeItem('vb_saved');
   } catch(e) {}
   currentUser = null;
-  savedIds = new Set();
+  savedIds = [];
   myBookings = [];
   R('main-app').style.display = 'none';
   R('bottom-nav').classList.remove('visible');
@@ -1697,7 +1691,7 @@ function saveState() {
     if (currentUser) {
       localStorage.setItem('vb_user', JSON.stringify(currentUser));
       localStorage.setItem('vb_bookings', JSON.stringify(myBookings));
-      localStorage.setItem('vb_saved', JSON.stringify(Array.from(savedIds)));
+      localStorage.setItem('vb_saved', JSON.stringify(savedIds));
     }
   } catch(e) {}
 }
@@ -1713,7 +1707,7 @@ function restoreSession() {
     if (savedBk) myBookings = JSON.parse(savedBk);
     // Restore saved venues
     var savedSv = localStorage.getItem('vb_saved');
-    if (savedSv) savedIds = new Set(JSON.parse(savedSv));
+    if (savedSv) savedIds = JSON.parse(savedSv);
     return true;
   } catch(e) {
     return false;
@@ -1919,6 +1913,7 @@ function buildGallerySlidesHtml(photos) {
     html += '</div>';
     html += '<div class="slide-overlay"></div>';
     html += '</div>';
+  }
   // Build slides
   var slidesHtml = '';
   for (var i = 0; i < galleryPhotos.length; i++) {
@@ -1949,6 +1944,7 @@ function buildThumbnailsHtml(photos) {
     html += '<span class="t-emoji">' + escapeHTML(slide.emoji || '') + '</span>';
     html += '<span class="t-num">' + escapeHTML(slide.label || '') + '</span>';
     html += '</div>';
+  }
   // Build thumbnails
   var thumbsHtml = '';
   for (var i = 0; i < galleryPhotos.length; i++) {
@@ -2106,13 +2102,13 @@ function applyFilter() {
 
 // SAVED
 function toggleSaved(btn, id) {
-  if (savedIds.has(id)) {
-    savedIds.delete(id);
+  if (savedIds.indexOf(id) !== -1) {
+    savedIds.splice(savedIds.indexOf(id), 1);
     btn.classList.remove('saved');
     btn.querySelector('svg').setAttribute('fill', 'none');
     showToast('Removed from saved');
   } else {
-    savedIds.add(id);
+    if (savedIds.indexOf(id) === -1) savedIds.push(id);
     btn.classList.add('saved');
     btn.querySelector('svg').setAttribute('fill', 'currentColor');
     showToast('Saved!', 'ok');
@@ -2359,7 +2355,7 @@ function setInboxTab(el, filter) {
 function updateProfileStats() {
   var el;
   el = R('ps-bk'); if (el) el.textContent = myBookings.length;
-  el = R('ps-saved'); if (el) el.textContent = savedIds.size;
+  el = R('ps-saved'); if (el) el.textContent = savedIds.length;
 }
 
 // OWNER
