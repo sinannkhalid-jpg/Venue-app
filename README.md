@@ -41,3 +41,10 @@ The tests cover search, saved venues, login/logout session handling, gallery ren
 - Provider packages support both `Add to Event Plan` and `Request Service Only`
 - Service-only request form collects event date, time, city, event type, guests, venue info, and notes
 - Service requests appear in the Bookings/Requests page alongside venue bookings
+
+## Service provider dashboard
+
+- Public login now supports Customer, Hall Owner, and Event Service Provider roles
+- Demo provider credentials: `provider@demo.com` / `demo123`
+- Provider dashboard includes request management, package overview, portfolio preview, availability calendar, revenue, rating, confirmed requests, and new request stats
+- Providers can confirm or reject incoming service requests

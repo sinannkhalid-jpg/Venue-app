@@ -168,6 +168,9 @@ test('service provider marketplace flow is implemented', () => {
   assert(html.includes('id="sc-service-request"'), 'Service-only request screen should exist');
   assert(html.includes('Request Service Only'), 'Provider packages should support service-only requests');
   assert(html.includes('serviceRequests'), 'Service request state should exist');
+  assert(html.includes("setRole('provider'"), 'Provider login role should exist');
+  assert(html.includes('id="sc-provider"'), 'Service provider dashboard screen should exist');
+  assert(html.includes('function renderProviderDashboard'), 'Provider dashboard renderer should exist');
 });
 
 test('recommended feature set is implemented', () => {
@@ -228,7 +231,8 @@ test('doLogin accepts valid demo credentials and stores session state', () => {
     email: 'customer@demo.com',
     name: 'Alex Kumar',
     role: 'customer',
-    initials: 'AK'
+    initials: 'AK',
+    providerId: null
   });
   assert.strictEqual(JSON.parse(env.localStorage.store.vb_user).email, 'customer@demo.com');
   assert.strictEqual(env.elements['main-app'].style.display, 'block');

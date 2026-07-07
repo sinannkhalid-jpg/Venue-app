@@ -664,6 +664,20 @@ margin-left:auto;flex-shrink:0;
 .admin-card-title{font-size:15px;font-weight:800;color:#111;margin-bottom:4px;}
 .admin-card-meta{font-size:12px;color:#717171;line-height:1.5;}
 .admin-actions{display:flex;gap:8px;margin-top:12px;}
+.provider-hero{margin:16px 20px 0;background:linear-gradient(145deg,#111,#242424);border-radius:28px;padding:22px;color:#fff;position:relative;overflow:hidden;}
+.provider-hero::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-90px;top:-110px;background:radial-gradient(circle,rgba(255,56,92,.22),transparent 70%);}
+.provider-hero-title{font-family:var(--font-d);font-size:27px;font-weight:500;position:relative;z-index:1;}
+.provider-hero-sub{font-size:13px;color:rgba(255,255,255,.68);margin-top:6px;line-height:1.5;position:relative;z-index:1;}
+.provider-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:16px 20px 0;}
+.provider-stat{background:#fff;border:1px solid #EBEBEB;border-radius:20px;padding:16px;box-shadow:0 1px 8px rgba(0,0,0,.05);}
+.provider-stat-num{font-family:var(--font-d);font-size:24px;font-weight:500;color:#111;}
+.provider-stat-lbl{font-size:11px;color:#717171;margin-top:2px;}
+.provider-request-card{background:#fff;border:1px solid #EBEBEB;border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:0 1px 8px rgba(0,0,0,.06);}
+.provider-request-top{display:flex;gap:12px;align-items:flex-start;}
+.provider-request-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF385C,#FF8C42);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;flex-shrink:0;}
+.provider-request-name{font-size:15px;font-weight:800;color:#111;}
+.provider-request-meta{font-size:12px;color:#717171;line-height:1.5;margin-top:2px;}
+.provider-section{padding:16px 20px 0;}
 .services-hero{padding:24px 20px 0;}
 .services-headline{font-family:var(--font-d);font-size:30px;font-weight:500;color:#111;line-height:1.14;letter-spacing:-.5px;margin-top:8px;}
 .services-sub{font-size:14px;color:#717171;line-height:1.55;margin-top:8px;max-width:330px;}
@@ -773,7 +787,7 @@ margin-left:auto;flex-shrink:0;
 .auth-logo em{color:#FF385C;font-style:italic;font-weight:300;}
 .auth-sub{font-size:15px;color:#717171;line-height:1.55;max-width:310px;}
 .auth-card{background:#fff;border:1px solid #EBEBEB;border-radius:28px;padding:20px;box-shadow:0 8px 34px rgba(0,0,0,.06);}
-.role-toggle{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#F7F7F7;border:1.5px solid #EBEBEB;border-radius:18px;padding:4px;margin-bottom:22px;}
+.role-toggle{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#F7F7F7;border:1.5px solid #EBEBEB;border-radius:18px;padding:4px;margin-bottom:22px;}
 .rtab{padding:11px 10px;text-align:center;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;color:#717171;-webkit-tap-highlight-color:transparent;}
 .rtab.active{background:#fff;color:#111111;box-shadow:0 1px 8px rgba(0,0,0,0.08);}
 .auth-forgot-row{text-align:right;margin:-8px 0 20px;}
@@ -915,6 +929,7 @@ html { font-size: 14px; }
       <div class="role-toggle" id="role-toggle">
         <div class="rtab active" onclick="setRole('customer',this)">Customer</div>
         <div class="rtab" onclick="setRole('owner',this)">Hall Owner</div>
+        <div class="rtab" onclick="setRole('provider',this)">Service Provider</div>
       </div>
 
       <div class="inp-group">
@@ -963,6 +978,7 @@ html { font-size: 14px; }
         <select class="inp" id="r-role">
           <option value="customer">Customer / Event Planner</option>
           <option value="owner">Hall / Venue Owner</option>
+          <option value="provider">Event Service Provider</option>
         </select>
       </div>
       <button class="btn btn-dark mt8" onclick="doRegister()">Create Account</button>
@@ -1530,6 +1546,34 @@ html { font-size: 14px; }
   <div class="pb"></div>
 </div>
 
+<!-- ══ SCREEN: SERVICE PROVIDER DASHBOARD ══ -->
+
+<div class="screen scroll-y" id="sc-provider">
+  <div style="padding:24px 20px 0;">
+    <div class="t-wordmark" style="margin-bottom:6px;color:#FF385C;">Service Provider Dashboard</div>
+    <div style="font-family:var(--font-d);font-size:26px;font-weight:500;" id="provider-greeting">Welcome back</div>
+    <p style="font-size:13px;color:#717171;margin-top:4px;">Manage requests, packages, portfolio and availability.</p>
+  </div>
+  <div class="provider-hero">
+    <div class="provider-hero-title" id="provider-business-name">Provider Workspace</div>
+    <div class="provider-hero-sub" id="provider-business-meta">Verified event service provider</div>
+  </div>
+  <div class="provider-stats">
+    <div class="provider-stat"><div class="provider-stat-num" id="pr-new">0</div><div class="provider-stat-lbl">New Requests</div></div>
+    <div class="provider-stat"><div class="provider-stat-num" id="pr-confirmed">0</div><div class="provider-stat-lbl">Confirmed</div></div>
+    <div class="provider-stat"><div class="provider-stat-num" id="pr-rating">4.9</div><div class="provider-stat-lbl">Rating</div></div>
+    <div class="provider-stat"><div class="provider-stat-num" id="pr-revenue">₹0</div><div class="provider-stat-lbl">Revenue</div></div>
+  </div>
+  <div class="tabs mt20" id="provider-tabs">
+    <div class="tab active" onclick="providerTab(this,'requests')">Requests</div>
+    <div class="tab" onclick="providerTab(this,'packages')">Packages</div>
+    <div class="tab" onclick="providerTab(this,'portfolio')">Portfolio</div>
+    <div class="tab" onclick="providerTab(this,'calendar')">Calendar</div>
+  </div>
+  <div class="provider-section" id="provider-tab-content"></div>
+  <div class="pb mt16"></div>
+</div>
+
 <!-- ══ SCREEN: ADMIN ══ -->
 
 <div class="screen scroll-y" id="sc-admin">
@@ -1709,6 +1753,7 @@ var VENUES = [
 var USERS = {
   'customer@demo.com':{name:'Alex Kumar',role:'customer',pass:'demo123',initials:'AK'},
   'owner@demo.com':{name:'David Sharma',role:'owner',pass:'demo123',initials:'DS'},
+  'provider@demo.com':{name:'LensCraft Studio',role:'provider',pass:'demo123',initials:'LC',providerId:1},
   'admin@demo.com':{name:'Admin User',role:'admin',pass:'demo123',initials:'AU'}
 };
 
@@ -1769,6 +1814,10 @@ var SERVICE_PROVIDERS = [
 
 var selectedServices = [];
 var serviceRequests = [];
+var providerRequests = [
+  {id:'SR-LC102',providerId:1,providerName:'LensCraft Studio',customer:'Priya Nair',initials:'PN',category:'photography',categoryName:'Photography',packageName:'Premium Wedding Package',price:45000,eventDate:'2026-04-18',eventTime:'10:00',city:'Kochi',eventType:'Wedding Ceremony',guests:350,venueName:'Grand Palace Auditorium',notes:'Need candid coverage, couple portraits and album.',status:'requested'},
+  {id:'SR-LC103',providerId:1,providerName:'LensCraft Studio',customer:'Rahul Menon',initials:'RM',category:'photography',categoryName:'Photography',packageName:'Basic Event Coverage',price:15000,eventDate:'2026-04-26',eventTime:'17:00',city:'Thiruvananthapuram',eventType:'Birthday Party',guests:120,venueName:'Residence event hall',notes:'Evening coverage for family event.',status:'confirmed'}
+];
 var currentServiceCategory = null;
 var currentProviderId = null;
 var currentServicePackageId = null;
@@ -1871,13 +1920,13 @@ function initAuthMode() {
     if (roleToggle) roleToggle.style.display = '';
     if (kicker) kicker.textContent = 'Venue booking platform';
     if (title) title.innerHTML = 'Venue<em>Book</em>';
-    if (subtitle) subtitle.textContent = 'Discover and book verified event venues with a clean, simple booking flow.';
+    if (subtitle) subtitle.textContent = 'Discover venues, book trusted event services, or manage your provider workspace.';
     if (email && email.value === 'admin@demo.com') email.value = 'customer@demo.com';
     if (pass) pass.value = 'demo123';
     if (createBtn) createBtn.style.display = '';
     if (forgot) forgot.style.display = '';
     if (loginBtn) loginBtn.textContent = 'Sign In';
-    if (note) note.textContent = 'Demo customer and owner credentials are pre-filled by role.';
+    if (note) note.textContent = 'Demo customer, owner and provider credentials are pre-filled by role.';
   }
 }
 
@@ -1886,7 +1935,7 @@ function setRole(r, el) {
   var tabs = document.querySelectorAll('.rtab');
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
   el.classList.add('active');
-  var emails = {customer:'customer@demo.com', owner:'owner@demo.com'};
+  var emails = {customer:'customer@demo.com', owner:'owner@demo.com', provider:'provider@demo.com'};
   R('l-email').value = emails[r] || emails.customer;
 }
 
@@ -1897,7 +1946,7 @@ function doLogin() {
   if (!u || u.pass !== pass) { showToast('Invalid email or password', 'err'); return; }
   if (isAdminRoute() && u.role !== 'admin') { showToast('Admin access only', 'err'); return; }
   if (!isAdminRoute() && u.role === 'admin') { showToast('Use /admin for admin access', 'err'); return; }
-  currentUser = {email:email, name:u.name, role:u.role, initials:u.initials};
+  currentUser = {email:email, name:u.name, role:u.role, initials:u.initials, providerId:u.providerId || null};
   // Save session to localStorage
   try {
     localStorage.setItem('vb_user', JSON.stringify(currentUser));
@@ -1905,6 +1954,7 @@ function doLogin() {
     localStorage.setItem('vb_saved', JSON.stringify(savedIds));
       localStorage.setItem('vb_service_requests', JSON.stringify(serviceRequests));
       localStorage.setItem('vb_selected_services', JSON.stringify(selectedServices));
+      localStorage.setItem('vb_provider_requests', JSON.stringify(providerRequests));
   } catch(e) {}
   R('auth-login').classList.remove('active');
   R('main-app').style.display = 'block';
@@ -1937,12 +1987,14 @@ function doLogout() {
     localStorage.removeItem('vb_saved');
     localStorage.removeItem('vb_service_requests');
     localStorage.removeItem('vb_selected_services');
+    localStorage.removeItem('vb_provider_requests');
   } catch(e) {}
   currentUser = null;
   savedIds = [];
   myBookings = [];
   serviceRequests = [];
   selectedServices = [];
+  providerRequests = [];
   R('main-app').style.display = 'none';
   R('bottom-nav').classList.remove('visible');
   var ss = document.querySelectorAll('.auth-screen');
@@ -1964,6 +2016,7 @@ function saveState() {
       localStorage.setItem('vb_saved', JSON.stringify(savedIds));
       localStorage.setItem('vb_service_requests', JSON.stringify(serviceRequests));
       localStorage.setItem('vb_selected_services', JSON.stringify(selectedServices));
+      localStorage.setItem('vb_provider_requests', JSON.stringify(providerRequests));
     }
   } catch(e) {}
 }
@@ -1984,6 +2037,8 @@ function restoreSession() {
     if (savedReq) serviceRequests = JSON.parse(savedReq);
     var savedSel = localStorage.getItem('vb_selected_services');
     if (savedSel) selectedServices = JSON.parse(savedSel);
+    var savedProviderReq = localStorage.getItem('vb_provider_requests');
+    if (savedProviderReq) providerRequests = JSON.parse(savedProviderReq);
     return true;
   } catch(e) {
     return false;
@@ -1996,7 +2051,7 @@ function setupApp() {
   var el;
   el = R('ph-avatar'); if (el) el.textContent = currentUser.initials;
   el = R('ph-name'); if (el) el.textContent = currentUser.name;
-  el = R('ph-role'); if (el) el.textContent = role==='owner' ? 'Venue Owner' : role==='admin' ? 'Administrator' : 'Guest';
+  el = R('ph-role'); if (el) el.textContent = role==='owner' ? 'Venue Owner' : role==='provider' ? 'Service Provider' : role==='admin' ? 'Administrator' : 'Guest';
   var fn = currentUser.name.split(' ')[0];
   el = R('home-headline');
   if (el) el.innerHTML = 'Welcome, ' + escapeHTML(fn) + '<br><em style="color:#FF385C;font-family:var(--font-d);">Find Your</em> Venue';
@@ -2006,6 +2061,9 @@ function setupApp() {
     navTo('owner');
     el = R('owner-greeting'); if (el) el.textContent = 'Welcome, ' + fn;
     renderOwnerRequests();
+  } else if (role === 'provider') {
+    navTo('provider');
+    renderProviderDashboard();
   } else if (role === 'admin') {
     navTo('admin');
     renderAdminVenueQueue();
@@ -2042,8 +2100,8 @@ function navTo(page, opts) {
   }
   var tabs = document.querySelectorAll('.nav-tab');
   for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
-  var map = {home:'sc-home',search:'sc-search',detail:'sc-detail',booking:'sc-booking',confirm:'sc-confirm',services:'sc-services','service-list':'sc-service-list','service-detail':'sc-service-detail','service-request':'sc-service-request',saved:'sc-saved',bookings:'sc-bookings',inbox:'sc-inbox',profile:'sc-profile',owner:'sc-owner','add-venue':'sc-add-venue',admin:'sc-admin'};
-  var navMap = {home:'nt-home',search:'nt-home',saved:'nt-saved',bookings:'nt-bookings',inbox:'nt-inbox',profile:'nt-profile',confirm:'nt-bookings',services:'nt-services','service-list':'nt-services','service-detail':'nt-services','service-request':'nt-services',owner:'nt-profile',admin:'nt-profile','add-venue':'nt-profile'};
+  var map = {home:'sc-home',search:'sc-search',detail:'sc-detail',booking:'sc-booking',confirm:'sc-confirm',services:'sc-services','service-list':'sc-service-list','service-detail':'sc-service-detail','service-request':'sc-service-request',saved:'sc-saved',bookings:'sc-bookings',inbox:'sc-inbox',profile:'sc-profile',owner:'sc-owner','add-venue':'sc-add-venue',provider:'sc-provider',admin:'sc-admin'};
+  var navMap = {home:'nt-home',search:'nt-home',saved:'nt-saved',bookings:'nt-bookings',inbox:'nt-inbox',profile:'nt-profile',confirm:'nt-bookings',services:'nt-services','service-list':'nt-services','service-detail':'nt-services','service-request':'nt-services',owner:'nt-profile',provider:'nt-profile',admin:'nt-profile','add-venue':'nt-profile'};
   var sc = R(map[page]);
   if (sc) {
     sc.classList.add('active');
@@ -2066,7 +2124,7 @@ function updateBackButton(page, activeScreen) {
 
 function goBack() {
   if (currentPage === 'confirm') { navTo('bookings', { noHistory: true }); return; }
-  var fallback = {search:'home',detail:'home',booking:'detail',saved:'home',bookings:'home',inbox:'home',profile:'home',owner:'home','add-venue':'owner',services:'home','service-list':'services','service-detail':'service-list','service-request':'service-detail',admin:'home'};
+  var fallback = {search:'home',detail:'home',booking:'detail',saved:'home',bookings:'home',inbox:'home',profile:'home',owner:'home','add-venue':'owner',services:'home','service-list':'services','service-detail':'service-list','service-request':'service-detail',provider:'home',admin:'home'};
   var prev = pageHistory.length ? pageHistory.pop() : fallback[currentPage] || 'home';
   navTo(prev, { noHistory: true });
 }
@@ -2678,6 +2736,7 @@ function submitServiceRequest() {
       var ref = 'SR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
       var req = {id:ref, providerId:selected.providerId, providerName:selected.providerName, category:selected.category, categoryName:selected.categoryName, packageId:selected.packageId, packageName:selected.packageName, price:selected.price, eventDate:date, eventTime:time, city:city, eventType:type, guests:guests, venueName:venue || 'Venue not decided', notes:notes || 'No special requirements provided.', status:'requested'};
       serviceRequests.unshift(req);
+      providerRequests.unshift(Object.assign({customer:currentUser ? currentUser.name : 'Guest Customer', initials:currentUser ? currentUser.initials : 'GC'}, req));
       created.push(req);
     }
     selectedServices = [];
@@ -2697,6 +2756,7 @@ function submitServiceRequest() {
   var ref = 'SR-' + Math.random().toString(36).substring(2, 8).toUpperCase();
   var req = {id:ref, providerId:p.id, providerName:p.name, category:p.category, categoryName:cat ? cat.name : p.category, packageId:pkg.id, packageName:pkg.name, price:pkg.price, eventDate:date, eventTime:time, city:city, eventType:type, guests:guests, venueName:venue || 'Venue not decided', notes:notes || 'No special requirements provided.', status:'requested'};
   serviceRequests.unshift(req);
+  providerRequests.unshift(Object.assign({customer:currentUser ? currentUser.name : 'Guest Customer', initials:currentUser ? currentUser.initials : 'GC'}, req));
   saveState();
   renderBookings('all');
   renderServiceConfirmation(req);
@@ -3306,6 +3366,116 @@ function renderOwnerCalendar() {
   for (var d = 1; d <= 31; d++) h += '<div class="ocal-cell' + (bookedDays.indexOf(d) >= 0 ? ' booked' : '') + '">' + d + '</div>';
   var el = R('owner-tab-content');
   if (el) el.innerHTML = '<div style="font-size:14px;font-weight:700;color:#111111;margin-bottom:12px;">' + monthKey(calY, calM) + ' — Venue Availability</div><div class="ocal">' + h + '</div><div style="display:flex;gap:16px;margin-top:12px;font-size:12px;color:#717171;"><span>Booked / blocked</span><span>Available</span></div>';
+}
+
+// SERVICE PROVIDER DASHBOARD
+function currentProviderProfile() {
+  var providerId = currentUser && currentUser.providerId ? currentUser.providerId : 1;
+  return getProvider(providerId) || SERVICE_PROVIDERS[0];
+}
+
+function providerRequestsForCurrent() {
+  var provider = currentProviderProfile();
+  var list = [];
+  for (var i = 0; i < providerRequests.length; i++) {
+    if (providerRequests[i].providerId === provider.id) list.push(providerRequests[i]);
+  }
+  return list;
+}
+
+function renderProviderDashboard() {
+  var provider = currentProviderProfile();
+  var el = R('provider-greeting'); if (el && currentUser) el.textContent = 'Welcome, ' + currentUser.name;
+  el = R('provider-business-name'); if (el) el.textContent = provider.name;
+  el = R('provider-business-meta'); if (el) el.textContent = provider.city + ' · ' + (getServiceCategory(provider.category) ? getServiceCategory(provider.category).name : 'Event Service') + ' · ' + provider.experience;
+  updateProviderStats();
+  var firstTab = document.querySelector('#provider-tabs .tab');
+  if (firstTab) providerTab(firstTab, 'requests');
+}
+
+function updateProviderStats() {
+  var provider = currentProviderProfile();
+  var reqs = providerRequestsForCurrent();
+  var newCount = 0, confirmed = 0, revenue = 0;
+  for (var i = 0; i < reqs.length; i++) {
+    if (reqs[i].status === 'requested') newCount++;
+    if (reqs[i].status === 'confirmed') { confirmed++; revenue += Number(reqs[i].price) || 0; }
+  }
+  var el;
+  el = R('pr-new'); if (el) el.textContent = newCount;
+  el = R('pr-confirmed'); if (el) el.textContent = confirmed;
+  el = R('pr-rating'); if (el) el.textContent = provider.rating;
+  el = R('pr-revenue'); if (el) el.textContent = rupee(revenue);
+}
+
+function providerTab(el, tab) {
+  var tabs = document.querySelectorAll('#provider-tabs .tab');
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+  if (el) el.classList.add('active');
+  if (tab === 'requests') renderProviderRequests();
+  else if (tab === 'packages') renderProviderPackages();
+  else if (tab === 'portfolio') renderProviderPortfolio();
+  else renderProviderCalendar();
+}
+
+function renderProviderRequests() {
+  var el = R('provider-tab-content'); if (!el) return;
+  var reqs = providerRequestsForCurrent();
+  if (!reqs.length) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-title">No service requests yet</div><div class="empty-sub">New customer service requests will appear here.</div></div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < reqs.length; i++) {
+    var r = reqs[i];
+    html += '<div class="provider-request-card"><div class="provider-request-top"><div class="provider-request-avatar">' + escapeHTML(r.initials || 'CU') + '</div><div style="flex:1;"><div class="provider-request-name">' + escapeHTML(r.customer || 'Customer') + '</div><div class="provider-request-meta">' + escapeHTML(r.packageName) + '<br>' + escapeHTML(r.eventType) + ' · ' + escapeHTML(r.eventDate) + ' · ' + escapeHTML(r.eventTime) + '<br>' + escapeHTML(r.city) + ' · ' + escapeHTML(String(r.guests)) + ' guests</div></div><span class="badge ' + (r.status === 'confirmed' ? 'badge-green' : r.status === 'rejected' ? 'badge-red' : 'badge-gold') + '">' + bookingStatusLabel(r.status) + '</span></div>';
+    html += '<div class="req-note"><strong>Venue:</strong> ' + escapeHTML(r.venueName || 'Venue not decided') + '<br><strong>Notes:</strong> ' + escapeHTML(r.notes || 'No notes') + '</div>';
+    if (r.status === 'requested') html += '<div class="req-actions"><button class="btn btn-outline btn-sm" style="flex:1;color:#FF385C;border-color:#FF385C;" onclick="handleProviderReq(\'' + r.id + '\',\'reject\')">Reject</button><button class="btn btn-dark btn-sm" style="flex:1;" onclick="handleProviderReq(\'' + r.id + '\',\'confirm\')">Confirm</button></div>';
+    html += '</div>';
+  }
+  el.innerHTML = html;
+}
+
+function handleProviderReq(id, action) {
+  var status = action === 'confirm' ? 'confirmed' : 'rejected';
+  for (var i = 0; i < providerRequests.length; i++) if (providerRequests[i].id === id) providerRequests[i].status = status;
+  for (var j = 0; j < serviceRequests.length; j++) if (serviceRequests[j].id === id) serviceRequests[j].status = status;
+  saveState();
+  updateProviderStats();
+  renderProviderRequests();
+  renderBookings('all');
+  showToast(status === 'confirmed' ? 'Service request confirmed' : 'Service request rejected', status === 'confirmed' ? 'ok' : 'err');
+}
+
+function renderProviderPackages() {
+  var provider = currentProviderProfile();
+  var el = R('provider-tab-content'); if (!el) return;
+  var html = '';
+  for (var i = 0; i < provider.packages.length; i++) {
+    var pkg = provider.packages[i];
+    html += '<div class="package-card"><div class="package-title">' + escapeHTML(pkg.name) + '</div><div class="package-price">' + rupee(pkg.price) + '</div><div class="package-includes">Includes: ' + escapeHTML(pkg.includes.join(', ')) + '</div><button class="btn btn-outline btn-sm" onclick="showToast(\'Package editing coming soon\')">Edit Package</button></div>';
+  }
+  el.innerHTML = html;
+}
+
+function renderProviderPortfolio() {
+  var provider = currentProviderProfile();
+  var el = R('provider-tab-content'); if (!el) return;
+  var html = '<div style="font-size:14px;font-weight:800;margin-bottom:12px;color:#111;">Portfolio</div><div class="portfolio-strip" style="padding:0;">';
+  for (var i = 0; i < provider.portfolio.length; i++) html += '<div class="portfolio-img" style="background-image:url(\'' + escapeHTML(provider.portfolio[i]) + '\');"></div>';
+  html += '</div><button class="btn btn-outline mt16" onclick="showToast(\'Portfolio upload coming soon\')">Manage Portfolio</button>';
+  el.innerHTML = html;
+}
+
+function renderProviderCalendar() {
+  var provider = currentProviderProfile();
+  var unavailable = provider.availability && provider.availability['2026-04'] ? provider.availability['2026-04'] : [];
+  var days = ['S','M','T','W','T','F','S'];
+  var h = '';
+  for (var i = 0; i < days.length; i++) h += '<div class="ocal-cell hdr">' + days[i] + '</div>';
+  for (var blank = 0; blank < 3; blank++) h += '<div class="ocal-cell" style="opacity:0;"></div>';
+  for (var d = 1; d <= 30; d++) h += '<div class="ocal-cell' + (unavailable.indexOf(d) >= 0 ? ' booked' : '') + '">' + d + '</div>';
+  var el = R('provider-tab-content'); if (el) el.innerHTML = '<div style="font-size:14px;font-weight:800;color:#111;margin-bottom:12px;">April 2026 Availability</div><div class="ocal" style="padding:0;">' + h + '</div><div style="display:flex;gap:16px;margin-top:12px;font-size:12px;color:#717171;"><span>Unavailable</span><span>Available</span></div>';
 }
 
 // ADMIN
