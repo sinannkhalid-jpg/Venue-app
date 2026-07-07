@@ -48,3 +48,11 @@ The tests cover search, saved venues, login/logout session handling, gallery ren
 - Demo provider credentials: `provider@demo.com` / `demo123`
 - Provider dashboard includes request management, package overview, portfolio preview, availability calendar, revenue, rating, confirmed requests, and new request stats
 - Providers can confirm or reject incoming service requests
+
+## Enterprise SaaS marketplace upgrade
+
+- Rebranded fees to Buyer Protection & Escrow Fee at 3%
+- Checkout includes recommended service add-ons, escrow trust messaging, token advance and full-pay options
+- Venue Host dashboard includes accept/payment-link workflow, planner chat, alternative-date decline, offline booking logging, financials/invoices, and WhatsApp automation setting
+- Provider dashboard includes high-performing demo metrics, tiered packages, portfolio grid, request management, and availability
+- Admin panel includes marketplace revenue breakdown and system health automation metrics

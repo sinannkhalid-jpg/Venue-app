@@ -179,9 +179,21 @@ test('recommended feature set is implemented', () => {
   assert(html.includes('VENUE_AVAILABILITY'), 'Venue-specific availability data should exist');
   assert(html.includes('function getVenueBookedDays'), 'Availability helper should exist');
   assert(html.includes('bookingTimelineHTML'), 'Booking status timeline should exist');
-  assert(html.includes('Reject with Reason'), 'Owner reject-with-reason action should exist');
+  assert(html.includes('Decline & Suggest Alternative Date'), 'Owner alternative-date decline action should exist');
   assert(html.includes('admin-venue-queue'), 'Admin venue approval queue should exist');
   assert(html.includes('function handleVenueApproval'), 'Admin venue approval handler should exist');
+});
+
+
+test('enterprise marketplace rebrand and escrow fee are implemented', () => {
+  assert(html.includes('Buyer Protection & Escrow Fee (3%)'), 'Checkout should use 3% escrow fee branding');
+  assert(!html.includes('Platform Fee (5%)'), 'Old 5% platform fee label should be removed');
+  assert(html.includes('Pay Token Advance Now (20%)'), 'Checkout should support token advance payment schedule');
+  assert(html.includes('Pay Full Upfront (10% Discount)'), 'Checkout should support full upfront payment option');
+  assert(html.includes('Log Offline / Walk-in Booking'), 'Owner dashboard should support offline booking logging');
+  assert(html.includes('Financials'), 'Owner dashboard should include financials tab');
+  assert(html.includes('Revenue Breakdown'), 'Admin panel should show revenue breakdown');
+  assert(html.includes('₹3.8L'), 'Provider dashboard should have high-performing demo revenue');
 });
 
 test('doSearch returns all venues for empty query', () => {

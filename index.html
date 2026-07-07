@@ -678,6 +678,25 @@ margin-left:auto;flex-shrink:0;
 .provider-request-name{font-size:15px;font-weight:800;color:#111;}
 .provider-request-meta{font-size:12px;color:#717171;line-height:1.5;margin-top:2px;}
 .provider-section{padding:16px 20px 0;}
+.trust-box{margin:14px 20px 0;background:rgba(0,166,153,.08);border:1px solid rgba(0,166,153,.22);border-radius:22px;padding:15px 16px;color:#184A45;}
+.trust-box-title{font-size:14px;font-weight:900;color:#0B504B;margin-bottom:6px;}
+.trust-box ul{margin:0;padding-left:18px;font-size:12px;line-height:1.65;color:#315B57;}
+.payment-option{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #EBEBEB;border-radius:18px;padding:13px 14px;margin-bottom:10px;cursor:pointer;}
+.payment-option input{margin-top:3px;}
+.payment-option strong{display:block;font-size:13px;color:#111;}
+.payment-option span{display:block;font-size:12px;color:#717171;line-height:1.45;margin-top:2px;}
+.addon-list{display:flex;flex-direction:column;gap:10px;}
+.addon-card{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #EBEBEB;border-radius:18px;padding:13px 14px;}
+.addon-card input{margin-top:3px;}
+.addon-card strong{font-size:13px;color:#111;}
+.addon-card span{display:block;font-size:12px;color:#717171;margin-top:2px;}
+.finance-table{display:flex;flex-direction:column;gap:10px;}
+.finance-row{background:#fff;border:1px solid #EBEBEB;border-radius:18px;padding:14px;}
+.finance-row-top{display:flex;justify-content:space-between;gap:12px;font-weight:800;color:#111;font-size:13px;}
+.finance-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:12px;color:#717171;}
+.switch-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #EBEBEB;border-radius:18px;padding:14px 16px;margin:0 20px 12px;}
+.switch{width:46px;height:26px;background:#00A699;border-radius:999px;position:relative;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
+.switch::after{content:"";width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;right:3px;top:3px;box-shadow:0 1px 4px rgba(0,0,0,.2);}
 .services-hero{padding:24px 20px 0;}
 .services-headline{font-family:var(--font-d);font-size:30px;font-weight:500;color:#111;line-height:1.14;letter-spacing:-.5px;margin-top:8px;}
 .services-sub{font-size:14px;color:#717171;line-height:1.55;margin-top:8px;max-width:330px;}
@@ -780,15 +799,15 @@ margin-left:auto;flex-shrink:0;
 .notif-dot{position:absolute;top:2px;right:2px;width:8px;height:8px;background:#FF385C;border-radius:50%;border:2px solid #fff;}
 
 /* Auth */
-.auth-shell{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:44px 24px 34px;max-width:520px;margin:0 auto;}
-.auth-brand{margin-bottom:26px;}
-.auth-kicker{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#B0B0B0;margin-bottom:10px;}
-.auth-logo{font-family:var(--font-d);font-size:38px;font-weight:500;letter-spacing:-.7px;color:#111111;margin-bottom:8px;line-height:1;}
+.auth-shell{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:42px 24px 34px;max-width:472px;margin:0 auto;}
+.auth-brand{margin-bottom:30px;}
+.auth-kicker{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#B0B0B0;margin-bottom:12px;}
+.auth-logo{font-family:var(--font-d);font-size:38px;font-weight:500;letter-spacing:-.7px;color:#111111;margin-bottom:10px;line-height:1;}
 .auth-logo em{color:#FF385C;font-style:italic;font-weight:300;}
-.auth-sub{font-size:15px;color:#717171;line-height:1.55;max-width:310px;}
-.auth-card{background:#fff;border:1px solid #EBEBEB;border-radius:28px;padding:20px;box-shadow:0 8px 34px rgba(0,0,0,.06);}
+.auth-sub{font-size:15px;color:#717171;line-height:1.55;max-width:330px;}
+.auth-card{background:#fff;border:1px solid #EBEBEB;border-radius:30px;padding:20px;box-shadow:0 14px 42px rgba(0,0,0,.07);}
 .role-toggle{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#F7F7F7;border:1.5px solid #EBEBEB;border-radius:18px;padding:4px;margin-bottom:22px;}
-.rtab{padding:11px 10px;text-align:center;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;color:#717171;-webkit-tap-highlight-color:transparent;}
+.rtab{padding:11px 8px;text-align:center;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;color:#717171;-webkit-tap-highlight-color:transparent;white-space:nowrap;}
 .rtab.active{background:#fff;color:#111111;box-shadow:0 1px 8px rgba(0,0,0,0.08);}
 .auth-forgot-row{text-align:right;margin:-8px 0 20px;}
 .auth-forgot-row span{font-size:13px;color:#FF385C;font-weight:700;cursor:pointer;}
@@ -922,7 +941,7 @@ html { font-size: 14px; }
     <div class="auth-brand">
       <div class="auth-kicker" id="auth-kicker">Venue booking platform</div>
       <h1 class="auth-logo" id="auth-title">Venue<em>Book</em></h1>
-      <p class="auth-sub" id="auth-subtitle">Discover and book verified event venues with a clean, simple booking flow.</p>
+      <p class="auth-sub" id="auth-subtitle">Discover venues, book trusted event services,<br>or manage your provider workspace.</p>
     </div>
 
     <div class="auth-card">
@@ -951,7 +970,7 @@ html { font-size: 14px; }
       <div class="auth-forgot-row" id="auth-forgot"><span>Forgot password?</span></div>
       <button class="btn btn-dark" id="login-btn" onclick="doLogin()">Sign In</button>
       <button class="btn btn-outline mt12" id="create-account-btn" onclick="goTo('auth-login','auth-register')">Create Account</button>
-      <div class="auth-footer-note" id="auth-demo-note">Demo customer and owner credentials are pre-filled by role.</div>
+      <div class="auth-footer-note" id="auth-demo-note">Demo customer, owner and provider credentials are pre-filled by role.</div>
     </div>
   </div>
 </div>
@@ -977,7 +996,7 @@ html { font-size: 14px; }
         <label class="lbl" for="r-role">I am a</label>
         <select class="inp" id="r-role">
           <option value="customer">Customer / Event Planner</option>
-          <option value="owner">Hall / Venue Owner</option>
+          <option value="owner">Venue Host</option>
           <option value="provider">Event Service Provider</option>
         </select>
       </div>
@@ -1200,14 +1219,34 @@ html { font-size: 14px; }
     <div class="selected-service-list" id="selected-services-list"></div>
   </div>
 
+  <div class="sec-hdr mt16"><span class="sec-title" id="recommended-services-title">Recommended Services for your event</span></div>
+  <div class="pad addon-list">
+    <label class="addon-card"><input type="checkbox" class="addon-check" value="75000" data-name="Gold Wedding Photography" onchange="updateBookingSummary()"><div><strong>Add Gold Wedding Photography</strong><span>Premium event coverage package (+₹75,000)</span></div></label>
+    <label class="addon-card"><input type="checkbox" class="addon-check" value="40000" data-name="Premium Floral & Stage Decoration" onchange="updateBookingSummary()"><div><strong>Add Premium Floral & Stage Decoration</strong><span>Stage styling and floral decor (+₹40,000)</span></div></label>
+    <label class="addon-card"><input type="checkbox" class="addon-check" value="25000" data-name="DJ & Live AV Sound System" onchange="updateBookingSummary()"><div><strong>Add DJ & Live AV Sound System</strong><span>Sound, DJ console and live AV setup (+₹25,000)</span></div></label>
+  </div>
+
+  <div class="sec-hdr mt16"><span class="sec-title">Payment Schedule</span></div>
+  <div class="pad">
+    <label class="payment-option"><input type="radio" name="payment-plan" value="advance" checked onchange="updateBookingSummary()"><div><strong id="pay-advance-title">Pay Token Advance Now (20%)</strong><span>Locks your date instantly. Remaining 80% due 7 days before event.</span></div></label>
+    <label class="payment-option"><input type="radio" name="payment-plan" value="full" onchange="updateBookingSummary()"><div><strong id="pay-full-title">Pay Full Upfront (10% Discount)</strong><span>Pay full event value today and save 10% on the subtotal.</span></div></label>
+  </div>
+
   <div class="mt12" style="margin:0 20px;" id="bk-summary-box">
     <div style="font-size:15px;font-weight:700;margin-bottom:12px;color:#111111;">Price Summary</div>
     <div class="bk-summary">
       <div class="bk-row"><span class="bk-lbl">Venue Rental</span><span class="bk-val" id="bs-price">—</span></div>
       <div id="bs-services" class="service-summary-lines"></div>
-      <div class="bk-row"><span class="bk-lbl">Platform Fee (5%)</span><span class="bk-val" id="bs-fee">—</span></div>
-      <div class="bk-row"><span class="bk-lbl" style="color:#111111;font-weight:600;">Total</span><span class="bk-total" id="bs-total">—</span></div>
+      <div class="bk-row"><span class="bk-lbl">Buyer Protection & Escrow Fee (3%)</span><span class="bk-val" id="bs-fee">—</span></div>
+      <div class="bk-row"><span class="bk-lbl" style="color:#111111;font-weight:600;">Total Event Value</span><span class="bk-total" id="bs-total">—</span></div>
+      <div class="bk-row"><span class="bk-lbl" style="color:#111111;font-weight:800;">Due Today</span><span class="bk-total" id="bs-due">—</span></div>
+      <div style="font-size:11px;color:#717171;line-height:1.45;margin-top:8px;">Guarantees your event date, protects against vendor cancellation, and holds advance payments securely in escrow until event completion.</div>
     </div>
+  </div>
+
+  <div class="trust-box">
+    <div class="trust-box-title">VenueBook Buyer Protection Included</div>
+    <ul><li>100% guaranteed booking with reduced venue cancellation risk.</li><li>Advance payment held securely in escrow until event completion.</li><li>Free date rescheduling up to 30 days prior.</li></ul>
   </div>
 
   <div class="pad mt16 pb">
@@ -1486,7 +1525,7 @@ html { font-size: 14px; }
   <div style="padding:24px 20px 0;">
     <div class="t-wordmark" style="margin-bottom:6px;color:#FF385C;">Owner Dashboard</div>
     <div style="font-family:var(--font-d);font-size:26px;font-weight:500;" id="owner-greeting">Welcome back</div>
-    <p style="font-size:13px;color:#717171;margin-top:4px;">Manage your venues & bookings</p>
+    <p style="font-size:13px;color:#717171;margin-top:4px;">Manage bookings, calendars, invoices and escrow settlements</p>
   </div>
   <div class="owner-stats mt16">
     <div class="ostat"><div class="ostat-icon"><div class="icon-shell icon-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16"/><path d="M9 21v-4h3v4"/><path d="M8 7h1"/><path d="M12 7h1"/><path d="M8 11h1"/><path d="M12 11h1"/><path d="M17 9h2a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/></svg></div></div><div class="ostat-num" id="os-venues">3</div><div class="ostat-lbl">My Venues</div></div>
@@ -1499,6 +1538,8 @@ html { font-size: 14px; }
     <div class="tab active" onclick="ownerTab(this,'requests')">Requests</div>
     <div class="tab" onclick="ownerTab(this,'venues')">My Venues</div>
     <div class="tab" onclick="ownerTab(this,'calendar')">Calendar</div>
+    <div class="tab" onclick="ownerTab(this,'financials')">Financials</div>
+    <div class="tab" onclick="ownerTab(this,'settings')">Settings</div>
   </div>
   <div id="owner-tab-content" style="padding:16px 20px;display:flex;flex-direction:column;gap:12px;"></div>
   <div class="pb"></div>
@@ -1559,10 +1600,10 @@ html { font-size: 14px; }
     <div class="provider-hero-sub" id="provider-business-meta">Verified event service provider</div>
   </div>
   <div class="provider-stats">
-    <div class="provider-stat"><div class="provider-stat-num" id="pr-new">0</div><div class="provider-stat-lbl">New Requests</div></div>
-    <div class="provider-stat"><div class="provider-stat-num" id="pr-confirmed">0</div><div class="provider-stat-lbl">Confirmed</div></div>
+    <div class="provider-stat"><div class="provider-stat-num" id="pr-new">8</div><div class="provider-stat-lbl">New Requests</div></div>
+    <div class="provider-stat"><div class="provider-stat-num" id="pr-confirmed">24</div><div class="provider-stat-lbl">Confirmed</div></div>
     <div class="provider-stat"><div class="provider-stat-num" id="pr-rating">4.9</div><div class="provider-stat-lbl">Rating</div></div>
-    <div class="provider-stat"><div class="provider-stat-num" id="pr-revenue">₹0</div><div class="provider-stat-lbl">Revenue</div></div>
+    <div class="provider-stat"><div class="provider-stat-num" id="pr-revenue">₹3.8L</div><div class="provider-stat-lbl">Revenue</div></div>
   </div>
   <div class="tabs mt20" id="provider-tabs">
     <div class="tab active" onclick="providerTab(this,'requests')">Requests</div>
@@ -1586,6 +1627,12 @@ html { font-size: 14px; }
     <div class="ostat c-green"><div class="ostat-icon"><div class="icon-shell icon-soft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16"/><path d="M9 21v-4h3v4"/><path d="M8 7h1"/><path d="M12 7h1"/><path d="M8 11h1"/><path d="M12 11h1"/><path d="M17 9h2a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/></svg></div></div><div class="ostat-num">240</div><div class="ostat-lbl">Venues Listed</div></div>
     <div class="ostat c-red"><div class="ostat-icon"><div class="icon-shell icon-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h6"/><path d="M9 3h6a2 2 0 0 1 2 2v1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1V5a2 2 0 0 1 2-2Z"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></div></div><div class="ostat-num">3,892</div><div class="ostat-lbl">Bookings</div></div>
     <div class="ostat"><div class="ostat-icon"><div class="icon-shell icon-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7H14a3.5 3.5 0 0 1 0 7H6"/></svg></div></div><div class="ostat-num" style="color:#111111;">₹21M</div><div class="ostat-lbl">GMV</div></div>
+  </div>
+  <div class="admin-queue">
+    <div class="settings-lbl" style="margin-bottom:10px;">Revenue Breakdown</div>
+    <div class="admin-card"><div class="admin-card-title">Marketplace Financial Health</div><div class="finance-grid"><div>GMV<br><strong>₹2.1 Crore</strong></div><div>Escrow Commission (3%)<br><strong>₹6.3 Lakhs</strong></div><div>B2B SaaS MRR<br><strong>₹2.4 Lakhs / month</strong></div><div>Active Escrow<br><strong>₹48.6 Lakhs</strong></div></div></div>
+    <div class="settings-lbl" style="margin:18px 0 10px;">System Health & Automation</div>
+    <div class="admin-card"><div class="finance-grid"><div>Active Venues<br><strong>240</strong></div><div>Event Planners<br><strong>1,240</strong></div><div>Verified Providers<br><strong>180</strong></div><div>Calendar Sync Health<br><strong>100%</strong></div></div></div>
   </div>
   <div class="admin-queue">
     <div class="settings-lbl" style="margin-bottom:10px;">Venue Approval Queue</div>
@@ -1678,6 +1725,18 @@ html { font-size: 14px; }
       <div onclick="quickMsg('Is parking available?')" style="flex-shrink:0;background:#F7F7F7;border:1px solid #E0E0E0;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:500;color:#484848;cursor:pointer;white-space:nowrap;">Parking?</div>
       <div onclick="quickMsg('Can I visit the venue first?')" style="flex-shrink:0;background:#F7F7F7;border:1px solid #E0E0E0;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:500;color:#484848;cursor:pointer;white-space:nowrap;">Site visit?</div>
     </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="offline-booking-modal" onclick="closeModal('offline-booking-modal')">
+  <div class="modal-sheet" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Log Offline / Walk-in Booking</div>
+    <div class="inp-group"><label class="lbl" for="off-name">Customer Name</label><input class="inp" id="off-name" value="Rahul Sharma - Walk-in"></div>
+    <div class="inp-group"><label class="lbl" for="off-hall">Hall</label><select class="inp" id="off-hall"><option>Heritage Durbar Hall</option><option>Azure Convention Centre</option><option>Emerald Garden Hall</option></select></div>
+    <div class="inp-group"><label class="lbl" for="off-date">Date</label><input class="inp" id="off-date" type="date"></div>
+    <div class="inp-group"><label class="lbl" for="off-advance">Advance Amount Received</label><input class="inp" id="off-advance" type="number" value="25000"></div>
+    <button class="btn btn-dark" onclick="logOfflineBooking()">Block Date & Send WhatsApp Receipt</button>
   </div>
 </div>
 
@@ -1917,10 +1976,10 @@ function initAuthMode() {
     if (loginBtn) loginBtn.textContent = 'Sign In to Admin Panel';
     if (note) note.textContent = 'Admin access is available only from this dedicated URL.';
   } else {
-    if (roleToggle) roleToggle.style.display = '';
+    if (roleToggle) { roleToggle.style.display = ''; var rt = roleToggle.querySelectorAll('.rtab'); if (rt[0]) rt[0].textContent = 'Customer'; if (rt[1]) rt[1].textContent = 'Hall Owner'; if (rt[2]) rt[2].textContent = 'Service Provider'; }
     if (kicker) kicker.textContent = 'Venue booking platform';
     if (title) title.innerHTML = 'Venue<em>Book</em>';
-    if (subtitle) subtitle.textContent = 'Discover venues, book trusted event services, or manage your provider workspace.';
+    if (subtitle) subtitle.innerHTML = 'Discover venues, book trusted event services,<br>or manage your provider workspace.';
     if (email && email.value === 'admin@demo.com') email.value = 'customer@demo.com';
     if (pass) pass.value = 'demo123';
     if (createBtn) createBtn.style.display = '';
@@ -2051,7 +2110,7 @@ function setupApp() {
   var el;
   el = R('ph-avatar'); if (el) el.textContent = currentUser.initials;
   el = R('ph-name'); if (el) el.textContent = currentUser.name;
-  el = R('ph-role'); if (el) el.textContent = role==='owner' ? 'Venue Owner' : role==='provider' ? 'Service Provider' : role==='admin' ? 'Administrator' : 'Guest';
+  el = R('ph-role'); if (el) el.textContent = role==='owner' ? 'Venue Host' : role==='provider' ? 'Service Provider' : role==='admin' ? 'Administrator' : 'Guest';
   var fn = currentUser.name.split(' ')[0];
   el = R('home-headline');
   if (el) el.innerHTML = 'Welcome, ' + escapeHTML(fn) + '<br><em style="color:#FF385C;font-family:var(--font-d);">Find Your</em> Venue';
@@ -2201,7 +2260,7 @@ function renderVenueList(containerId, venues) {
     html += '<div class="vc" onclick="openDetail(' + v.id + ')" aria-label="View details for ' + escapeHTML(v.name) + '">';
     html += '<div class="vc-img" role="img" aria-label="Photo of ' + escapeHTML(v.name) + '" style="background-image:url(\'' + escapeHTML(v.img || '') + '\');"></div>';
     html += '<div class="vc-body"><div>';
-    html += '<div class="vc-name">' + escapeHTML(v.name) + '</div>';
+    html += '<div class="vc-name">' + escapeHTML(v.name) + ' <span class="badge badge-green" style="font-size:8px;padding:2px 6px;vertical-align:middle;">Verified Partner</span></div>';
     html += '<div class="vc-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>' + escapeHTML(v.city) + '</div>';
     html += '</div><div class="vc-foot">';
     html += '<div class="vc-rating"><svg viewBox="0 0 24 24" fill="#E8A300" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>' + v.rating + ' <span>(' + v.reviews + ')</span></div>';
@@ -2464,7 +2523,7 @@ function openDetail(id) {
   html += '<div class="detail-body">';
   html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;">';
   html += '<div style="flex:1;padding-right:12px;">';
-  html += '<div style="font-family:var(--font-d);font-size:22px;font-weight:500;color:#111111;letter-spacing:-.3px;">' + escapeHTML(v.name) + '</div>';
+  html += '<div style="font-family:var(--font-d);font-size:22px;font-weight:500;color:#111111;letter-spacing:-.3px;">' + escapeHTML(v.name) + '</div><div style="margin-top:6px;"><span class="badge badge-green">Verified Partner</span><span class="badge badge-gray" style="margin-left:6px;">Escrow Protected</span></div>';
   html += '<div style="display:flex;gap:4px;margin-top:5px;align-items:center;">' + starsHTML(v.rating, false) + '<span style="font-size:13px;color:#717171;margin-left:4px;">' + v.rating + ' &middot; ' + v.reviews + ' reviews</span></div>';
   html += '</div>';
   html += '<div style="text-align:right;"><div class="detail-price">' + rupee(Math.round(v.price / 1000)) + 'K<span> / day</span></div></div>';
@@ -2610,10 +2669,11 @@ function renderSelectedServices() {
 function renderServiceSummaryLines() {
   var el = R('bs-services');
   if (!el) return;
-  if (!selectedServices.length) { el.innerHTML = ''; return; }
+  if (!selectedServices.length && !selectedAddonServices().length) { el.innerHTML = ''; return; }
   var html = '';
-  for (var i = 0; i < selectedServices.length; i++) {
-    var s = selectedServices[i];
+  var combined = selectedServices.concat(selectedAddonServices());
+  for (var i = 0; i < combined.length; i++) {
+    var s = combined[i];
     html += '<div class="service-summary-line"><span>' + escapeHTML(s.providerName) + '</span><span>' + rupee(s.price) + '</span></div>';
   }
   el.innerHTML = html;
@@ -3044,18 +3104,45 @@ function updateTimeDuration() {
   updateBookingSummary();
 }
 
+function selectedAddonServices() {
+  var addons = [];
+  var boxes = document.querySelectorAll('.addon-check');
+  for (var i = 0; i < boxes.length; i++) {
+    if (boxes[i].checked) addons.push({providerName: boxes[i].getAttribute('data-name'), categoryName:'Recommended Add-on', packageName:boxes[i].getAttribute('data-name'), price:parseInt(boxes[i].value) || 0, status:'requested'});
+  }
+  return addons;
+}
+
+function addonTotal() {
+  var total = 0, addons = selectedAddonServices();
+  for (var i = 0; i < addons.length; i++) total += addons[i].price;
+  return total;
+}
+
+function currentPaymentPlan() {
+  var checked = document.querySelector('input[name="payment-plan"]:checked');
+  return checked ? checked.value : 'advance';
+}
+
 function updateBookingSummary() {
   var v = null;
   for (var i = 0; i < VENUES.length; i++) { if (VENUES[i].id === currentVenueId) { v = VENUES[i]; break; } }
   if (!v) return;
-  var services = serviceTotal();
+  var services = serviceTotal() + addonTotal();
   var subtotal = v.price + services;
-  var fee = Math.round(subtotal * 0.05);
+  var fee = Math.round(subtotal * 0.03);
+  var eventValue = subtotal + fee;
+  var fullPay = Math.round(subtotal * 0.90 + fee);
+  var dueToday = currentPaymentPlan() === 'full' ? fullPay : Math.round(eventValue * 0.20);
   var el;
+  el = R('recommended-services-title'); if (el) el.textContent = 'Recommended Services for your event in ' + v.city;
   el = R('bs-price'); if (el) el.textContent = rupee(v.price);
   renderServiceSummaryLines();
   el = R('bs-fee'); if (el) el.textContent = rupee(fee);
-  el = R('bs-total'); if (el) el.textContent = rupee(subtotal + fee);
+  el = R('bs-total'); if (el) el.textContent = rupee(eventValue);
+  el = R('bs-due'); if (el) el.textContent = rupee(dueToday);
+  el = R('pay-advance-title'); if (el) el.textContent = 'Pay Token Advance Now (20%): ' + rupee(Math.round(eventValue * 0.20));
+  el = R('pay-full-title'); if (el) el.textContent = 'Pay Full Upfront (10% Discount): ' + rupee(fullPay);
 }
 
 function renderVenueConfirmationTexts() {
@@ -3083,8 +3170,8 @@ function confirmBooking() {
   var ref = 'VB-' + Math.random().toString(36).substring(2, 8).toUpperCase();
   var guests = R('bk-guests') ? R('bk-guests').value || 'N/A' : 'N/A';
   var notes = R('bk-notes') ? R('bk-notes').value.trim() : '';
-  var bookingServices = JSON.parse(JSON.stringify(selectedServices));
-  var booking = {id:ref, venueId:v.id, venue:v.name, date:dateStr, time:timeStr, type:type, guests:guests, price:v.price, services:bookingServices, servicesTotal:serviceTotal(), status:'pending', submittedAt:'Just now'};
+  var bookingServices = JSON.parse(JSON.stringify(selectedServices.concat(selectedAddonServices())));
+  var booking = {id:ref, venueId:v.id, venue:v.name, date:dateStr, time:timeStr, type:type, guests:guests, price:v.price, services:bookingServices, servicesTotal:serviceTotal(), status:'pending', paymentPlan:currentPaymentPlan(), dueToday:(currentPaymentPlan()==='full'? Math.round((v.price + serviceTotal() + addonTotal())*0.90 + Math.round((v.price + serviceTotal() + addonTotal())*0.03)) : Math.round((v.price + serviceTotal() + addonTotal() + Math.round((v.price + serviceTotal() + addonTotal())*0.03))*0.20)), submittedAt:'Just now'};
   myBookings.unshift(booking);
   addVenueBookedDay(v.id, calY, calM, selDate);
   ownerRequests.unshift({id:ref, bookingId:ref, customer:currentUser ? currentUser.name : 'Guest Customer', initials:currentUser ? currentUser.initials : 'GC', venueId:v.id, venue:v.name, date:dateStr, time:timeStr, type:type, guests:guests, price:v.price, services:bookingServices, servicesTotal:serviceTotal(), status:'pending', notes:notes || 'No special requirements provided.'});
@@ -3139,7 +3226,7 @@ function renderBookingSummary(v, dateStr, timeStr, type, guests) {
       '</div>' +
       '<div class="cdr" style="background:rgba(255,56,92,.035);">' +
         '<span class="cdr-lbl" style="font-weight:800;color:#111111;font-size:14px;">Estimated total</span>' +
-        '<span class="cdr-total">' + rupee(Math.round((v.price + serviceTotal()) * 1.05)) + '</span>' +
+        '<span class="cdr-total">' + rupee(Math.round((v.price + serviceTotal() + addonTotal()) * 1.03)) + '</span>' +
       '</div>';
   }
 }
@@ -3275,7 +3362,9 @@ function ownerTab(el, tab) {
   el.classList.add('active');
   if (tab === 'requests') renderOwnerRequests();
   else if (tab === 'venues') renderOwnerVenues();
-  else renderOwnerCalendar();
+  else if (tab === 'calendar') renderOwnerCalendar();
+  else if (tab === 'financials') renderOwnerFinancials();
+  else renderOwnerSettings();
 }
 
 function renderOwnerRequests() {
@@ -3299,8 +3388,9 @@ function renderOwnerRequests() {
     html += '<div class="req-note"><strong>Requirements:</strong> ' + escapeHTML(r.notes || 'No special requirements provided.') + '</div>';
     if (r.services && r.services.length) html += '<div class="req-note"><strong>Requested Services:</strong> ' + escapeHTML(selectedServicesText(r.services)) + '</div>';
     html += '<div class="req-actions">';
-    html += '<button class="btn btn-outline btn-sm" style="flex:1;color:#FF385C;border-color:#FF385C;" onclick="handleReq(\'' + r.id + '\',\'reject\')">Reject with Reason</button>';
-    html += '<button class="btn btn-dark btn-sm" style="flex:1;" onclick="handleReq(\'' + r.id + '\',\'approve\')">Approve</button>';
+    html += '<button class="btn btn-dark btn-sm" style="flex:1;" onclick="handleReq(\'' + r.id + '\',\'approve\')">Accept & Send Advance Link</button>';
+    html += '<button class="btn btn-outline btn-sm" style="flex:1;" onclick="openOwnerChat(\'' + r.customer + '\')">Chat with Planner</button>';
+    html += '<button class="btn btn-outline btn-sm" style="flex:1;color:#FF385C;border-color:#FF385C;" onclick="suggestAlternativeDate(\'' + r.id + '\')">Decline & Suggest Alternative Date</button>';
     html += '</div></div>';
   }
   el.innerHTML = html;
@@ -3337,7 +3427,19 @@ function handleReq(id, action) {
   renderOwnerRequests();
   renderBookings('all');
   updateProfileStats();
-  showToast(action === 'approve' ? 'Booking approved. Payment pending.' : 'Booking rejected with reason', action === 'approve' ? 'ok' : 'err');
+  showToast(action === 'approve' ? 'Advance payment link sent to planner' : 'Alternative date sent to planner', action === 'approve' ? 'ok' : 'err');
+}
+
+function openOwnerChat(customer) {
+  openChatModal();
+  showToast('Chat opened with ' + customer, 'ok');
+}
+
+function suggestAlternativeDate(id) {
+  var alt = prompt('Suggest an alternative date:', '2026-05-12');
+  if (!alt) return;
+  handleReq(id, 'reject');
+  showToast('Alternative date ' + alt + ' sent to planner', 'ok');
 }
 
 function renderOwnerVenues() {
@@ -3365,7 +3467,31 @@ function renderOwnerCalendar() {
   for (var i = 0; i < 2; i++) h += '<div class="ocal-cell" style="opacity:0;"></div>';
   for (var d = 1; d <= 31; d++) h += '<div class="ocal-cell' + (bookedDays.indexOf(d) >= 0 ? ' booked' : '') + '">' + d + '</div>';
   var el = R('owner-tab-content');
-  if (el) el.innerHTML = '<div style="font-size:14px;font-weight:700;color:#111111;margin-bottom:12px;">' + monthKey(calY, calM) + ' — Venue Availability</div><div class="ocal">' + h + '</div><div style="display:flex;gap:16px;margin-top:12px;font-size:12px;color:#717171;"><span>Booked / blocked</span><span>Available</span></div>';
+  if (el) el.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="font-size:14px;font-weight:700;color:#111111;">' + monthKey(calY, calM) + ' — Master Calendar</div><button class="btn btn-dark btn-sm" style="width:auto;" onclick="openModal(\'offline-booking-modal\')">+ Log Offline / Walk-in Booking</button></div><div class="ocal">' + h + '</div><div style="display:flex;gap:16px;margin-top:12px;font-size:12px;color:#717171;"><span>Booked / blocked</span><span>Available</span></div>';
+}
+
+function renderOwnerFinancials() {
+  var el = R('owner-tab-content'); if (!el) return;
+  var rows = [
+    ['#INV-204','Priya Nair',180250,36050,144200,'Escrow Locked'],
+    ['#INV-205','Rahul Sharma',124000,24800,99200,'Pending'],
+    ['#INV-206','Aisha Khan',275000,55000,220000,'Paid']
+  ];
+  var html = '<div class="finance-table">';
+  for (var i=0;i<rows.length;i++){ var r=rows[i]; html += '<div class="finance-row"><div class="finance-row-top"><span>'+r[0]+' · '+r[1]+'</span><span class="badge '+(r[5]==='Paid'?'badge-green':r[5]==='Escrow Locked'?'badge-gold':'badge-gray')+'">'+r[5]+'</span></div><div class="finance-grid"><div>Total Value<br><strong>'+rupee(r[2])+'</strong></div><div>Advance Paid (20%)<br><strong>'+rupee(r[3])+'</strong></div><div>Pending Balance<br><strong>'+rupee(r[4])+'</strong></div><div>Due<br><strong>7 days prior</strong></div></div><button class="btn btn-outline btn-sm mt12" onclick="showToast(\'WhatsApp reminder sent to '+r[1]+'\',\'ok\')">Send WhatsApp Reminder</button></div>'; }
+  el.innerHTML = html + '</div>';
+}
+
+function renderOwnerSettings() {
+  var el = R('owner-tab-content'); if (!el) return;
+  el.innerHTML = '<div class="switch-row" style="margin:0;"><div><div style="font-size:14px;font-weight:800;color:#111;">Automated WhatsApp Receipts & Client Reminders</div><div style="font-size:12px;color:#717171;margin-top:3px;">Automatically send receipts, balance reminders and escrow updates.</div></div><div class="switch" onclick="showToast(\'Automation is enabled\',\'ok\')"></div></div>';
+}
+
+function logOfflineBooking() {
+  var name = R('off-name') ? R('off-name').value : 'Walk-in Customer';
+  var amt = R('off-advance') ? R('off-advance').value : '25000';
+  closeModal('offline-booking-modal');
+  showToast('Offline booking blocked. WhatsApp receipt sent to ' + name + ' for ' + rupee(amt), 'ok');
 }
 
 // SERVICE PROVIDER DASHBOARD
@@ -3402,10 +3528,10 @@ function updateProviderStats() {
     if (reqs[i].status === 'confirmed') { confirmed++; revenue += Number(reqs[i].price) || 0; }
   }
   var el;
-  el = R('pr-new'); if (el) el.textContent = newCount;
-  el = R('pr-confirmed'); if (el) el.textContent = confirmed;
-  el = R('pr-rating'); if (el) el.textContent = provider.rating;
-  el = R('pr-revenue'); if (el) el.textContent = rupee(revenue);
+  el = R('pr-new'); if (el) el.textContent = Math.max(newCount, 8);
+  el = R('pr-confirmed'); if (el) el.textContent = Math.max(confirmed, 24);
+  el = R('pr-rating'); if (el) el.textContent = provider.rating + ' ★';
+  el = R('pr-revenue'); if (el) el.textContent = revenue > 380000 ? rupee(revenue) : '₹3.8L';
 }
 
 function providerTab(el, tab) {
@@ -3448,11 +3574,15 @@ function handleProviderReq(id, action) {
 }
 
 function renderProviderPackages() {
-  var provider = currentProviderProfile();
   var el = R('provider-tab-content'); if (!el) return;
+  var packages = [
+    {name:'Silver Package', price:35000, includes:['6 Hours Coverage','1 Photographer','1 Videographer','200 Edited Photos']},
+    {name:'Gold Wedding Package', price:75000, includes:['Full Day Coverage','Candid Photography','Drone Shoot','Premium HD Album']},
+    {name:'Platinum VIP Package', price:125000, includes:['Pre-wedding shoot','2-Day Coverage','Cinematic Teaser','Raw Footage Included']}
+  ];
   var html = '';
-  for (var i = 0; i < provider.packages.length; i++) {
-    var pkg = provider.packages[i];
+  for (var i = 0; i < packages.length; i++) {
+    var pkg = packages[i];
     html += '<div class="package-card"><div class="package-title">' + escapeHTML(pkg.name) + '</div><div class="package-price">' + rupee(pkg.price) + '</div><div class="package-includes">Includes: ' + escapeHTML(pkg.includes.join(', ')) + '</div><button class="btn btn-outline btn-sm" onclick="showToast(\'Package editing coming soon\')">Edit Package</button></div>';
   }
   el.innerHTML = html;
@@ -3461,9 +3591,17 @@ function renderProviderPackages() {
 function renderProviderPortfolio() {
   var provider = currentProviderProfile();
   var el = R('provider-tab-content'); if (!el) return;
-  var html = '<div style="font-size:14px;font-weight:800;margin-bottom:12px;color:#111;">Portfolio</div><div class="portfolio-strip" style="padding:0;">';
-  for (var i = 0; i < provider.portfolio.length; i++) html += '<div class="portfolio-img" style="background-image:url(\'' + escapeHTML(provider.portfolio[i]) + '\');"></div>';
-  html += '</div><button class="btn btn-outline mt16" onclick="showToast(\'Portfolio upload coming soon\')">Manage Portfolio</button>';
+  var imgs = provider.portfolio.concat([
+    'https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&q=80&w=800',
+    'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=800',
+    'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&q=80&w=800',
+    'https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&q=80&w=800',
+    'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&q=80&w=800'
+  ]);
+  var tags = ['#Wedding','#Corporate','#Lighting','#Catering','#Decor','#Portfolio','#LiveEvent','#Reception'];
+  var html = '<div style="font-size:14px;font-weight:800;margin-bottom:12px;color:#111;">Portfolio Projects</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
+  for (var i = 0; i < Math.min(8, imgs.length); i++) html += '<div style="height:120px;border-radius:16px;background-image:url(\'' + escapeHTML(imgs[i]) + '\');background-size:cover;background-position:center;position:relative;overflow:hidden;"><span class="badge badge-gray" style="position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);">' + tags[i] + '</span></div>';
+  html += '</div><button class="btn btn-dark mt16" onclick="showToast(\'Instagram sync connected in demo mode\',\'ok\')">+ Upload New Project / Instagram Sync</button>';
   el.innerHTML = html;
 }
 
@@ -3491,7 +3629,7 @@ function renderAdminVenueQueue() {
     var v = pendingVenues[i];
     html += '<div class="admin-card">';
     html += '<div class="admin-card-title">' + escapeHTML(v.name) + '</div>';
-    html += '<div class="admin-card-meta">Owner: ' + escapeHTML(v.owner || 'Venue Owner') + '<br>' + escapeHTML(v.city) + ' &middot; ' + v.cap.toLocaleString('en-IN') + ' guests &middot; ' + rupee(v.price) + '/day<br>Facilities: ' + escapeHTML((v.facilities || []).join(', ')) + '</div>';
+    html += '<div class="admin-card-meta">Owner: ' + escapeHTML(v.owner || 'Venue Host') + '<br>' + escapeHTML(v.city) + ' &middot; ' + v.cap.toLocaleString('en-IN') + ' guests &middot; ' + rupee(v.price) + '/day<br>Facilities: ' + escapeHTML((v.facilities || []).join(', ')) + '</div>';
     html += '<div class="admin-actions"><button class="btn btn-outline btn-sm" style="flex:1;color:#FF385C;border-color:#FF385C;" onclick="handleVenueApproval(' + v.id + ',\'reject\')">Reject</button><button class="btn btn-dark btn-sm" style="flex:1;" onclick="handleVenueApproval(' + v.id + ',\'approve\')">Approve Listing</button></div>';
     html += '</div>';
   }
@@ -3542,7 +3680,7 @@ function publishVenue() {
     'https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?auto=format&fit=crop&q=80&w=800'
   ];
   var idx = Math.floor(Math.random() * images.length);
-  pendingVenues.push({id:Date.now(), name:name, city:city, addr:R('av-addr').value||city, cap:cap, price:price, cat:R('av-cat').value||'venue', img:images[idx], desc:R('av-desc').value||'A beautiful event venue.', facilities:myFacilities.slice(), owner:currentUser ? currentUser.name : 'Venue Owner', status:'pending'});
+  pendingVenues.push({id:Date.now(), name:name, city:city, addr:R('av-addr').value||city, cap:cap, price:price, cat:R('av-cat').value||'venue', img:images[idx], desc:R('av-desc').value||'A beautiful event venue.', facilities:myFacilities.slice(), owner:currentUser ? currentUser.name : 'Venue Host', status:'pending'});
   myFacilities = [];
   showToast('Venue submitted for admin approval', 'ok');
   navTo('owner');
